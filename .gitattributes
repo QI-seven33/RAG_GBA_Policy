@@ -1,0 +1,5 @@
+* text=auto
+
+# Preserve byte-exact learning archives used by manifest.json.
+BACK/docs/learning/originals/** -text
+BACK/docs/learning/empty-project-pyproject.toml.txt -text

@@ -1,0 +1,28 @@
+[project]
+name = "rag-gba-talentpolicy"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.13"
+dependencies = [
+    "apiexception>=0.2.3",
+    "beautifulsoup4>=4.15.0",
+    "deepseek-tokenizer>=0.3.0",
+    "fastapi[standard]>=0.157.0",
+    "langchain>=1.4.6",
+    "langchain-core>=1.6.12",
+    "langchain-qdrant>=1.1.0",
+    "langchain-text-splitters>=1.1.3",
+    "langgraph>=1.2.16",
+    "langgraph-checkpoint-postgres>=3.2.0",
+    "openai>=3.35.1",
+    "psycopg[binary]>=3.3.6",
+    "pypdf>=6.21.1",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "tiktoken>=0.14.0",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

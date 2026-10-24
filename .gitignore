@@ -1,0 +1,41 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*
+!.env.example
+.idea/
+.jbeval/
+*.log
+
+
+# Frontend dependencies and generated files
+node_modules/
+dist/
+build/
+coverage/
+.coverage
+.ruff_cache/
+.mypy_cache/
+
+# Local database files, dumps and storage
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.dump
+*.backup
+pg_storage/
+qdrant_storage/
+backups/
+
+# Local credentials and operating-system files
+*.pem
+*.key
+.netrc
+.pypirc
+.DS_Store
+Thumbs.db

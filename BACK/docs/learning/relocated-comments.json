@@ -1,0 +1,692 @@
+[
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\api.py",
+    "line": 146,
+    "original_comment": "# Work 请求门禁：必须在返回 StreamingResponse 之前完成校验。",
+    "snapshot": "docs/learning/originals/umi/api.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\api.py",
+    "line": 147,
+    "original_comment": "# 一旦开始流式响应，HTTP 状态码就固定为 200，错误只能通过 event: error 传递，",
+    "snapshot": "docs/learning/originals/umi/api.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\api.py",
+    "line": 148,
+    "original_comment": "# 前端无法区分 404/409 这类“请求本身不合法”的情况。",
+    "snapshot": "docs/learning/originals/umi/api.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\api.py",
+    "line": 378,
+    "original_comment": "# 调用 create_workspace 创建工作区。Chat 的默认工作区只允许由数据库初始化",
+    "snapshot": "docs/learning/originals/umi/api.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\api.py",
+    "line": 386,
+    "original_comment": "# 调用 list_workspaces 获取所有工作区。mode 为空时返回所有工作区，mode 为 chat 时返回 Chat 工作区，mode 为 work 时返回 Work 工作区",
+    "snapshot": "docs/learning/originals/umi/api.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\api.py",
+    "line": 393,
+    "original_comment": "# 调用 delete_workspace 删除工作区数据库记录与 checkpoints，不接触其物理目录",
+    "snapshot": "docs/learning/originals/umi/api.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\archive.py",
+    "line": 39,
+    "original_comment": "# ? 是 参数化占位符（aiosqlite / sqlite3 风格），防止 SQL 注入，也比字符串拼接安全",
+    "snapshot": "docs/learning/originals/umi/src/umi/archive.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\archive.py",
+    "line": 54,
+    "original_comment": "# await db_connection.commit()",
+    "snapshot": "docs/learning/originals/umi/src/umi/archive.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\archive.py",
+    "line": 56,
+    "original_comment": "#rollback() 回滚本次事务，再 logger.exception 记录完整堆栈。",
+    "snapshot": "docs/learning/originals/umi/src/umi/archive.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\exceptions.py",
+    "line": 23,
+    "original_comment": "# 沙箱 / 容器相关错误",
+    "snapshot": "docs/learning/originals/umi/src/umi/exceptions.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\exceptions.py",
+    "line": 26,
+    "original_comment": "# Work 运行时相关错误",
+    "snapshot": "docs/learning/originals/umi/src/umi/exceptions.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 26,
+    "original_comment": "# 全局单例，存储 LangGraph 编译后的执行图和 SQLite 连接",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 37,
+    "original_comment": "#调用 store.py 中的 get_sqlite_checkpointer 函数",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 63,
+    "original_comment": "# 关闭 SQLite 连接",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 77,
+    "original_comment": "# name.strip() 去掉名字首尾空格",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 78,
+    "original_comment": "# mode.strip().lower() 去空格 + 转小写（统一格式）",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 79,
+    "original_comment": "#如果 path 非空，去空格 + 规范化路径；否则 None",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 80,
+    "original_comment": "# 短路求值：第一个为真，后面不执行",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 86,
+    "original_comment": "# 生成一个随机 UUID（版本 4）",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 87,
+    "original_comment": "# 返回 UUID 对象，如 UUID('550e8400-e29b-41d4-a716-446655440000')",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 95,
+    "original_comment": "# 为什么需要 commit",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 96,
+    "original_comment": "# SQLite 的事务机制：默认自动开始事务（执行 INSERT 时隐式开始） 但不会自动提交",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 97,
+    "original_comment": "# 必须显式 commit() 才真正写入磁盘",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 114,
+    "original_comment": "#  因为连接已设 row_factory = aiosqlite.Row < ==在store.py 中设置",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 115,
+    "original_comment": "# 所以这里返回的 row 是一个 aiosqlite.Row 对象，而不是元组",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 125,
+    "original_comment": "# 调用方可传 mode=\"work\"、mode=\"chat\"，或不传",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 172,
+    "original_comment": "# fetchall()：取所有行 返回该工作区下的所有 thread_id",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 176,
+    "original_comment": "# 调用 delete_conversation_thread() 删除主会话：删主 thread、所有 hidden thread 的检查点、版本表记录、主会话元数据。",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 182,
+    "original_comment": "# 提交事务，将所有操作写入磁盘 前面所有删除一起生效",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 186,
+    "original_comment": "# 撤销当前事务里所有未提交的改动 “比如删了2个线程第3个失败→前2个也回滚” 要么全成功，要么全失败",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 471,
+    "original_comment": "# Work 会话不支持编辑重发 / 重新生成：明确 409，避免误入 LangGraph hidden branch",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 655,
+    "original_comment": "# Work 会话不支持版本切换：明确 409",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 735,
+    "original_comment": "# Work 会话门禁：归属校验 + 并发控制",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 739,
+    "original_comment": "# 进程内 thread 级并发控制：同一 Work thread 同时只允许一个活跃 run。",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 740,
+    "original_comment": "# V0.5 先用进程内锁；Phase 1 引入 umi_work_runs 后再换成数据库部分唯一索引。",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 775,
+    "original_comment": "# 不存在时抛 404",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 890,
+    "original_comment": "# token 级流式文本",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 900,
+    "original_comment": "# message_output_item 是整段输出，raw delta 已经发过了，这里不再重复发全文",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 922,
+    "original_comment": "# 先查 workspace，确认 mode",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 926,
+    "original_comment": "# Work 分流：先完成归属校验与 umi_threads 登记，再进入 run。",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 927,
+    "original_comment": "# Work thread 是普通 thread id，不参与 Chat 的 `_bN_` hidden thread 解析。",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "line": 976,
+    "original_comment": "# 设置请求上下文，供归档和未来 Work 工具读取。",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 19,
+    "original_comment": "# 值A if 条件 else 值B",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 20,
+    "original_comment": "# .expanduser() 是 Python 中用于将路径中的 ~ 符号展开为用户主目录的方法",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 22,
+    "original_comment": "# user_data_dir(\"Umi\", \"Umi\") 返回系统标准数据目录字符串",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 25,
+    "original_comment": "# mkdir()：建目录",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 26,
+    "original_comment": "# parents=True：父目录不存在也一起建",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 27,
+    "original_comment": "# exist_ok=True：如果目录已存在，不抛异常",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 29,
+    "original_comment": "# db_dir / DB_FILENAME：Path 重载了 / 运算符，用来拼路径",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 30,
+    "original_comment": "# 结果类似 /Users/me/Library/Application Support/Umi/umi.db",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 31,
+    "original_comment": "# .resolve()：转成绝对路径，并解析掉 ..、.、软链接",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 34,
+    "original_comment": "# connection: aiosqlite.Connection：参数，类型是 aiosqlite 连接",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 37,
+    "original_comment": "# executescript 是 aiosqlite 的方法，一次执行多条 SQL 语句",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 38,
+    "original_comment": "# execute：一条语句，可带参数",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 39,
+    "original_comment": "# executescript：多条语句，不能带参数",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 41,
+    "original_comment": "# 初始化 Umi 应用的数据库结构，创建\"工作区、对话线程、消息版本、消息归档\"四张业务表及相关索引，",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 42,
+    "original_comment": "# 并插入一条默认的 Chat 工作区记录。",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 43,
+    "original_comment": "# 因为是 CREATE TABLE IF NOT EXISTS 和 INSERT OR IGNORE，所以可重复执行，已有结构/数据不会报错或重复。",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 113,
+    "original_comment": "# executescript 执行完后，显式提交。SQLite 里 DDL 通常会自动提交，但显式 commit 更保险。",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 119,
+    "original_comment": "# _checkpointer_context 是全局变量，用于存储 AsyncSqliteSaver 实例",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 120,
+    "original_comment": "# 也称上下文管理器",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 122,
+    "original_comment": "# 这是单例模式的初始化保护，意思是：全局只允许初始化一次 SQLite 存储，重复初始化直接报错",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 127,
+    "original_comment": "# 把 Path 转成字符串，因为 from_conn_string 要字符串",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 128,
+    "original_comment": "# AsyncSqliteSaver.from_conn_string(...)：类方法，返回一个异步上下文管理器（不是连接本身）",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 131,
+    "original_comment": "# __aenter__ 是异步\"上下文管理器\"的进入方法（对应 async with 的内部调用）",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 132,
+    "original_comment": "# 手动调用它 = 手动执行 async with 的进入部分",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 133,
+    "original_comment": "# 此时才真正建立 SQLite 连接",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 135,
+    "original_comment": "# checkpointer.conn：AsyncSqliteSaver 内部的 aiosqlite.Connection",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 136,
+    "original_comment": "# 把 AsyncSqliteSaver 内部包着的那个真正的 aiosqlite 连接拿出来\"，",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 137,
+    "original_comment": "# 因为建业务表、设 row_factory、执行 PRAGMA 这些底层操作，高层封装对象不提供，只能找它要底层连接。",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 139,
+    "original_comment": "# row_factory = aiosqlite.Row：设置查询结果的行类型",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 140,
+    "original_comment": "# 默认：row[0]、row[1] 按索引取",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 141,
+    "original_comment": "# 设置后：row[\"thread_id\"] 按列名取，更可读",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 144,
+    "original_comment": "# 开启外键约束（SQLite 默认关闭）。开了之后，插入的 thread_id 必须存在于 umi_threads",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 145,
+    "original_comment": "# 数据库被锁时，最多等 5000 毫秒再报错",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 146,
+    "original_comment": "# 用 Write-Ahead Logging 模式，读和写不互相阻塞",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 147,
+    "original_comment": "# 降低 fsync 频率，性能更好，崩溃时可能丢最后一点数据",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 149,
+    "original_comment": "# LangGraph 自己建它需要的 checkpoint 表",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 150,
+    "original_comment": "# 调用上面写的函数，建业务表",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 152,
+    "original_comment": "# 清理，防止半初始化状态残留",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 154,
+    "original_comment": "# 重新抛出异常。这里没有 raise 就会吞掉异常，调用方以为成功了。所以必须 raise",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 165,
+    "original_comment": "# 先把全局值拷贝到局部变量",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 166,
+    "original_comment": "# 立即清空全局，防止重入",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 167,
+    "original_comment": "# 用局部变量关闭",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 168,
+    "original_comment": "# 异步上下文管理器的退出方法，三个参数对应：async def __aexit__(self, exc_type, exc_val, exc_tb):",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 169,
+    "original_comment": "# exc_type：异常类型",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 170,
+    "original_comment": "# exc_val：异常值",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "line": 171,
+    "original_comment": "# exc_tb：异常栈跟踪",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\config.py",
+    "line": 6,
+    "original_comment": "# Qdrant 配置",
+    "snapshot": "docs/learning/originals/rag/src/config.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\config.py",
+    "line": 10,
+    "original_comment": "# Embedding 部分",
+    "snapshot": "docs/learning/originals/rag/src/config.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\config.py",
+    "line": 13,
+    "original_comment": "# 默认用 flash",
+    "snapshot": "docs/learning/originals/rag/src/config.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\config.py",
+    "line": 14,
+    "original_comment": "# 如果未来换模型且维度变了，改这里",
+    "snapshot": "docs/learning/originals/rag/src/config.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\config.py",
+    "line": 16,
+    "original_comment": "# LLM 配置（DeepSeek）",
+    "snapshot": "docs/learning/originals/rag/src/config.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\config.py",
+    "line": 19,
+    "original_comment": "# DeepSeek 官方当前推荐的模型名 [citation:11]",
+    "snapshot": "docs/learning/originals/rag/src/config.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\main.py",
+    "line": 3,
+    "original_comment": "# 注意这里从 api/routes.py 引入 app",
+    "snapshot": "docs/learning/originals/rag/src/main.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\core\\exceptions.py",
+    "line": 23,
+    "original_comment": "# 沙箱 / 容器相关错误",
+    "snapshot": "docs/learning/originals/rag/src/core/exceptions.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\core\\exceptions.py",
+    "line": 26,
+    "original_comment": "# Work 运行时相关错误",
+    "snapshot": "docs/learning/originals/rag/src/core/exceptions.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\db\\pg_store.py",
+    "line": 147,
+    "original_comment": "# 避免 prepared statement 缓存问题",
+    "snapshot": "docs/learning/originals/rag/src/db/pg_store.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\graph\\archive.py",
+    "line": 39,
+    "original_comment": "# ? 是 参数化占位符（aiosqlite / sqlite3 风格），防止 SQL 注入，也比字符串拼接安全",
+    "snapshot": "docs/learning/originals/rag/src/graph/archive.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\graph\\archive.py",
+    "line": 54,
+    "original_comment": "# await db_connection.commit()",
+    "snapshot": "docs/learning/originals/rag/src/graph/archive.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\graph\\archive.py",
+    "line": 56,
+    "original_comment": "#rollback() 回滚本次事务，再 logger.exception 记录完整堆栈。",
+    "snapshot": "docs/learning/originals/rag/src/graph/archive.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\schemas\\chat.py",
+    "line": 1,
+    "original_comment": "# schemas/chat.py",
+    "snapshot": "docs/learning/originals/rag/src/schemas/chat.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\scripts\\ingest.py",
+    "line": 55,
+    "original_comment": "# 这里简化处理，直接截取",
+    "snapshot": "docs/learning/originals/rag/src/scripts/ingest.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\scripts\\ingest.py",
+    "line": 90,
+    "original_comment": "# 简单生成一个唯一ID",
+    "snapshot": "docs/learning/originals/rag/src/scripts/ingest.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\scripts\\ingest.py",
+    "line": 112,
+    "original_comment": "# 直接使用相对于工作目录的路径",
+    "snapshot": "docs/learning/originals/rag/src/scripts/ingest.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\services\\chat_service.py",
+    "line": 1,
+    "original_comment": "# services/chat_service.py",
+    "snapshot": "docs/learning/originals/rag/src/services/chat_service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\services\\chat_service.py",
+    "line": 11,
+    "original_comment": "# TODO: 按新项目实际路径调整",
+    "snapshot": "docs/learning/originals/rag/src/services/chat_service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\services\\chat_service.py",
+    "line": 30,
+    "original_comment": "# 调用 store.py 中的 get_sqlite_checkpointer 函数",
+    "snapshot": "docs/learning/originals/rag/src/services/chat_service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\services\\chat_service.py",
+    "line": 162,
+    "original_comment": "# 调用 message_utils.py 的 content_to_text 提取文本内容",
+    "snapshot": "docs/learning/originals/rag/src/services/chat_service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\services\\chat_service.py",
+    "line": 166,
+    "original_comment": "# 调用 message_utils.py 的 content_to_text 提取文本内容",
+    "snapshot": "docs/learning/originals/rag/src/services/chat_service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\services\\chat_service.py",
+    "line": 379,
+    "original_comment": "# 调用 message_utils.py 的 content_to_text 提取文本内容",
+    "snapshot": "docs/learning/originals/rag/src/services/chat_service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\services\\chat_service.py",
+    "line": 555,
+    "original_comment": "# if before <= 0: end = 0 else: end = min(before, total)",
+    "snapshot": "docs/learning/originals/rag/src/services/chat_service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\services\\chat_service.py",
+    "line": 625,
+    "original_comment": "# 设置请求上下文，供归档和未来工具读取。",
+    "snapshot": "docs/learning/originals/rag/src/services/chat_service.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\api\\routers\\chat.py",
+    "line": 1,
+    "original_comment": "# routers/chat.py",
+    "snapshot": "docs/learning/originals/rag/src/api/routers/chat.py.txt"
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\api\\routers\\chat.py",
+    "line": 136,
+    "original_comment": "# 查询会话，按最近活跃排序。",
+    "snapshot": "docs/learning/originals/rag/src/api/routers/chat.py.txt"
+  }
+]

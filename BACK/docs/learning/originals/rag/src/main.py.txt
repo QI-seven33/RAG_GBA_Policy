@@ -1,0 +1,16 @@
+import asyncio
+import uvicorn
+from src.api.routes import app  # 注意这里从 api/routes.py 引入 app
+
+async def main():
+    config = uvicorn.Config(
+        app=app,
+        host="127.0.0.1",
+        port=8000,
+        reload=True,
+    )
+    server = uvicorn.Server(config)
+    await server.serve()
+
+if __name__ == "__main__":
+    asyncio.run(main())

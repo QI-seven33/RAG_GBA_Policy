@@ -1,0 +1,242 @@
+[
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\api.py",
+    "snapshot": "docs/learning/originals/umi/api.py.txt",
+    "sha256": "48b1e2dc7e5419e3be63a943a054c177ccd2cbf4d1f9e9141893655d97a76d7d",
+    "comments": 59
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\main.py",
+    "snapshot": "docs/learning/originals/umi/main.py.txt",
+    "sha256": "52b450b9c8025c08828fe748b60771ac31821c3b30cd61438b66483d877879f8",
+    "comments": 0
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\archive.py",
+    "snapshot": "docs/learning/originals/umi/src/umi/archive.py.txt",
+    "sha256": "6261cc97f6abd9887874c82639dbcb3ba9e404a09953c3c29de9187c55073a06",
+    "comments": 14
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\compact_middleware.py",
+    "snapshot": "docs/learning/originals/umi/src/umi/compact_middleware.py.txt",
+    "sha256": "f6044bd6cafd1668522b120a6f2d75c606c42de4fe1ad1e5b7114fe3b350608d",
+    "comments": 38
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\config.py",
+    "snapshot": "docs/learning/originals/umi/src/umi/config.py.txt",
+    "sha256": "cfcfbbea44f3322906650053e5d4474077cec773f9ecc1e341ea9175ab077916",
+    "comments": 0
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\exceptions.py",
+    "snapshot": "docs/learning/originals/umi/src/umi/exceptions.py.txt",
+    "sha256": "a0996c1133f8c44975a095e81714195bd280236b62a535c0d988c43a144e1c59",
+    "comments": 9
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\graph.py",
+    "snapshot": "docs/learning/originals/umi/src/umi/graph.py.txt",
+    "sha256": "781124bb8e195ab2f3ab15f10b231af3c2654d27f1108a95d449084599a34a17",
+    "comments": 25
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\llm.py",
+    "snapshot": "docs/learning/originals/umi/src/umi/llm.py.txt",
+    "sha256": "535f344f149e78270e00b603821999d1a033824945dce4dbc0b02611ebd6fa21",
+    "comments": 2
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\message_utils.py",
+    "snapshot": "docs/learning/originals/umi/src/umi/message_utils.py.txt",
+    "sha256": "fe9c743a94e17e3ecf1169489fb1675f747f8aed2cc2998cf4212eea9e6ec73f",
+    "comments": 10
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\service.py",
+    "snapshot": "docs/learning/originals/umi/src/umi/service.py.txt",
+    "sha256": "1f029b3398247dd919e83a496e33a4603b6b75baf40cd997e3dfc599b1e045c8",
+    "comments": 212
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\state.py",
+    "snapshot": "docs/learning/originals/umi/src/umi/state.py.txt",
+    "sha256": "a9ebc94d3079b6a282896b24ca2c3e2faf81c2ce42bd9b89d9e8ed54806c1e77",
+    "comments": 3
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\store.py",
+    "snapshot": "docs/learning/originals/umi/src/umi/store.py.txt",
+    "sha256": "316d2984f9491be2753bb6afb0ef402a088ddfd8aa0f174c551e3fca86766977",
+    "comments": 46
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\tools.py",
+    "snapshot": "docs/learning/originals/umi/src/umi/tools.py.txt",
+    "sha256": "88fb7c41981fb12c1e6065009fa609693cbb1fb68d803cd5c52aaf2461f1970b",
+    "comments": 17
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\tool_results.py",
+    "snapshot": "docs/learning/originals/umi/src/umi/tool_results.py.txt",
+    "sha256": "f1278169acb98ecf71346e538934c703dd6bf439bb3ad6cd3bec304d47c32654",
+    "comments": 0
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\work_agent.py",
+    "snapshot": "docs/learning/originals/umi/src/umi/work_agent.py.txt",
+    "sha256": "9190281aadb673512e73b149215470619d0372a6f7b2c77cb3aa90420e777043",
+    "comments": 0
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\src\\umi\\__init__.py",
+    "snapshot": "docs/learning/originals/umi/src/umi/__init__.py.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "comments": 0
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\Seven_Umi\\Umi-main\\Back_end\\pyproject.toml",
+    "snapshot": "docs/learning/originals/umi/pyproject.toml.txt",
+    "sha256": "c23f700f732187d8748983b75ee28ae0d03c449ee5e4c5de2c85100e164bf5b1",
+    "comments": 0
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\config.py",
+    "snapshot": "docs/learning/originals/rag/src/config.py.txt",
+    "sha256": "4f400bda8b4fc2c7202a8e36116e7568c8924f4b1c368aaf654236a8140d3b89",
+    "comments": 6
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\main.py",
+    "snapshot": "docs/learning/originals/rag/src/main.py.txt",
+    "sha256": "f6344a3f879e0e253092a7be9273960d4b85e2a6e4cf0fa9ecfb4c2c7ed94413",
+    "comments": 1
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\__init__.py",
+    "snapshot": "docs/learning/originals/rag/src/__init__.py.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "comments": 0
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\api\\__init__.py",
+    "snapshot": "docs/learning/originals/rag/src/api/__init__.py.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "comments": 0
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\core\\exceptions.py",
+    "snapshot": "docs/learning/originals/rag/src/core/exceptions.py.txt",
+    "sha256": "a0996c1133f8c44975a095e81714195bd280236b62a535c0d988c43a144e1c59",
+    "comments": 9
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\db\\pg_store.py",
+    "snapshot": "docs/learning/originals/rag/src/db/pg_store.py.txt",
+    "sha256": "fe55a786cb39b39c7959e204d03e1db209e96b0d8f3a5a1f1a9b809c18e227c7",
+    "comments": 17
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\graph\\archive.py",
+    "snapshot": "docs/learning/originals/rag/src/graph/archive.py.txt",
+    "sha256": "1b9314195613384c53feca9d4f2c95ca83455cd924f93055e230a9d354fc3863",
+    "comments": 14
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\graph\\compact_middleware.py",
+    "snapshot": "docs/learning/originals/rag/src/graph/compact_middleware.py.txt",
+    "sha256": "0ea721e11d9af28f36a7ce605ef4a8a456ca6f542ba04d2769928f73cba0b1cb",
+    "comments": 38
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\graph\\graph.py",
+    "snapshot": "docs/learning/originals/rag/src/graph/graph.py.txt",
+    "sha256": "ae4f21d62100797c577d6ffece8222e762a3b0ff13eaa3dd8f389892e00fca4f",
+    "comments": 25
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\graph\\llm.py",
+    "snapshot": "docs/learning/originals/rag/src/graph/llm.py.txt",
+    "sha256": "535f344f149e78270e00b603821999d1a033824945dce4dbc0b02611ebd6fa21",
+    "comments": 2
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\graph\\state.py",
+    "snapshot": "docs/learning/originals/rag/src/graph/state.py.txt",
+    "sha256": "a9ebc94d3079b6a282896b24ca2c3e2faf81c2ce42bd9b89d9e8ed54806c1e77",
+    "comments": 3
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\graph\\tools.py",
+    "snapshot": "docs/learning/originals/rag/src/graph/tools.py.txt",
+    "sha256": "88fb7c41981fb12c1e6065009fa609693cbb1fb68d803cd5c52aaf2461f1970b",
+    "comments": 17
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\schemas\\chat.py",
+    "snapshot": "docs/learning/originals/rag/src/schemas/chat.py.txt",
+    "sha256": "5150e334afb90ec25a443e2a98f9f352e8f4d67319663bf6e2cfa4657874603b",
+    "comments": 1
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\scripts\\ingest.py",
+    "snapshot": "docs/learning/originals/rag/src/scripts/ingest.py.txt",
+    "sha256": "5e384484d7c1b5519b99bf30f0f4adef4d6cf1e375e6cef31dcfac5a0899c1ef",
+    "comments": 14
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\scripts\\__init__.py",
+    "snapshot": "docs/learning/originals/rag/src/scripts/__init__.py.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "comments": 0
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\services\\chat_service.py",
+    "snapshot": "docs/learning/originals/rag/src/services/chat_service.py.txt",
+    "sha256": "cbecc578fc4481a7fbe82afa134f9403124f5b6baf26c591cd6d8ff4d6a7a693",
+    "comments": 146
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\services\\rag.py",
+    "snapshot": "docs/learning/originals/rag/src/services/rag.py.txt",
+    "sha256": "60370b50459f13f3f79b6874605a7fdcdf014e5ccae4ca30a87098b18682e0d0",
+    "comments": 4
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\services\\__init__.py",
+    "snapshot": "docs/learning/originals/rag/src/services/__init__.py.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "comments": 0
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\test\\test_pg.py",
+    "snapshot": "docs/learning/originals/rag/src/test/test_pg.py.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "comments": 0
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\utils\\message_utils.py",
+    "snapshot": "docs/learning/originals/rag/src/utils/message_utils.py.txt",
+    "sha256": "fe9c743a94e17e3ecf1169489fb1675f747f8aed2cc2998cf4212eea9e6ec73f",
+    "comments": 10
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\src\\api\\routers\\chat.py",
+    "snapshot": "docs/learning/originals/rag/src/api/routers/chat.py.txt",
+    "sha256": "33770f555d2518d91335a83b9d8086efe682d2d0bee7641b819ee8e1fc1b99f8",
+    "comments": 38
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\pyproject.toml",
+    "snapshot": "docs/learning/originals/rag/pyproject.toml.txt",
+    "sha256": "b21dc4bc8043034cccc947cd5c7d3a20523a1c881fbdf83af3e7f224e82ad32e",
+    "comments": 0
+  },
+  {
+    "source": "E:\\SOME_SEVEN_PROJECT-57\\RAG_GBA_TalentPolicy\\docker\\docker-compose.yml",
+    "snapshot": "docs/learning/originals/rag/docker/docker-compose.yml.txt",
+    "sha256": "71e5e40184c2114d5458cc5f409c8f7216651a02edb17f850daceb0eba57eac4",
+    "comments": 0
+  }
+]

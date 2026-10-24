@@ -1,0 +1,167 @@
+# pg_store.py
+import os
+from contextlib import asynccontextmanager
+from dotenv import load_dotenv
+from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
+from psycopg_pool import AsyncConnectionPool
+from psycopg.rows import dict_row
+
+load_dotenv(override=True)
+
+DB_URI = os.getenv("DB_URI")
+
+# 全局资源：连接池和 checkpointer 分开持有
+_pool: AsyncConnectionPool | None = None
+_checkpointer: AsyncPostgresSaver | None = None
+
+
+async def init_db(pool: AsyncConnectionPool) -> None:
+    """在 PostgreSQL 中创建业务表。只依赖 pool，不依赖 saver。"""
+    # async with pool.connection() 从连接池取一个连接，用完自动归还
+    async with pool.connection() as conn:
+        async with conn.cursor() as cur:
+            # 注意：PG 的建表语法与 SQLite 不同
+            # - AUTOINCREMENT -> SERIAL
+            # - datetime('now') -> CURRENT_TIMESTAMP
+            # - INTEGER 的 0/1 -> BOOLEAN
+            # - INSERT OR IGNORE -> INSERT ... ON CONFLICT DO NOTHING
+            await cur.execute("""
+            CREATE TABLE IF NOT EXISTS umi_workspaces (
+                workspace_id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                path TEXT,
+                mode TEXT NOT NULL CHECK (mode IN ('chat', 'work')),
+                worktree_root TEXT,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+            );
+            """)
+
+            await cur.execute("""
+            INSERT INTO umi_workspaces (workspace_id, name, path, mode)
+            VALUES ('default_chat', 'Chat', NULL, 'chat')
+            ON CONFLICT (workspace_id) DO NOTHING;
+            """)
+
+            await cur.execute("""
+            CREATE TABLE IF NOT EXISTS umi_threads (
+                thread_id TEXT PRIMARY KEY,
+                workspace_id TEXT NOT NULL,
+                title TEXT NOT NULL DEFAULT '新对话',
+                created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                pinned BOOLEAN NOT NULL DEFAULT FALSE,
+                active_leaf_thread_id TEXT,
+                worktree_path TEXT,
+                CONSTRAINT fk_umi_threads_workspace
+                    FOREIGN KEY (workspace_id)
+                    REFERENCES umi_workspaces (workspace_id)
+                    ON DELETE CASCADE
+            );
+            """)
+
+            await cur.execute("""
+            CREATE TABLE IF NOT EXISTS umi_message_versions (
+                id SERIAL PRIMARY KEY,
+                thread_id TEXT NOT NULL,
+                version_group_id TEXT NOT NULL,
+                branch_num INTEGER NOT NULL,
+                hidden_thread_id TEXT NOT NULL,
+                kind TEXT NOT NULL,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                CONSTRAINT uq_message_versions_branch
+                    UNIQUE (thread_id, version_group_id, branch_num),
+                CONSTRAINT fk_umi_message_versions_thread
+                    FOREIGN KEY (thread_id)
+                    REFERENCES umi_threads (thread_id)
+                    ON DELETE CASCADE
+            );
+            """)
+
+            await cur.execute("""
+            CREATE TABLE IF NOT EXISTS umi_message_archive (
+                id SERIAL PRIMARY KEY,
+                thread_id TEXT NOT NULL,
+                leaf_thread_id TEXT NOT NULL,
+                message_id TEXT,
+                version_group_id TEXT,
+                version_num INTEGER NOT NULL DEFAULT 0,
+                role TEXT NOT NULL,
+                content TEXT NOT NULL,
+                additional_kwargs TEXT NOT NULL DEFAULT '{}',
+                created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                CONSTRAINT fk_umi_message_archive_thread
+                    FOREIGN KEY (thread_id)
+                    REFERENCES umi_threads (thread_id)
+                    ON DELETE CASCADE
+            );
+            """)
+
+            await cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_umi_message_archive_thread
+                ON umi_message_archive (thread_id, leaf_thread_id);
+            """)
+
+            await cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_umi_threads_workspace
+                ON umi_threads (workspace_id, pinned, updated_at);
+            """)
+
+
+async def get_checkpointer() -> AsyncPostgresSaver:
+    """对外暴露的唯一入口：获取 checkpointer。业务层只调这个。"""
+    global _pool, _checkpointer
+    if _checkpointer is None:
+        raise RuntimeError("PG store not initialized. Call init_pg_store() first.")
+    return _checkpointer
+
+
+async def get_pool() -> AsyncConnectionPool:
+    """如果你未来需要直接写 SQL 查业务表，从这里拿 pool。"""
+    global _pool
+    if _pool is None:
+        raise RuntimeError("PG pool not initialized.")
+    return _pool
+
+
+@asynccontextmanager
+async def init_pg_store():
+    """
+    在 FastAPI lifespan 中调用。
+    创建连接池 -> 初始化 checkpointer -> 建业务表。
+    退出时自动清理。
+    """
+    global _pool, _checkpointer
+
+    if _pool is not None:
+        raise RuntimeError("PG store is already initialized")
+
+    # 1. 创建连接池（官方推荐配置：autocommit + dict_row）
+    _pool = AsyncConnectionPool(
+        conninfo=DB_URI,
+        min_size=1,
+        max_size=10,
+        open=False,
+        kwargs={
+            "autocommit": True,           # .setup() 需要
+            "row_factory": dict_row,      # PostgresSaver 内部用字典取值
+            "prepare_threshold": 0,       # 避免 prepared statement 缓存问题
+        },
+    )
+    await _pool.open(wait=True, timeout=10)
+
+    try:
+        # 2. 用 pool 实例化 checkpointer
+        _checkpointer = AsyncPostgresSaver(_pool)
+        await _checkpointer.setup()       # 创建 LangGraph 的 checkpoint 表
+
+        # 3. 创建你的业务表（独立函数，职责清晰）
+        await init_db(_pool)
+
+        yield  # 把控制权交还给 FastAPI
+
+    finally:
+        # 4. 清理：先关 pool，checkpointer 随 pool 一起失效
+        if _pool:
+            await _pool.close()
+        _pool = None
+        _checkpointer = None
