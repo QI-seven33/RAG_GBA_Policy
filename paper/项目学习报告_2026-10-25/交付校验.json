@@ -1,0 +1,31 @@
+{
+  "checked_on": "2026-10-25",
+  "corpus_captured_at": "2026-10-25T00:27:57+08:00",
+  "raw_files_analyzed": 35,
+  "pure_function_chunk_total": 543,
+  "result": "passed",
+  "markdown_documents": 10,
+  "markdown_characters": 67980,
+  "chinese_characters": 24014,
+  "validated_local_links": 189,
+  "validated_source_line_links": 99,
+  "code_fence_markers": 54,
+  "official_reference_urls": [
+    "https://docs.langchain.com/oss/python/langchain/agents",
+    "https://docs.langchain.com/oss/python/langchain/middleware/built-in",
+    "https://docs.langchain.com/oss/python/langchain/streaming",
+    "https://docs.langchain.com/oss/python/langgraph/persistence",
+    "https://docs.python.org/3.13/library/asyncio-task.html",
+    "https://fastapi.tiangolo.com/advanced/events/",
+    "https://qdrant.tech/documentation/search/hybrid-queries/",
+    "https://www.psycopg.org/psycopg3/docs/advanced/pool.html"
+  ],
+  "original_files_unchanged": 126,
+  "original_learning_snapshots": 40,
+  "original_python_comments": 780,
+  "source_symbol_index_matches": true,
+  "project_code_modified_by_report": false,
+  "database_or_model_tests_run_for_report": false,
+  "note": "源文件、依赖锁、纯函数和文档静态校验；不是全项目集成测试结果。",
+  "errors": []
+}

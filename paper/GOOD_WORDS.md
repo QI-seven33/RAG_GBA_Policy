@@ -4,19 +4,48 @@
 
 本系统采用余弦相似度（COSINE）作为向量距离度量。Qdrant 官方文档指出，对于文本嵌入和语义检索任务，余弦相似度是最常用的度量方式，且 Qdrant 会自动对 COSINE 集合中的向量进行归一化，保证排序行为的一致性。点积（DOT）虽然更快，但会受向量长度影响，更适合推荐排序场景；欧几里得距离和曼哈顿距离则更适用于空间数据或自定义特征场景，不适合本系统的政策文本语义检索需求。
 
+***（目前又加入了稀疏向量）***下面又加了sparse_embeddings = list(sparse_model.embed(chunks))用来生成稀疏向量，又在在下面PointStruct里面，更改了vectors_config参数
+},（2026.10.24--21:37）
+
+下面的 process_file( ) 也更新了，其在于BM25 模型（`Qdrant/bm25`）本身的分词逻辑主要面向英文——英文天然有空格分隔单词，而中文是连续写的，没有空格。如果直接把一整段中文丢给 FastEmbed 的 BM25，它可能无法正确切词，甚至在某些实现里会直接报错（你注释里写的 “panic” 就是指程序崩溃）。
+
+```
+# 新增：生成稀疏向量。必须和 chunk 一一对应，所以先对每个 chunk 做 jieba 分词，
+# 再用同一个 BM25 模型批量生成。顺序与 chunks 一致，后面用下标 i 对齐。
+tokenized_chunks = [_tokenize_for_bm25(c) for c in chunks]
+sparse_embeddings = list(sparse_model.embed(tokenized_chunks))
+```
+
 **对应代码**：`E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\BACK\src\gba_policy\scripts\ingest.py`
 
 ```python
+#新加入的 uv add fastembed包（2026.10.24）
+from fastembed import SparseTextEmbedding
+sparse_model = SparseTextEmbedding(model_name="Qdrant/bm25")
+
+
 def init_collection():
     """初始化向量库集合"""
     # 先检查库里有没有叫 gba_policies 的集合，防止重复创建报错
     if not qdrant.collection_exists(COLLECTION_NAME):
         qdrant.create_collection(
             collection_name=COLLECTION_NAME,
-            vectors_config=models.VectorParams(
-                size=EMBEDDING_DIM,  # 向量的维度
-                distance=models.Distance.COSINE  # 计算相似度的方法
-            )
+            # 稠密向量配置
+            # 注意：这里必须写成命名向量字典 {"dense": ...}，不能直接传 VectorParams。
+            # 因为下面还要配置 sparse_vectors_config，Qdrant 要求多向量共存时 dense 也必须命名。
+            vectors_config={
+                "dense": models.VectorParams(
+                    size=EMBEDDING_DIM,  # 向量的维度
+                    distance=models.Distance.COSINE  # 计算相似度的方法
+                ),
+            },
+            # 稀疏向量配置
+            sparse_vectors_config={
+                "sparse": models.SparseVectorParams(
+                    # IDF 是 逆文档频率（Inverse Document Frequency）。它的作用是：越罕见的词，权重越高；越常见的词（如“的”“是”），权重越低。这是 BM25 算法的核心组成部分
+                    modifier=models.Modifier.IDF  # 关键：BM25 需要 IDF 加权
+                ),
+            },
         )
         print(f" 已创建集合: {COLLECTION_NAME}")
     else:
@@ -32,9 +61,31 @@ def init_collection():
         field_name="status",
         field_schema=models.PayloadSchemaType.KEYWORD,
     )
+    
 ```
 
-## 二、Payload 索引的作用与原理
+![image-20261024222615282](E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\paper\image\image-20261024222615282.png)
+
+### 🎯 Dense 向量：固定维度，代表“语义坐标”
+
+你用的 embedding 模型（比如 `text-embedding-3-small` 或类似模型）会固定输出 1024 个浮点数。这 1024 个数字共同构成一个语义空间中的坐标点，**每一个维度都参与计算**，没有“空位”的概念。所以你在 Qdrant 里看到 `dense` 的 Length 永远是 1024，这是模型结构决定的，不会随文本内容变化。
+
+### 🧩 Sparse 向量：只存“非零项”，长度等于命中词数
+
+Sparse 向量背后的逻辑是 **BM25 词袋模型**。它的“完整维度”理论上等于词表大小（可能几万甚至几十万），但绝大多数维度都是 0，因为一个文本块里只包含词表中的一小部分词。
+
+Qdrant 为了节省存储，**只物理存储那些非零的维度**（也就是 `indices` 和 `values` 两个数组）。你在 Dashboard 看到的 `Length: 124`，意思就是：这个 chunk 经过分词后，**有 124 个词（或 token）在词表中存在且权重非零**。换一个 chunk，命中的词数不同，Length 就会变成 80、200、150 等等，所以“多长的都有”。
+
+### 📊 一个直观的对比
+
+| 特性             | Dense 向量                 | Sparse 向量（BM25）         |
+| :--------------- | :------------------------- | :-------------------------- |
+| **长度含义**     | 模型固定的语义维度数       | 当前文本**非零词项**的个数  |
+| **你看到的数值** | 固定 1024                  | 124、80、200…（随文本变化） |
+| **是否包含零值** | 不包含零，每个维度都有数值 | 只存非零，零值不占存储      |
+| **核心作用**     | 捕捉语义相似性             | 精确匹配关键词/文号         |
+
+## 二、Payload 索引的作用与原理(看起来资料落后了，注意分辨)
 
 为 `city` 和 `status` 创建的 `keyword` 索引，本质上是让 Qdrant 在过滤时能“直接查找”而非“逐条扫描”。它的作用远不止加速过滤本身，还深刻影响了向量搜索的执行方式。
 
@@ -192,3 +243,141 @@ async def search_policy(query: str) -> tuple[str, SearchArtifact]:
         latency_ms=int((time.monotonic() - start) * 1000),
     )
 ```
+
+
+
+## 七、切分探索
+
+
+
+![image-20261106211557294](C:\Users\sevan\AppData\Roaming\Typora\typora-user-images\image-20261106211557294.png)
+
+
+
+```
+#eval_queries.json
+[
+  {
+    "id": "Q1",
+    "category": "精确文号",
+    "query": "广州市引进人才入户管理办法的发文字号是多少？",
+    "expected_chunk_id": "gz_rencai_2025_003_0"
+  },
+  {
+    "id": "Q2",
+    "category": "精确数字",
+    "query": "博士研究生学历的人才，入户年龄限制是几岁？",
+    "expected_chunk_id": "gz_rencai_2025_003_5"
+  },
+  {
+    "id": "Q3",
+    "category": "口语化",
+    "query": "我是在广州刚毕业的大学生，想留下来工作并落户，需要满足哪些条件？",
+    "expected_chunk_id": "gz_rencai_2025_003_5"
+  },
+  {
+    "id": "Q4",
+    "category": "特定资格",
+    "query": "深圳的鹏城工匠可以通过什么方式申报？",
+    "expected_chunk_id": "sz_rencai_2016_009_8"
+  },
+  {
+    "id": "Q5",
+    "category": "精确数字",
+    "query": "如果在深圳评上了鹏城工匠，政府一次性发多少钱？",
+    "expected_chunk_id": "sz_rencai_2016_009_20"
+  }
+]
+
+```
+
+#测试
+
+```
+# eval/run_hit3.py
+import json
+import sys
+from pathlib import Path
+
+# 确保能正确 import 到 src 下的 gba_policy 模块
+BACK_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BACK_DIR / "src"))
+
+from gba_policy.services.rag import retrieve_policy
+
+
+def run_eval():
+    json_path = Path(__file__).parent / "eval_queries.json"
+    with open(json_path, "r", encoding="utf-8") as f:
+        dataset = json.load(f)
+
+    print("=" * 60)
+    print(f"🚀 开始评测，共 {len(dataset)} 条测试集")
+    print("=" * 60)
+
+    stats = {
+        "dense": {"hit": 0, "miss_ids": []},
+        "hybrid": {"hit": 0, "miss_ids": []}
+    }
+
+    for item in dataset:
+        q_id = item["id"]
+        query = item["query"]
+        expected = item["expected_chunk_id"]
+
+        # 跳过还没填 ID 的
+        if "TODO" in expected:
+            print(f"[{q_id}] ⚠️ 跳过（未填写 expected_chunk_id）")
+            continue
+
+        print(f"\n[{q_id}] {item['category']}")
+        print(f"  🔍 Query: {query}")
+
+        # 统一处理无答案负例
+        if expected == "none":
+            expected_list = []
+        else:
+            # 允许一个 query 对应多个正确块（用逗号分隔）
+            expected_list = [e.strip() for e in str(expected).split(",")]
+
+        # --- 测 Dense ---
+        # 强制设阈值为 0.0，防止被系统默认的 0.5 截断
+        res_dense = retrieve_policy(query, top_k=3, mode="dense", score_threshold=0.0)
+        dense_ids = [src.chunk_id for src in res_dense["sources"]]
+
+        is_dense_hit = any(eid in dense_ids for eid in expected_list) if expected_list else (len(dense_ids) == 0)
+        if is_dense_hit:
+            stats["dense"]["hit"] += 1
+            print(f"  ✅ Dense 命中: {dense_ids}")
+        else:
+            stats["dense"]["miss_ids"].append(q_id)
+            print(f"  ❌ Dense 未命中 (期望: {expected}) 实际返回: {dense_ids}")
+
+        # --- 测 Hybrid ---
+        res_hybrid = retrieve_policy(query, top_k=3, mode="hybrid")
+        hybrid_ids = [src.chunk_id for src in res_hybrid["sources"]]
+
+        is_hybrid_hit = any(eid in hybrid_ids for eid in expected_list) if expected_list else (len(hybrid_ids) == 0)
+        if is_hybrid_hit:
+            stats["hybrid"]["hit"] += 1
+            print(f"  ✅ Hybrid 命中: {hybrid_ids}")
+        else:
+            stats["hybrid"]["miss_ids"].append(q_id)
+            print(f"  ❌ Hybrid 未命中 (期望: {expected}) 实际返回: {hybrid_ids}")
+
+    print("\n" + "=" * 60)
+    print("📊 最终评测报告 (Hit@3)")
+    print("=" * 60)
+    total = len(dataset)
+    print(f"Dense  模式: {stats['dense']['hit']}/{total} (未命中: {stats['dense']['miss_ids']})")
+    print(f"Hybrid 模式: {stats['hybrid']['hit']}/{total} (未命中: {stats['hybrid']['miss_ids']})")
+    print("=" * 60)
+
+
+if __name__ == "__main__":
+    run_eval()
+```
+
+![image-20261107202059676](C:\Users\sevan\AppData\Roaming\Typora\typora-user-images\image-20261107202059676.png)
+
+![image-20261107202111362](C:\Users\sevan\AppData\Roaming\Typora\typora-user-images\image-20261107202111362.png)

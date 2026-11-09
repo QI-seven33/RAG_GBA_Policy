@@ -50,17 +50,10 @@ def retrieve_policy(
     # 新增：生成查询侧的稀疏向量。分词方式必须和 ingest 侧一致，否则词表对不上。
     sparse_vec = list(sparse_model.embed([_tokenize_for_bm25(query)]))[0]
 
+
     # 启发式城市识别，后续可替换为 LLM 提取或 query 预处理
     # 注意：这段必须在执行 query_points 之前完成，否则 query_filter 永远是 None，城市过滤不生效。
     query_filter = None
-    if "广州" in query:
-        query_filter = models.Filter(
-            must=[models.FieldCondition(key="city", match=models.MatchValue(value="广州"))]
-        )
-    elif "深圳" in query:
-        query_filter = models.Filter(
-            must=[models.FieldCondition(key="city", match=models.MatchValue(value="深圳"))]
-        )
 
     if mode == "dense":
         threshold = score_threshold if score_threshold is not None else DEFAULT_SCORE_THRESHOLD
@@ -113,7 +106,7 @@ def retrieve_policy(
         section = payload.get("section_title", "未知条款")
         doc_id = payload.get("document_id", "")
         context_texts.append(
-            f"【来源：《{title}》（{section}）| 文档ID: {doc_id}】\n{text}"
+            f"【来源：《{title}》 | 发文字号：{payload.get('policy_no')} | 适用城市：{payload.get('city')} | 章节：{section}】\n{text}"
         )
 
         sources.append(PolicySource(

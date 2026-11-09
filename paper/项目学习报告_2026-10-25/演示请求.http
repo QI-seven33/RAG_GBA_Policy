@@ -1,0 +1,39 @@
+# PyCharm HTTP Client 学习模板；不会自动执行。
+# 请先启动 BACK/main.py，并把 threadId 改为自己的独立测试会话。
+# stream 会调用本机后端配置的模型 / Embedding，可能产生费用并保存状态。
+# 这里只提供正常发送和只读查询；分支操作请按报告复制真实 messageId 和重放参数。
+@baseUrl = http://127.0.0.1:8000
+@threadId = study-policy-001
+
+### 1. 服务连通性；还需看 policy_collection_exists
+GET {{baseUrl}}/health
+
+### 2. 工作区
+GET {{baseUrl}}/api/workspaces
+
+### 3. 发起聊天（可能付费；流响应的显示方式取决于 IDE）
+POST {{baseUrl}}/api/chat/stream
+Content-Type: application/json
+Accept: text/event-stream
+
+{
+  "thread_id": "{{threadId}}",
+  "workspace_id": "default_chat",
+  "query": "广州硕士人才入户的年龄条件是什么？"
+}
+
+### 4. 当前活跃分支的历史
+POST {{baseUrl}}/api/chat/history
+Content-Type: application/json
+
+{
+  "thread_id": "{{threadId}}",
+  "limit": 20,
+  "before": null
+}
+
+### 5. 会话列表
+GET {{baseUrl}}/api/chat/threads?workspace_id=default_chat
+
+### 6. 版本映射
+GET {{baseUrl}}/api/chat/thread/{{threadId}}/versions

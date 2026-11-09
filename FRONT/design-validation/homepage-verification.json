@@ -1,0 +1,56 @@
+{
+  "desktop": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "scrollWidth": 1440,
+    "overflow": false,
+    "broken": [],
+    "theme": "dark",
+    "documentHeight": 10002
+  },
+  "light": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "scrollWidth": 1440,
+    "overflow": false,
+    "broken": [],
+    "theme": "light",
+    "documentHeight": 10002
+  },
+  "mobile": {
+    "viewport": [
+      375,
+      812
+    ],
+    "scrollWidth": 375,
+    "overflow": false,
+    "broken": [],
+    "theme": "dark",
+    "documentHeight": 10991
+  },
+  "reduced": {
+    "animations": 0,
+    "sticky": "relative"
+  },
+  "consoleErrors": [],
+  "interactions": [
+    "manual hero gallery",
+    "city tabs",
+    "city to policy filter",
+    "policy search and empty results",
+    "bookmark and persistence",
+    "policy source dialog",
+    "question prefill and persistence",
+    "scenario tabs",
+    "reading guide tabs",
+    "FAQ",
+    "theme switch",
+    "mobile navigation",
+    "mobile modal",
+    "Escape close"
+  ]
+}

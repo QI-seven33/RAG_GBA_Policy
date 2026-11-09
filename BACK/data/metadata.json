@@ -1,18 +1,303 @@
 {
-  "shenzhen_policy.txt": {
+  "001.txt": {
+    "document_id": "gd_rencai_2026_001",
+    "title": "《关于印发广东省文物博物专业技术人才职称评价标准条件的通知》的政策解读",
+    "policy_no": "",
+    "source_url": "",
+    "city": "广东",
+    "status": "现行",
+    "note": "政策解读，对应通知原文未单独收录"
+  },
+  "002.txt": {
     "document_id": "sz_rencai_2026_002",
     "title": "深圳市人力资源和社会保障局关于延长《深圳市鹏城工匠评选办法》有效期的通知",
     "policy_no": "深人社规〔2026〕2号",
     "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1431/content/post_13037360.html",
     "city": "深圳",
-    "status": "现行"
+    "status": "现行",
+    "note": "有效期延长至2029年10月25日；文末附《深圳市鹏城工匠评选办法》全文，与009.txt重复"
   },
-  "guangzhou_policy.txt": {
-    "document_id": "gz_rencai_2025_009",
-    "title": "广州市引进人才入户管理办法",
+  "003.txt": {
+    "document_id": "gz_rencai_2025_003",
+    "title": "广州市人民政府办公厅关于重新发布广州市引进人才入户管理办法的通知",
     "policy_no": "穗府办规〔2025〕9号",
     "source_url": "https://www.gz.gov.cn/gzzcwjk/gzdata/content/mpost_10343143.html",
     "city": "广州",
+    "status": "现行",
+    "note": "自2025年7月4日印发之日起施行，有效期至2026年12月31日"
+  },
+  "004.txt": {
+    "document_id": "gd_rencai_2026_004",
+    "title": "《关于印发广东省标准化计量质量工程技术人才职称评价标准条件的通知》的政策解读",
+    "policy_no": "",
+    "source_url": "",
+    "city": "广东",
+    "status": "现行",
+    "note": "政策解读，对应通知原文未单独收录"
+  },
+  "005.txt": {
+    "document_id": "gd_rencai_2024_005",
+    "title": "广东省技能人才发展条例",
+    "policy_no": "",
+    "source_url": "https://www.gdpc.gov.cn/gdrdw/zyfb/ggtz/content/post_198174.html",
+    "city": "广东",
+    "status": "现行",
+    "note": "2024年5月30日通过，2024年7月1日起施行"
+  },
+  "006.txt": {
+    "document_id": "gz_rencai_2026_006",
+    "title": "广州市人力资源和社会保障局关于做好第三届粤港澳大湾区博士博士后创新创业大赛参赛工作的通知",
+    "policy_no": "",
+    "source_url": "https://rsj.gz.gov.cn/ywzt/ztbd/bwyc/bsh/content/post_10835834.html",
+    "city": "广州",
+    "status": "现行",
+    "note": "赛事通知，大赛时间为2026年5月底至10月底"
+  },
+  "007.txt": {
+    "document_id": "gz_rencai_2024_007",
+    "title": "广州市人力资源和社会保障局关于印发广州市博士后管理服务工作实施办法的通知",
+    "policy_no": "穗人社规字〔2024〕5号",
+    "source_url": "https://www.gz.gov.cn/gfxwj/sbmgfxwj/gzsrlzyhshbzj/content/post_10042886.html",
+    "city": "广州",
     "status": "现行"
+  },
+  "008.txt": {
+    "document_id": "gz_rencai_2025_008",
+    "title": "广州市人力资源和社会保障局关于印发《高技能人才与专业技术人才职业融合发展试点实施方案》的通知",
+    "policy_no": "穗人社函〔2025〕442号",
+    "source_url": "",
+    "city": "广州",
+    "status": "现行",
+    "note": "来源链接暂缺"
+  },
+  "009.txt": {
+    "document_id": "sz_rencai_2016_009",
+    "title": "深圳市鹏城工匠评选办法",
+    "policy_no": "深人社规〔2016〕16号",
+    "source_url": "http://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_8967867.html",
+    "city": "深圳",
+    "status": "现行",
+    "note": "有效期已延长至2029年10月25日（见002.txt）"
+  },
+  "010.txt": {
+    "document_id": "gj_rencai_2019_010",
+    "title": "粤港澳大湾区发展规划纲要",
+    "policy_no": "",
+    "source_url": "https://www.gov.cn/zhengce/2019-02/18/content_5366593.htm",
+    "city": "国家",
+    "status": "现行"
+  },
+  "011.txt": {
+    "document_id": "sz_rencai_2023_011",
+    "title": "深圳经济特区人才工作条例",
+    "policy_no": "",
+    "source_url": "http://www.sz.gov.cn/zfgb/2023/gb1312/content/post_11027367.html",
+    "city": "深圳",
+    "status": "现行",
+    "note": "2023年10月31日修订通过，2023年12月1日起施行"
+  },
+  "012.txt": {
+    "document_id": "zh_rencai_2013_012",
+    "title": "珠海经济特区人才开发促进条例",
+    "policy_no": "",
+    "source_url": "http://www.gd.gov.cn/zwgk/wjk/zcfgk/content/post_4094672.html",
+    "city": "珠海",
+    "status": "现行",
+    "note": "2013年10月1日起施行"
+  },
+  "013.txt": {
+    "document_id": "gj_rencai_2019_013",
+    "title": "中共中央 国务院关于支持深圳建设中国特色社会主义先行示范区的意见",
+    "policy_no": "",
+    "source_url": "https://www.gov.cn/gongbao/content/2019/content_5425325.htm",
+    "city": "国家",
+    "status": "现行"
+  },
+  "014.txt": {
+    "document_id": "gj_rencai_2021_014",
+    "title": "横琴粤澳深度合作区建设总体方案",
+    "policy_no": "",
+    "source_url": "https://www.gov.cn/zhengce/2021-09/05/content_5635547.htm",
+    "city": "国家",
+    "status": "现行"
+  },
+  "015.txt": {
+    "document_id": "gj_rencai_2022_015",
+    "title": "广州南沙深化面向世界的粤港澳全面合作总体方案",
+    "policy_no": "",
+    "source_url": "https://www.gov.cn/zhengce/zhengceku/2022-06/14/content_5695623.htm",
+    "city": "国家",
+    "status": "现行"
+  },
+  "016.txt": {
+    "document_id": "gj_rencai_2021_016",
+    "title": "关于支持港澳青年在粤港澳大湾区就业创业的实施意见",
+    "policy_no": "人社部发〔2021〕75号",
+    "source_url": "https://www.gov.cn/zhengce/zhengceku/2021-10/01/content_5640665.htm",
+    "city": "国家",
+    "status": "现行"
+  },
+  "017.txt": {
+    "document_id": "gj_rencai_2019_017",
+    "title": "关于粤港澳大湾区个人所得税优惠政策的通知",
+    "policy_no": "财税〔2019〕31号",
+    "source_url": "https://www.gov.cn/zhengce/zhengceku/2019-10/15/content_5439853.htm",
+    "city": "国家",
+    "status": "已延期",
+    "note": "执行期为2019年1月1日至2023年12月31日；已由财税〔2023〕34号延续至2027年12月31日"
+  },
+  "018.txt": {
+    "document_id": "gd_rencai_2018_018",
+    "title": "广东省人才发展条例",
+    "policy_no": "",
+    "source_url": "https://www.gdzz.gov.cn/rcgz/zccx/content/post_141.html",
+    "city": "广东",
+    "status": "现行",
+    "note": "2018年11月29日通过，2019年1月1日起施行"
+  },
+  "019.txt": {
+    "document_id": "gd_rencai_2023_019",
+    "title": "广东省人民政府关于印发广东省人才优粤卡实施办法的通知",
+    "policy_no": "粤府〔2023〕29号",
+    "source_url": "http://hrss.gd.gov.cn/zcfg/zcfgk/content/post_4152018.html",
+    "city": "广东",
+    "status": "现行",
+    "note": "办法自2023年5月1日起施行，有效期5年"
+  },
+  "020.txt": {
+    "document_id": "sz_rencai_2024_020",
+    "title": "深圳市人力资源和社会保障局关于印发《深圳市博士后工作管理规定》的通知",
+    "policy_no": "深人社规〔2024〕2号",
+    "source_url": "http://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_11716762.html",
+    "city": "深圳",
+    "status": "现行",
+    "note": "2025年1月1日起实施，有效期5年"
+  },
+  "021.txt": {
+    "document_id": "sz_rencai_2014_021",
+    "title": "深圳市人才安居办法",
+    "policy_no": "深圳市人民政府令第273号",
+    "source_url": "http://www.sz.gov.cn/gkmlpt/content/7/7786/mpost_7786729.html",
+    "city": "深圳",
+    "status": "现行",
+    "note": "2015年1月1日起施行"
+  },
+  "022.txt": {
+    "document_id": "dg_rencai_2025_022",
+    "title": "关于印发《东莞市人才分类评价实施办法》的通知",
+    "policy_no": "东人社规〔2025〕4号",
+    "source_url": "https://www.dg.gov.cn/zwgk/zfgb/zxzc/content/post_4560984.html",
+    "city": "东莞",
+    "status": "现行"
+  },
+  "023.txt": {
+    "document_id": "mo_rencai_2023_023",
+    "title": "澳门特别行政区人才引进制度",
+    "policy_no": "",
+    "source_url": "https://www.cdqq.gov.mo/zh-hant/talent-recruitment-system/",
+    "city": "澳门",
+    "status": "现行",
+    "note": "澳门人才发展委员会制度简介页，第7/2023号法律原文未收录"
+  },
+  "024.txt": {
+    "document_id": "sz_rencai_2023_024",
+    "title": "前海深港现代服务业合作区总体发展规划",
+    "policy_no": "",
+    "source_url": "http://qh.sz.gov.cn/sygnan/xxgk/xxgkml/zcfg/content/post_11075708.html",
+    "city": "深圳",
+    "status": "现行"
+  },
+  "025.txt": {
+    "document_id": "gz_rencai_2026_025",
+    "title": "广州市南沙人才发展促进条例",
+    "policy_no": "",
+    "source_url": "https://www.cnbayarea.org.cn/policy/policyrelease/policies/content/post_1340691.html",
+    "city": "广州",
+    "status": "现行",
+    "note": "2026年11月1日起施行"
+  },
+  "026.txt": {
+    "document_id": "sz_rencai_2023_026",
+    "title": "河套深港科技创新合作区深圳园区发展规划",
+    "policy_no": "国发〔2023〕12号",
+    "source_url": "https://www.cnbayarea.org.cn/policy/policyrelease/policies/content/post_1125892.html",
+    "city": "深圳",
+    "status": "现行"
+  },
+  "027.txt": {
+    "document_id": "sz_rencai_2021_027",
+    "title": "全面深化前海深港现代服务业合作区改革开放方案",
+    "policy_no": "",
+    "source_url": "https://www.cnbayarea.org.cn/policy/policyrelease/policies/content/post_561654.html",
+    "city": "深圳",
+    "status": "现行"
+  },
+  "028.txt": {
+    "document_id": "gd_rencai_2025_028",
+    "title": "支持港澳青年在粤港澳大湾区就业创业的实施细则",
+    "policy_no": "",
+    "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4829394.html",
+    "city": "广东",
+    "status": "现行",
+    "note": "2025年10月24日起执行，有效期5年；同步废止粤人社规〔2022〕7号"
+  },
+  "029.txt": {
+    "document_id": "gd_rencai_2023_029",
+    "title": "关于加强新时代广东高技能人才队伍建设的实施意见",
+    "policy_no": "",
+    "source_url": "http://www.gd.gov.cn/gdywdt/gdyw/content/post_4328623.html",
+    "city": "广东",
+    "status": "现行"
+  },
+  "030.txt": {
+    "document_id": "gd_rencai_2024_030",
+    "title": "广东省人力资源和社会保障厅等八部门关于实施广东省高技能领军人才培育计划的通知",
+    "policy_no": "粤人社发〔2024〕17号",
+    "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/dwjs/content/post_4477030.html",
+    "city": "广东",
+    "status": "现行",
+    "note": "培育计划周期为2024—2026年"
+  },
+  "031.txt": {
+    "document_id": "hk_rencai_2022_031",
+    "title": "香港高端人才通行证计划",
+    "policy_no": "",
+    "source_url": "https://www.immd.gov.hk/hkt/services/visas/TTPS.html",
+    "city": "香港",
+    "status": "现行",
+    "note": "香港入境事务处页面，繁体中文"
+  },
+  "032.txt": {
+    "document_id": "gd_rencai_2025_032",
+    "title": "广东省“技能照亮前程 人才赋能产业”大规模职业技能提升培训行动方案（2025—2027年）",
+    "policy_no": "",
+    "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/dwjs/content/post_4733997.html",
+    "city": "广东",
+    "status": "现行"
+  },
+  "033.txt": {
+    "document_id": "gd_rencai_2023_033",
+    "title": "关于进一步加强职称评审工作的通知",
+    "policy_no": "",
+    "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/dwjs/content/post_4172161.html",
+    "city": "广东",
+    "status": "现行"
+  },
+  "034.txt": {
+    "document_id": "gd_rencai_2026_034",
+    "title": "广东省人力资源和社会保障厅关于开展国（境）外职业技能水平比照采认工作的通知",
+    "policy_no": "粤人社规〔2026〕13号",
+    "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4919682.html",
+    "city": "广东",
+    "status": "现行"
+  },
+  "035.txt": {
+    "document_id": "gd_rencai_2025_035",
+    "title": "广东省深化产教评技能生态链建设实施办法（试行）",
+    "policy_no": "粤人社规〔2025〕25号",
+    "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4742329.html",
+    "city": "广东",
+    "status": "现行",
+    "note": "自印发之日起实施，有效期3年"
   }
 }

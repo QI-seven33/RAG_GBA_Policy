@@ -76,6 +76,22 @@ uv run gba-ingest
 
 返回保留原 SSE 事件 `message`、`tool_call`、`tool_result`、`done`。同一 thread_id 继续追问；编辑重发、重新生成、版本切换、历史分页和停止生成接口也在 Swagger 中。
 
+两条与前端展示有关的约定：
+
+- 图的 `recursion_limit` 提到 60（`chat/service.py` 的 `chat_stream`）。默认 25 会在中间件自己的
+  工具／模型限额生效之前先把整轮打断，回答只剩一句「服务节点异常」。60 步之后由
+  `ToolCallLimitMiddleware` / `ModelCallLimitMiddleware` 接管，走到 `force_answer_node` 强行产出答案。
+- 整轮没有任何 `message` 帧时（上面那种被截断的情况，或 `force_answer_node` 用 `ainvoke`
+  一次性生成），`chat_stream` 会回读图的最终状态，把最后一条有内容的 AI 消息补发成一条完整的
+  `message` 帧。不补的话前端只能看到来源、正文是空的。
+
+历史接口（`POST /api/chat/history`）返回的消息现在带着这一轮的政策依据：
+
+- 检索结果存在 ToolMessage 的 `artifact` 里，`_flatten_messages` 会把它挂到本轮最后一条回答的
+  `sources` / `evidenceStatus` 上。前端刷新会话后仍能显示「依据」，不必重新检索。
+- 模型偶尔会先说一句「我会在本地政策库中检索」再给正式回答。同一轮里连续的 AI 消息会合并成
+  一条（ID 取最后一段），这样历史条数与前端拼出来的气泡一致，`message_id` 也能用于重新生成。
+
 ## 验证与学习资料
 
 ```powershell

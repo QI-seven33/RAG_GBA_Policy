@@ -248,15 +248,72 @@ def _version_num(msg) -> int:
 # 扁平化消息（用 LangChain msg.id 做稳定 ID）
 # ─────────────────────────────────────────────────────────────
 
+def _artifact_evidence(artifact) -> tuple[list[dict], str | None]:
+    """
+    从工具消息的 artifact 里取出检索来源和证据状态。
+
+    checkpoint 读回来的是 dict（LangGraph 反序列化后的形态），运行时是
+    SearchArtifact 对象，两种都要认。返回的 sources 是可直接喂给前端的字典。
+    """
+    if artifact is None:
+        return [], None
+
+    if isinstance(artifact, dict):
+        raw_sources = artifact.get("sources") or []
+        evidence = artifact.get("evidence_status")
+    else:
+        raw_sources = [
+            src.model_dump(mode="json")
+            for src in (getattr(artifact, "sources", None) or [])
+            if hasattr(src, "model_dump")
+        ]
+        evidence = getattr(artifact, "evidence_status", None)
+
+    sources = [
+        src for src in raw_sources
+        if isinstance(src, dict) and (src.get("url") or src.get("chunk_id"))
+    ]
+    if evidence not in ("found", "empty"):
+        evidence = None
+    return sources, evidence
+
+
+def _source_key(source: dict) -> tuple:
+    return (
+        source.get("chunk_id") or "",
+        source.get("url") or "",
+        source.get("section_title") or "",
+    )
+
+
 def _flatten_messages(raw_messages: list) -> list[dict]:
     """
     把 LangGraph 的原始消息数组扁平化成前端可用的消息列表。
-    只保留 human 和「有 content 的 ai」两类，跳过纯工具调用消息。
+    只保留 human 和「有 content 的 ai」两类，跳过纯工具消息——但工具消息里的
+    artifact 会挂到本轮最后一条 AI 上，否则刷新会话后政策依据就丢了。
     """
-    all_messages = []
+    all_messages: list[dict] = []
+    turn: list[dict] = []          # 当前这一问的消息
+    turn_sources: list[dict] = []  # 本轮检索到的来源（按 chunk/url 去重）
+    turn_evidence: str | None = None
+    seen: set[tuple] = set()
+
+    def flush_turn() -> None:
+        nonlocal turn, turn_sources, turn_evidence, seen
+        if not turn:
+            return
+        if turn_sources:
+            answers = [m for m in turn if m["role"] == "assistant"]
+            if answers:
+                answers[-1]["sources"] = turn_sources
+                answers[-1]["evidenceStatus"] = turn_evidence or "found"
+        all_messages.extend(turn)
+        turn, turn_sources, turn_evidence, seen = [], [], None, set()
+
     for msg in raw_messages:
         if msg.type == "human":
-            all_messages.append({
+            flush_turn()
+            turn.append({
                 "messageId": _msg_id(msg),
                 "versionGroupId": _version_group_id(msg),
                 "versionNum": _version_num(msg),
@@ -264,18 +321,41 @@ def _flatten_messages(raw_messages: list) -> list[dict]:
                 "text": content_to_text(msg.content), #调用 message_utils.py 的 content_to_text 提取文本内容
                 "createdAt": _to_millis(msg.additional_kwargs.get("ts")),
             })
+        elif msg.type == "tool":
+            found, evidence = _artifact_evidence(getattr(msg, "artifact", None))
+            for source in found:
+                key = _source_key(source)
+                if key in seen:
+                    continue
+                seen.add(key)
+                turn_sources.append(source)
+            if evidence == "found" or (evidence and turn_evidence is None):
+                turn_evidence = evidence
         elif msg.type == "ai" and msg.content:
             text = content_to_text(msg.content) #调用 message_utils.py 的 content_to_text 提取文本内容
             if not text:
                 continue
-            all_messages.append({
-                "messageId": _msg_id(msg),
-                "versionGroupId": _version_group_id(msg),
-                "versionNum": _version_num(msg),
-                "role": "assistant",
-                "text": text,
-                "createdAt": _to_millis(msg.additional_kwargs.get("ts")),
-            })
+            # 一轮里模型可能先说一句「我去检索」，再给出正式回答。前端把流式片段
+            # 拼成一段气泡，这里也合并成同一条，否则刷新后消息条数对不上、物理 ID
+            # 也贴不回来（重新生成就点不了）。ID 取最后一段，分叉锚点才是对的。
+            if turn and turn[-1]["role"] == "assistant":
+                merged = turn[-1]
+                merged["text"] = f"{merged['text']}{text}"
+                merged["messageId"] = _msg_id(msg)
+                merged["versionGroupId"] = _version_group_id(msg)
+                merged["versionNum"] = _version_num(msg)
+                merged["createdAt"] = _to_millis(msg.additional_kwargs.get("ts")) or merged["createdAt"]
+            else:
+                turn.append({
+                    "messageId": _msg_id(msg),
+                    "versionGroupId": _version_group_id(msg),
+                    "versionNum": _version_num(msg),
+                    "role": "assistant",
+                    "text": text,
+                    "createdAt": _to_millis(msg.additional_kwargs.get("ts")),
+                })
+
+    flush_turn()
     return all_messages
 
 
@@ -685,11 +765,6 @@ async def get_conversation_messages_paginated(
     # 下次前端就会把上次的 next_cursor 当作 before 传回来
     next_cursor = start if has_more else None
 
-    logger.info(
-        f"分页调试: thread_id={thread_id}, active_leaf={active_leaf}, "
-        f"raw_len={len(raw_messages)}, all_len={len(all_messages)}, "
-        f"before={before}, start={start}, end={end}"
-    )
     return {
         "messages": page,
         "has_more": has_more,
@@ -697,6 +772,23 @@ async def get_conversation_messages_paginated(
         "total": total,
         "active_leaf_thread_id": active_leaf,
     }
+
+
+async def _read_last_ai_text(graph_instance, config) -> str:
+    """从图的最新状态里取最后一条有内容的 AI 消息，用于流结束后补发正文。"""
+    try:
+        snapshot = await graph_instance.aget_state(config)
+        messages = (snapshot.values or {}).get("messages") or []
+    except Exception:
+        logger.exception("读取最终状态失败，无法补发正文")
+        return ""
+
+    for message in reversed(messages):
+        if isinstance(message, AIMessage):
+            text = content_to_text(message.content)
+            if text.strip():
+                return text
+    return ""
 
 
 async def chat_stream(
@@ -783,7 +875,11 @@ async def chat_stream(
 
     # 确保 graph 已初始化
     graph_instance = await _ensure_graph()
-    config = {"configurable": {"thread_id": thread_id}}
+    # recursion_limit 是图的总步数上限，默认 25。agent 子图里每一次模型调用和
+    # 每一次工具调用都算一步，而 agent 自己的限额是「10 次工具 + 8 次模型」，
+    # 默认值会在中间件限额生效之前先把整轮打断（结束后只剩一句「服务节点异常」）。
+    # 提到 60，让中间的 ToolCallLimit / ModelCallLimit 先触发，走到 force_answer_node。
+    config = {"configurable": {"thread_id": thread_id}, "recursion_limit": 60}
     # 这行是给 human_group_id 赋值：优先用传入的 human_version_group_id，没有就新生成一个 UUID4 字符串
     human_group_id = human_version_group_id or str(uuid4())
     # 这行是给 assistant_group_id 赋值：优先用传入的 assistant_version_group_id，没有就新生成一个 UUID4 字符串
@@ -834,6 +930,16 @@ async def chat_stream(
                     event_data["evidence_status"] = artifact.evidence_status
 
                 yield event_data
+
+        # 收尾补偿：本轮一个字都没流出来，但图里其实有一条写好的人话。
+        # 两种情况会走到这里——agent 触发 recursion limit 后由 finalize 补了提示，
+        # 或 force_answer_node 用 ainvoke 一次性生成（不是流式，没有 chunk 事件）。
+        # 不补的话前端只会看到来源、没有正文。
+        if not accumulated_text:
+            fallback = await _read_last_ai_text(graph_instance, config)
+            if fallback:
+                accumulated_text = fallback
+                yield {"type": "text", "content": fallback}
     except asyncio.CancelledError:
         if accumulated_text:
             try:

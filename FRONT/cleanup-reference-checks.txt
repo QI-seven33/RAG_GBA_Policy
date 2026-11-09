@@ -1,0 +1,1553 @@
+逐项删除前引用复核；命令范围：src index.html README.md vite.config.ts；P2 的 README 构建说明不是运行时依赖。
+
+[P0] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\src\photographs.ts
+rg -n -i -F -- photographs src index.html README.md vite.config.ts
+exit=1
+
+
+[P0] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\direction-approved.md
+rg -n -i -F -- direction-approved src index.html README.md vite.config.ts
+exit=1
+
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\guangzhou-night.webp
+rg -n -i -F -- guangzhou-night src index.html README.md vite.config.ts
+exit=1
+
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\guangzhou-night-1200.webp
+rg -n -i -F -- guangzhou-night src index.html README.md vite.config.ts
+exit=1
+
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\guangzhou-night-640.webp
+rg -n -i -F -- guangzhou-night src index.html README.md vite.config.ts
+exit=1
+
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\hk-street.webp
+rg -n -i -F -- hk-street src index.html README.md vite.config.ts
+exit=1
+
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\hk-street-1200.webp
+rg -n -i -F -- hk-street src index.html README.md vite.config.ts
+exit=1
+
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\hk-street-640.webp
+rg -n -i -F -- hk-street src index.html README.md vite.config.ts
+exit=1
+
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\hongkong.webp
+rg -n -i -F -- hongkong src index.html README.md vite.config.ts
+exit=0
+src\content.ts:30:    key: 'hongkong', zh: '香港', en: 'Hong Kong', tag: '国际金融与专业服务',
+src\content.ts:102:    key: 'hongkong', no: '01', zh: '香港', en: 'Hong Kong', pill: '国际枢纽',
+KEEP: broad-scan fallback
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\hongkong-1200.webp
+rg -n -i -F -- hongkong src index.html README.md vite.config.ts
+exit=0
+src\content.ts:30:    key: 'hongkong', zh: '香港', en: 'Hong Kong', tag: '国际金融与专业服务',
+src\content.ts:102:    key: 'hongkong', no: '01', zh: '香港', en: 'Hong Kong', pill: '国际枢纽',
+KEEP: broad-scan fallback
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\hongkong-640.webp
+rg -n -i -F -- hongkong src index.html README.md vite.config.ts
+exit=0
+src\content.ts:30:    key: 'hongkong', zh: '香港', en: 'Hong Kong', tag: '国际金融与专业服务',
+src\content.ts:102:    key: 'hongkong', no: '01', zh: '香港', en: 'Hong Kong', pill: '国际枢纽',
+KEEP: broad-scan fallback
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\macau.webp
+rg -n -i -F -- macau src index.html README.md vite.config.ts
+exit=1
+
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\macau-1200.webp
+rg -n -i -F -- macau src index.html README.md vite.config.ts
+exit=1
+
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\macau-640.webp
+rg -n -i -F -- macau src index.html README.md vite.config.ts
+exit=1
+
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\macau-street.webp
+rg -n -i -F -- macau-street src index.html README.md vite.config.ts
+exit=1
+
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\macau-street-1200.webp
+rg -n -i -F -- macau-street src index.html README.md vite.config.ts
+exit=1
+
+
+[P1] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\explore-assets\macau-street-640.webp
+rg -n -i -F -- macau-street src index.html README.md vite.config.ts
+exit=1
+
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\index.html
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\assets\index-CRDVMbPR.js
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\assets\index-DBvATk9a.css
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\ASSETS.md
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\design-audit.json
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\design-spec.md
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\dir-1.html
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\dir-2.html
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\dir-3.html
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\directions.md
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\index.html
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\product-facts.md
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\README.md
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\thumbs.html
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\verification.json
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\assets\guangzhou.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\assets\hongkong.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\assets\shenzhen.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\previews\dir-1-dark.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\previews\dir-1-desktop.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\previews\dir-1-full.jpg
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\previews\dir-1-mobile.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\previews\dir-2-dark.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\previews\dir-2-desktop.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\previews\dir-2-full.jpg
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\previews\dir-2-mobile.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\previews\dir-3-dark.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\previews\dir-3-desktop.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\previews\dir-3-full.jpg
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\previews\dir-3-mobile.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\previews\overview.jpg
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\design-demos\previews\six-directions.jpg
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\bridge-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\bridge-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\bridge.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\dongguan-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\dongguan-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\dongguan.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\foshan-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\foshan-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\foshan.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\guangzhou-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\guangzhou-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\guangzhou-night-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\guangzhou-night-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\guangzhou-night.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\guangzhou.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hk-street-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hk-street-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hk-street.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hk-wide-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hk-wide-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hk-wide.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hongkong-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hongkong-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hongkong.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\huizhou-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\huizhou-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\huizhou.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\jiangmen-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\jiangmen-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\jiangmen.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\macau-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\macau-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\macau-street-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\macau-street-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\macau-street.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\macau.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\Manrope.ttf
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\mo-wide-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\mo-wide-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\mo-wide.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\OFL-Manrope.txt
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\shenzhen-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\shenzhen-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\shenzhen.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\SOURCES.md
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhaoqing-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhaoqing-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhaoqing.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhongshan-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhongshan-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhongshan.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhuhai-opera-1200.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhuhai-opera-640.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhuhai-opera.webp
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P2] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\fonts\gba-serif.woff2
+rg -n -i -F -- dist src index.html README.md vite.config.ts
+exit=0
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\city-showcase\desktop-atlas.jpg
+rg -n -i -F -- city-showcase src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\city-showcase\desktop-city-0.jpg
+rg -n -i -F -- city-showcase src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\city-showcase\desktop-city-1.jpg
+rg -n -i -F -- city-showcase src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\city-showcase\desktop-city-2.jpg
+rg -n -i -F -- city-showcase src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\city-showcase\desktop-city-3.jpg
+rg -n -i -F -- city-showcase src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\city-showcase\desktop-footer.jpg
+rg -n -i -F -- city-showcase src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\city-showcase\desktop-viewer.jpg
+rg -n -i -F -- city-showcase src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\city-showcase\Explore-city-showcase.mp4
+rg -n -i -F -- city-showcase src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\city-showcase\README.md
+rg -n -i -F -- city-showcase src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\city-showcase\report.json
+rg -n -i -F -- city-showcase src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\city-showcase\verify.cjs
+rg -n -i -F -- city-showcase src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\recording-revision\design-audit.json
+rg -n -i -F -- recording-revision src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\recording-revision\Explore-recording-revision.mp4
+rg -n -i -F -- recording-revision src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\recording-revision\motion-verification.json
+rg -n -i -F -- recording-revision src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\recording-revision\recording-observations.md
+rg -n -i -F -- recording-revision src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\recording-revision\REVISION.md
+rg -n -i -F -- recording-revision src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\recording-revision\verification.json
+rg -n -i -F -- recording-revision src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\explore-b-overview.jpg
+rg -n -i -F -- explore-b-overview src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\floema-rework\v2-acts.png
+rg -n -i -F -- v2-acts.png src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\floema-rework\v2-footer.png
+rg -n -i -F -- v2-footer.png src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\floema-rework\v2-hero.png
+rg -n -i -F -- v2-hero.png src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\floema-rework\v2-mobile-footer.png
+rg -n -i -F -- v2-mobile-footer.png src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\floema-rework\v2-mobile-hero.png
+rg -n -i -F -- v2-mobile-hero.png src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\floema-rework\v3-act-transition.png
+rg -n -i -F -- v3-act-transition.png src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\floema-rework\v3-act1-hk.png
+rg -n -i -F -- v3-act1-hk.png src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\floema-rework\v3-act2-mo.png
+rg -n -i -F -- v3-act2-mo.png src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\floema-rework\v3-act3-gz.png
+rg -n -i -F -- v3-act3-gz.png src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\floema-rework\v3-act4-sz.png
+rg -n -i -F -- v3-act4-sz.png src index.html README.md vite.config.ts
+exit=1
+
+
+[P3] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-validation\floema-rework\v3-hero.png
+rg -n -i -F -- v3-hero.png src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\ASSETS.md
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\design-audit.json
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\design-spec.md
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\dir-1.html
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\dir-2.html
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\dir-3.html
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\directions.md
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\index.html
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\product-facts.md
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\README.md
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\thumbs.html
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\verification.json
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\assets\guangzhou.webp
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\assets\hongkong.webp
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\assets\shenzhen.webp
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\previews\dir-1-dark.webp
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\previews\dir-1-desktop.webp
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\previews\dir-1-full.jpg
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\previews\dir-1-mobile.webp
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\previews\dir-2-dark.webp
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\previews\dir-2-desktop.webp
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\previews\dir-2-full.jpg
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\previews\dir-2-mobile.webp
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\previews\dir-3-dark.webp
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\previews\dir-3-desktop.webp
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\previews\dir-3-full.jpg
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\previews\dir-3-mobile.webp
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\previews\overview.jpg
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[P4_DEMOS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\public\design-demos\previews\six-directions.jpg
+rg -n -i -F -- design-demos src index.html README.md vite.config.ts
+exit=1
+
+
+[PACKAGE_LOCK] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\package-lock.json
+rg -n -F -- package-lock src index.html README.md vite.config.ts
+exit=1; no references; exact-version import verified.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-city-showcase-20261025\App.css
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-city-showcase-20261025 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-city-showcase-20261025\App.tsx
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-city-showcase-20261025 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-city-showcase-20261025\data.ts
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-city-showcase-20261025 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-city-showcase-20261025\Experience.css
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-city-showcase-20261025 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-city-showcase-20261025\Experience.tsx
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-city-showcase-20261025 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-city-showcase-20261025\index.html
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-city-showcase-20261025 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-city-showcase-20261025\README.md
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-city-showcase-20261025 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-explore-b-20261025\App.css
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-explore-b-20261025 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-explore-b-20261025\App.tsx
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-explore-b-20261025 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-explore-b-20261025\index.html
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-explore-b-20261025 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-floema-rework-20261106\App.css
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-floema-rework-20261106 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-floema-rework-20261106\App.tsx
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-floema-rework-20261106 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-floema-rework-20261106\data.ts
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-floema-rework-20261106 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-floema-rework-20261106\Experience.css
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-floema-rework-20261106 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-floema-rework-20261106\Experience.tsx
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-floema-rework-20261106 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-floema-rework-20261106\README.md
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-floema-rework-20261106 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-recording-revision-20261025\App.css
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-recording-revision-20261025 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-recording-revision-20261025\App.tsx
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-recording-revision-20261025 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P4_SNAPSHOTS] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\design-archive\before-recording-revision-20261025\data.ts
+Explicit user authorization: delete 4 before-* directories, 19 files.
+rg -n -i -F -- before-recording-revision-20261025 src index.html README.md vite.config.ts
+exit=1; no references.
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\index.html
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\assets\index-CRDVMbPR.js
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\assets\index-DBvATk9a.css
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\bridge-1200.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\bridge-640.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\bridge.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\dongguan-1200.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\dongguan-640.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\dongguan.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\foshan-1200.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\foshan-640.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\foshan.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\guangzhou-1200.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\guangzhou-640.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\guangzhou.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hk-wide-1200.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hk-wide-640.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hk-wide.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hongkong-1200.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hongkong-640.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\hongkong.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\huizhou-1200.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\huizhou-640.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\huizhou.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\jiangmen-1200.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\jiangmen-640.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\jiangmen.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\Manrope.ttf
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\mo-wide-1200.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\mo-wide-640.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\mo-wide.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\OFL-Manrope.txt
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\shenzhen-1200.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\shenzhen-640.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\shenzhen.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\SOURCES.md
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhaoqing-1200.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhaoqing-640.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhaoqing.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhongshan-1200.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhongshan-640.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhongshan.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhuhai-opera-1200.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhuhai-opera-640.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\explore-assets\zhuhai-opera.webp
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[P2_REGENERATED] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\dist\fonts\gba-serif.woff2
+rg -n -F -- dist src index.html README.md vite.config.ts
+README.md:15:访问 http://127.0.0.1:5173/ 。构建用 `pnpm build`，产物在 `dist/`。
+README 中仅为构建产物说明；已通过 build，移除生成文件。
+
+[FINAL BROAD SCAN]
+rg -n 'photographs|design-demos|direction-approved|guangzhou-night|hk-street|hongkong|macau' src index.html README.md
+src\content.ts:30:    key: 'hongkong', zh: '香港', en: 'Hong Kong', tag: '国际金融与专业服务',
+src\content.ts:102:    key: 'hongkong', no: '01', zh: '香港', en: 'Hong Kong', pill: '国际枢纽',
+只命中正常城市键；hongkong 三档文件已保留，未更改正常代码。
+{
+  "passed": true,
+  "hero": [
+    {
+      "ready": "true",
+      "loaded": true,
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/hk-wide.webp"
+    },
+    {
+      "ready": "true",
+      "loaded": true,
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/mo-wide-640.webp"
+    },
+    {
+      "ready": "true",
+      "loaded": true,
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/guangzhou-640.webp"
+    },
+    {
+      "ready": "true",
+      "loaded": true,
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/shenzhen-640.webp"
+    },
+    {
+      "ready": "true",
+      "loaded": true,
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/zhuhai-opera-640.webp"
+    },
+    {
+      "ready": "true",
+      "loaded": true,
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/foshan-640.webp"
+    },
+    {
+      "ready": "true",
+      "loaded": true,
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/huizhou-640.webp"
+    },
+    {
+      "ready": "true",
+      "loaded": true,
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/dongguan-640.webp"
+    },
+    {
+      "ready": "true",
+      "loaded": true,
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/zhongshan-640.webp"
+    },
+    {
+      "ready": "true",
+      "loaded": true,
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/jiangmen-640.webp"
+    },
+    {
+      "ready": "true",
+      "loaded": true,
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/zhaoqing-640.webp"
+    }
+  ],
+  "acts": [
+    {
+      "loaded": true,
+      "src": "http://127.0.0.1:5173/explore-assets/hk-wide.webp",
+      "box": {
+        "x": -86.4000244140625,
+        "y": -51.7598876953125,
+        "width": 1612.800048828125,
+        "height": 1008,
+        "top": -51.7598876953125,
+        "right": 1526.4000244140625,
+        "bottom": 956.2401123046875,
+        "left": -86.4000244140625
+      }
+    },
+    {
+      "loaded": true,
+      "src": "http://127.0.0.1:5173/explore-assets/mo-wide.webp",
+      "box": {
+        "x": -86.4000244140625,
+        "y": -51.7598876953125,
+        "width": 1612.800048828125,
+        "height": 1008,
+        "top": -51.7598876953125,
+        "right": 1526.4000244140625,
+        "bottom": 956.2401123046875,
+        "left": -86.4000244140625
+      }
+    },
+    {
+      "loaded": true,
+      "src": "http://127.0.0.1:5173/explore-assets/guangzhou.webp",
+      "box": {
+        "x": -86.4000244140625,
+        "y": -51.7598876953125,
+        "width": 1612.800048828125,
+        "height": 1008,
+        "top": -51.7598876953125,
+        "right": 1526.4000244140625,
+        "bottom": 956.2401123046875,
+        "left": -86.4000244140625
+      }
+    },
+    {
+      "loaded": true,
+      "src": "http://127.0.0.1:5173/explore-assets/shenzhen.webp",
+      "box": {
+        "x": -86.4000244140625,
+        "y": -51.7598876953125,
+        "width": 1612.800048828125,
+        "height": 1008,
+        "top": -51.7598876953125,
+        "right": 1526.4000244140625,
+        "bottom": 956.2401123046875,
+        "left": -86.4000244140625
+      }
+    }
+  ],
+  "peeks": [
+    {
+      "on": "true",
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/hk-wide.webp",
+      "loaded": true
+    },
+    {
+      "on": "true",
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/mo-wide.webp",
+      "loaded": true
+    },
+    {
+      "on": "true",
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/guangzhou.webp",
+      "loaded": true
+    },
+    {
+      "on": "true",
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/shenzhen.webp",
+      "loaded": true
+    },
+    {
+      "on": "true",
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/zhuhai-opera-640.webp",
+      "loaded": true
+    },
+    {
+      "on": "true",
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/foshan-640.webp",
+      "loaded": true
+    },
+    {
+      "on": "true",
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/huizhou-640.webp",
+      "loaded": true
+    },
+    {
+      "on": "true",
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/dongguan-640.webp",
+      "loaded": true
+    },
+    {
+      "on": "true",
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/zhongshan-640.webp",
+      "loaded": true
+    },
+    {
+      "on": "true",
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/jiangmen-640.webp",
+      "loaded": true
+    },
+    {
+      "on": "true",
+      "opacity": "1",
+      "src": "http://127.0.0.1:5173/explore-assets/zhaoqing-640.webp",
+      "loaded": true
+    }
+  ],
+  "runtimeBases": [
+    "bridge",
+    "dongguan",
+    "foshan",
+    "guangzhou",
+    "hk-wide",
+    "huizhou",
+    "jiangmen",
+    "mo-wide",
+    "shenzhen",
+    "zhaoqing",
+    "zhongshan",
+    "zhuhai-opera"
+  ],
+  "assetChecks": [
+    {
+      "url": "/explore-assets/bridge.webp",
+      "status": 200,
+      "bytes": 152468
+    },
+    {
+      "url": "/explore-assets/bridge-1200.webp",
+      "status": 200,
+      "bytes": 58766
+    },
+    {
+      "url": "/explore-assets/bridge-640.webp",
+      "status": 200,
+      "bytes": 15762
+    },
+    {
+      "url": "/explore-assets/dongguan.webp",
+      "status": 200,
+      "bytes": 90934
+    },
+    {
+      "url": "/explore-assets/dongguan-1200.webp",
+      "status": 200,
+      "bytes": 41806
+    },
+    {
+      "url": "/explore-assets/dongguan-640.webp",
+      "status": 200,
+      "bytes": 14166
+    },
+    {
+      "url": "/explore-assets/foshan.webp",
+      "status": 200,
+      "bytes": 309668
+    },
+    {
+      "url": "/explore-assets/foshan-1200.webp",
+      "status": 200,
+      "bytes": 133818
+    },
+    {
+      "url": "/explore-assets/foshan-640.webp",
+      "status": 200,
+      "bytes": 36074
+    },
+    {
+      "url": "/explore-assets/guangzhou.webp",
+      "status": 200,
+      "bytes": 218108
+    },
+    {
+      "url": "/explore-assets/guangzhou-1200.webp",
+      "status": 200,
+      "bytes": 86350
+    },
+    {
+      "url": "/explore-assets/guangzhou-640.webp",
+      "status": 200,
+      "bytes": 24504
+    },
+    {
+      "url": "/explore-assets/hk-wide.webp",
+      "status": 200,
+      "bytes": 431506
+    },
+    {
+      "url": "/explore-assets/hk-wide-1200.webp",
+      "status": 200,
+      "bytes": 173804
+    },
+    {
+      "url": "/explore-assets/hk-wide-640.webp",
+      "status": 200,
+      "bytes": 49178
+    },
+    {
+      "url": "/explore-assets/huizhou.webp",
+      "status": 200,
+      "bytes": 448430
+    },
+    {
+      "url": "/explore-assets/huizhou-1200.webp",
+      "status": 200,
+      "bytes": 194278
+    },
+    {
+      "url": "/explore-assets/huizhou-640.webp",
+      "status": 200,
+      "bytes": 60210
+    },
+    {
+      "url": "/explore-assets/jiangmen.webp",
+      "status": 200,
+      "bytes": 383924
+    },
+    {
+      "url": "/explore-assets/jiangmen-1200.webp",
+      "status": 200,
+      "bytes": 153512
+    },
+    {
+      "url": "/explore-assets/jiangmen-640.webp",
+      "status": 200,
+      "bytes": 42412
+    },
+    {
+      "url": "/explore-assets/mo-wide.webp",
+      "status": 200,
+      "bytes": 247606
+    },
+    {
+      "url": "/explore-assets/mo-wide-1200.webp",
+      "status": 200,
+      "bytes": 110282
+    },
+    {
+      "url": "/explore-assets/mo-wide-640.webp",
+      "status": 200,
+      "bytes": 35468
+    },
+    {
+      "url": "/explore-assets/shenzhen.webp",
+      "status": 200,
+      "bytes": 369534
+    },
+    {
+      "url": "/explore-assets/shenzhen-1200.webp",
+      "status": 200,
+      "bytes": 151296
+    },
+    {
+      "url": "/explore-assets/shenzhen-640.webp",
+      "status": 200,
+      "bytes": 37806
+    },
+    {
+      "url": "/explore-assets/zhaoqing.webp",
+      "status": 200,
+      "bytes": 315548
+    },
+    {
+      "url": "/explore-assets/zhaoqing-1200.webp",
+      "status": 200,
+      "bytes": 131614
+    },
+    {
+      "url": "/explore-assets/zhaoqing-640.webp",
+      "status": 200,
+      "bytes": 35530
+    },
+    {
+      "url": "/explore-assets/zhongshan.webp",
+      "status": 200,
+      "bytes": 777056
+    },
+    {
+      "url": "/explore-assets/zhongshan-1200.webp",
+      "status": 200,
+      "bytes": 339534
+    },
+    {
+      "url": "/explore-assets/zhongshan-640.webp",
+      "status": 200,
+      "bytes": 97918
+    },
+    {
+      "url": "/explore-assets/zhuhai-opera.webp",
+      "status": 200,
+      "bytes": 272108
+    },
+    {
+      "url": "/explore-assets/zhuhai-opera-1200.webp",
+      "status": 200,
+      "bytes": 98792
+    },
+    {
+      "url": "/explore-assets/zhuhai-opera-640.webp",
+      "status": 200,
+      "bytes": 27772
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "badResponses": []
+}
+
+[TEMPORARY RECOVERY PURGE] E:\SOME_SEVEN_PROJECT-57\RAG_GBA_Policy\FRONT\.cleanup-recovery-20261107
+rg -n -F -- .cleanup-recovery-20261107 src index.html README.md vite.config.ts: exit=1
+rg -n -F -- node_modules-original src index.html README.md vite.config.ts: exit=1
+All protected hashes unchanged; QA and reinstall passed. Remove only this verified FRONT-local temporary recovery directory; active FRONT/node_modules remains.

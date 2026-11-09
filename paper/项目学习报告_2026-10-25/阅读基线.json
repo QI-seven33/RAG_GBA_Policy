@@ -1,0 +1,1381 @@
+{
+  "date": "2026-10-25",
+  "code": {
+    "BACK/src/gba_policy/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "symbols": []
+    },
+    "BACK/src/gba_policy/api/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "symbols": []
+    },
+    "BACK/src/gba_policy/api/chat.py": {
+      "sha256": "0380ad867a497a429d7bb38e15d25e9ff1212f422e9c5615a4ea3a4ac1c0a68f",
+      "lines": 296,
+      "symbols": [
+        {
+          "name": "chat_sse",
+          "line": 60,
+          "end": 119
+        },
+        {
+          "name": "get_history",
+          "line": 127,
+          "end": 142
+        },
+        {
+          "name": "delete_thread",
+          "line": 150,
+          "end": 153
+        },
+        {
+          "name": "list_threads",
+          "line": 157,
+          "end": 160
+        },
+        {
+          "name": "rename_thread",
+          "line": 164,
+          "end": 169
+        },
+        {
+          "name": "pin_thread",
+          "line": 173,
+          "end": 179
+        },
+        {
+          "name": "stop_chat",
+          "line": 183,
+          "end": 194
+        },
+        {
+          "name": "edit_resend",
+          "line": 202,
+          "end": 222
+        },
+        {
+          "name": "regenerate",
+          "line": 226,
+          "end": 246
+        },
+        {
+          "name": "get_versions",
+          "line": 250,
+          "end": 259
+        },
+        {
+          "name": "switch_version",
+          "line": 263,
+          "end": 277
+        },
+        {
+          "name": "search_threads",
+          "line": 280,
+          "end": 283
+        },
+        {
+          "name": "list_workspaces_route",
+          "line": 291,
+          "end": 294
+        }
+      ]
+    },
+    "BACK/src/gba_policy/chat/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "symbols": []
+    },
+    "BACK/src/gba_policy/chat/archive.py": {
+      "sha256": "f8f743b4f64fe6a6affdeb5eb48f5d23c7d7a1287c1721b61a2536de015f85d4",
+      "lines": 60,
+      "symbols": [
+        {
+          "name": "archive_messages",
+          "line": 11,
+          "end": 60
+        }
+      ]
+    },
+    "BACK/src/gba_policy/chat/compact_middleware.py": {
+      "sha256": "7c537edf6b9707fcbcb617b5674d0ca157846a9d389b0dba1fd0cd576617ada5",
+      "lines": 159,
+      "symbols": [
+        {
+          "name": "set_db_connection",
+          "line": 39,
+          "end": 42
+        },
+        {
+          "name": "set_current_thread",
+          "line": 47,
+          "end": 56
+        },
+        {
+          "name": "get_current_thread",
+          "line": 61,
+          "end": 68
+        },
+        {
+          "name": "_count_tokens",
+          "line": 71,
+          "end": 79
+        },
+        {
+          "name": "_should_compact",
+          "line": 82,
+          "end": 85
+        },
+        {
+          "name": "_summarize",
+          "line": 88,
+          "end": 115
+        },
+        {
+          "name": "compact_for_model_only",
+          "line": 119,
+          "end": 159
+        }
+      ]
+    },
+    "BACK/src/gba_policy/chat/exceptions.py": {
+      "sha256": "0413b342b8a86f4c4114a68614db173bb69e3650f8350903d6b8c090f9b1c401",
+      "lines": 24,
+      "symbols": [
+        {
+          "name": "CustomExceptionCode",
+          "line": 5,
+          "end": 21
+        }
+      ]
+    },
+    "BACK/src/gba_policy/chat/graph.py": {
+      "sha256": "46e410e24e2dd46e2d5d1adec7480996b02adaae21e24cd774157176842cbc09",
+      "lines": 283,
+      "symbols": [
+        {
+          "name": "finalize",
+          "line": 38,
+          "end": 48
+        },
+        {
+          "name": "payment_error_handler",
+          "line": 51,
+          "end": 56
+        },
+        {
+          "name": "evaluate_node",
+          "line": 62,
+          "end": 122
+        },
+        {
+          "name": "force_answer_node",
+          "line": 125,
+          "end": 159
+        },
+        {
+          "name": "increment_node",
+          "line": 163,
+          "end": 164
+        },
+        {
+          "name": "route_after_evaluate",
+          "line": 167,
+          "end": 175
+        },
+        {
+          "name": "inject_timestamp",
+          "line": 180,
+          "end": 201
+        },
+        {
+          "name": "tool_timeout_middleware",
+          "line": 205,
+          "end": 218
+        },
+        {
+          "name": "build_raw_graph",
+          "line": 256,
+          "end": 283
+        }
+      ]
+    },
+    "BACK/src/gba_policy/chat/llm.py": {
+      "sha256": "09c77b1ed25b04532d55dac367fbb1ce48beb608e72d23b617966d22985fa374",
+      "lines": 35,
+      "symbols": []
+    },
+    "BACK/src/gba_policy/chat/message_utils.py": {
+      "sha256": "2d9c65430b38dc3d23f68a1a465c5e6f10edbf6ab001d17d7c7e840466fe2d8c",
+      "lines": 31,
+      "symbols": [
+        {
+          "name": "content_to_text",
+          "line": 5,
+          "end": 31
+        }
+      ]
+    },
+    "BACK/src/gba_policy/chat/service.py": {
+      "sha256": "cfe6f423d95c463f3504fb9f5bbcf8740946ca71e9d91ffa35cbf1f12b3365a7",
+      "lines": 1016,
+      "symbols": [
+        {
+          "name": "init_agent_service",
+          "line": 32,
+          "end": 43
+        },
+        {
+          "name": "_ensure_graph",
+          "line": 46,
+          "end": 55
+        },
+        {
+          "name": "shutdown_agent_service",
+          "line": 58,
+          "end": 67
+        },
+        {
+          "name": "get_workspace",
+          "line": 76,
+          "end": 97
+        },
+        {
+          "name": "list_workspaces",
+          "line": 102,
+          "end": 132
+        },
+        {
+          "name": "_get_active_leaf_thread",
+          "line": 142,
+          "end": 156
+        },
+        {
+          "name": "_set_active_leaf_thread",
+          "line": 160,
+          "end": 171
+        },
+        {
+          "name": "_to_millis",
+          "line": 200,
+          "end": 218
+        },
+        {
+          "name": "_msg_id",
+          "line": 221,
+          "end": 226
+        },
+        {
+          "name": "_version_group_id",
+          "line": 229,
+          "end": 235
+        },
+        {
+          "name": "_version_num",
+          "line": 238,
+          "end": 244
+        },
+        {
+          "name": "_flatten_messages",
+          "line": 251,
+          "end": 279
+        },
+        {
+          "name": "_read_thread_messages",
+          "line": 282,
+          "end": 289
+        },
+        {
+          "name": "get_messages_from_thread",
+          "line": 292,
+          "end": 295
+        },
+        {
+          "name": "_find_index_by_message_id",
+          "line": 302,
+          "end": 312
+        },
+        {
+          "name": "_find_previous_human_index",
+          "line": 315,
+          "end": 320
+        },
+        {
+          "name": "_truncate_before_index",
+          "line": 323,
+          "end": 333
+        },
+        {
+          "name": "_next_branch_num",
+          "line": 340,
+          "end": 354
+        },
+        {
+          "name": "_ensure_base_version",
+          "line": 358,
+          "end": 374
+        },
+        {
+          "name": "_allocate_branch_num_with_retry",
+          "line": 378,
+          "end": 410
+        },
+        {
+          "name": "create_version_branch",
+          "line": 414,
+          "end": 578
+        },
+        {
+          "name": "get_message_versions",
+          "line": 582,
+          "end": 610
+        },
+        {
+          "name": "switch_active_version",
+          "line": 614,
+          "end": 645
+        },
+        {
+          "name": "get_conversation_messages_paginated",
+          "line": 653,
+          "end": 699
+        },
+        {
+          "name": "chat_stream",
+          "line": 702,
+          "end": 864
+        },
+        {
+          "name": "chat_invoke",
+          "line": 868,
+          "end": 879
+        },
+        {
+          "name": "delete_conversation_thread",
+          "line": 882,
+          "end": 922
+        },
+        {
+          "name": "list_conversations",
+          "line": 926,
+          "end": 942
+        },
+        {
+          "name": "rename_conversation",
+          "line": 946,
+          "end": 965
+        },
+        {
+          "name": "set_conversation_pinned",
+          "line": 969,
+          "end": 982
+        },
+        {
+          "name": "get_conversation_message_count",
+          "line": 986,
+          "end": 992
+        },
+        {
+          "name": "search_conversations",
+          "line": 996,
+          "end": 1015
+        }
+      ]
+    },
+    "BACK/src/gba_policy/chat/state.py": {
+      "sha256": "cf7d30af38561be2659dda9eab04f14d8ae5897169fb1ef0044eb9a503eca58a",
+      "lines": 12,
+      "symbols": [
+        {
+          "name": "OverAllState",
+          "line": 6,
+          "end": 12
+        }
+      ]
+    },
+    "BACK/src/gba_policy/chat/tool_results.py": {
+      "sha256": "10a9bd04ea15210074979f8d8665e2504c0509ccda258cda5038abdcc095ab8b",
+      "lines": 32,
+      "symbols": [
+        {
+          "name": "SearchSource",
+          "line": 6,
+          "end": 9
+        },
+        {
+          "name": "SearchArtifact",
+          "line": 12,
+          "end": 21
+        },
+        {
+          "name": "PolicySource",
+          "line": 24,
+          "end": 32
+        }
+      ]
+    },
+    "BACK/src/gba_policy/chat/tools.py": {
+      "sha256": "764f6bbce948a44c669e21802abb16005a6c40f435f196614150b13b8c95c23e",
+      "lines": 109,
+      "symbols": [
+        {
+          "name": "get_http_client",
+          "line": 16,
+          "end": 20
+        },
+        {
+          "name": "deepseek_tools_web_search",
+          "line": 23,
+          "end": 86
+        },
+        {
+          "name": "search_policy",
+          "line": 90,
+          "end": 109
+        }
+      ]
+    },
+    "BACK/src/gba_policy/config.py": {
+      "sha256": "34f71c1a4e704a684b743e5f8c31216ec563e81e5a93b6277f9408fe350e4049",
+      "lines": 21,
+      "symbols": []
+    },
+    "BACK/src/gba_policy/db/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "symbols": []
+    },
+    "BACK/src/gba_policy/db/pg_store.py": {
+      "sha256": "d5794fe5f098cd0c6e8dc1dd6c50e32e3352aad92a2426cd0b35a239cdf0e54a",
+      "lines": 184,
+      "symbols": [
+        {
+          "name": "init_db",
+          "line": 13,
+          "end": 99
+        },
+        {
+          "name": "get_checkpointer",
+          "line": 102,
+          "end": 107
+        },
+        {
+          "name": "get_pool",
+          "line": 110,
+          "end": 115
+        },
+        {
+          "name": "init_pg_store",
+          "line": 119,
+          "end": 160
+        },
+        {
+          "name": "get_postgres_checkpointer",
+          "line": 165,
+          "end": 176
+        },
+        {
+          "name": "close_pg_store",
+          "line": 179,
+          "end": 184
+        }
+      ]
+    },
+    "BACK/src/gba_policy/main.py": {
+      "sha256": "3b2a933449fea72e57f795f9c06371000f07dec196328a854c2ee7e809e7b52f",
+      "lines": 109,
+      "symbols": [
+        {
+          "name": "lifespan",
+          "line": 23,
+          "end": 58
+        },
+        {
+          "name": "health",
+          "line": 74,
+          "end": 94
+        },
+        {
+          "name": "run",
+          "line": 97,
+          "end": 105
+        }
+      ]
+    },
+    "BACK/src/gba_policy/schemas/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "symbols": []
+    },
+    "BACK/src/gba_policy/schemas/chat.py": {
+      "sha256": "24c47c0f96f971852928dac77f923b6a2efc83f4aeba6499f09e5aee8b0ea8c3",
+      "lines": 50,
+      "symbols": [
+        {
+          "name": "ChatRequest",
+          "line": 3,
+          "end": 11
+        },
+        {
+          "name": "ChatHistoryRequest",
+          "line": 14,
+          "end": 17
+        },
+        {
+          "name": "ThreadIdRequest",
+          "line": 20,
+          "end": 21
+        },
+        {
+          "name": "RenameThreadRequest",
+          "line": 24,
+          "end": 26
+        },
+        {
+          "name": "PinThreadRequest",
+          "line": 29,
+          "end": 31
+        },
+        {
+          "name": "EditResendRequest",
+          "line": 34,
+          "end": 37
+        },
+        {
+          "name": "RegenerateRequest",
+          "line": 40,
+          "end": 42
+        },
+        {
+          "name": "SwitchVersionRequest",
+          "line": 45,
+          "end": 48
+        }
+      ]
+    },
+    "BACK/src/gba_policy/scripts/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "symbols": []
+    },
+    "BACK/src/gba_policy/scripts/ingest.py": {
+      "sha256": "e7adbf3b40a05945419e8236955070fe3a802cdbd29379e2b87a2cca0f4a1969",
+      "lines": 307,
+      "symbols": [
+        {
+          "name": "_tokenize_for_bm25",
+          "line": 25,
+          "end": 27
+        },
+        {
+          "name": "init_collection",
+          "line": 30,
+          "end": 66
+        },
+        {
+          "name": "chunk_text",
+          "line": 71,
+          "end": 103
+        },
+        {
+          "name": "load_metadata_mapping",
+          "line": 107,
+          "end": 113
+        },
+        {
+          "name": "extract_policy_info",
+          "line": 116,
+          "end": 147
+        },
+        {
+          "name": "process_file",
+          "line": 150,
+          "end": 270
+        },
+        {
+          "name": "main",
+          "line": 273,
+          "end": 303
+        }
+      ]
+    },
+    "BACK/src/gba_policy/services/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "symbols": []
+    },
+    "BACK/src/gba_policy/services/rag.py": {
+      "sha256": "984606d8f584fafad4e06d7667b6782b0263e907d77136403df97874611c7105",
+      "lines": 175,
+      "symbols": [
+        {
+          "name": "_tokenize_for_bm25",
+          "line": 27,
+          "end": 29
+        },
+        {
+          "name": "retrieve_policy",
+          "line": 32,
+          "end": 134
+        },
+        {
+          "name": "ask_policy_question",
+          "line": 142,
+          "end": 169
+        },
+        {
+          "name": "close_rag_clients",
+          "line": 172,
+          "end": 175
+        }
+      ]
+    }
+  },
+  "locked_versions": {
+    "deepseek-tokenizer": "0.3.0",
+    "fastapi": "0.157.0",
+    "fastembed": "0.9.0",
+    "jieba": "0.42.1",
+    "langchain": "1.4.7",
+    "langchain-core": "1.6.13",
+    "langchain-openai": "1.7.2",
+    "langgraph": "1.2.16",
+    "langgraph-checkpoint-postgres": "3.2.0",
+    "openai": "3.36.1",
+    "psycopg": "3.3.6",
+    "psycopg-pool": "3.3.3",
+    "pydantic": "2.14.1",
+    "qdrant-client": "1.19.1",
+    "uvicorn": "0.54.0"
+  },
+  "raw_files": [
+    {
+      "name": "001.txt",
+      "bytes": 4158,
+      "characters": 1438,
+      "first_nonempty_line": "《关于印发广东省文物博物专业技术人才职称评价标准条件的通知》的政策解读"
+    },
+    {
+      "name": "002.txt",
+      "bytes": 9114,
+      "characters": 3181,
+      "first_nonempty_line": "深圳市人力资源和社会保障局关于延长《深圳市鹏城工匠评选办法》有效期的通知"
+    },
+    {
+      "name": "003.txt",
+      "bytes": 9660,
+      "characters": 3328,
+      "first_nonempty_line": "广州市人民政府办公厅关于重新发布广州市引进人才入户管理办法的通知"
+    },
+    {
+      "name": "004.txt",
+      "bytes": 3736,
+      "characters": 1292,
+      "first_nonempty_line": "《关于印发广东省标准化计量质量工程技术人才职称评价标准条件的通知》的政策解读"
+    },
+    {
+      "name": "005.txt",
+      "bytes": 19879,
+      "characters": 6771,
+      "first_nonempty_line": "广东省第十四届人民代表大会常务委员会公告（第26号）"
+    },
+    {
+      "name": "006.txt",
+      "bytes": 17092,
+      "characters": 5990,
+      "first_nonempty_line": "广州市人力资源和社会保障局关于做好第三届粤港澳大湾区博士博士后创新创业大赛参赛工作的通知"
+    },
+    {
+      "name": "007.txt",
+      "bytes": 21623,
+      "characters": 7497,
+      "first_nonempty_line": "广州市人力资源和社会保障局关于印发广州市博士后管理服务工作实施办法的通知"
+    },
+    {
+      "name": "008.txt",
+      "bytes": 11274,
+      "characters": 3917,
+      "first_nonempty_line": "广州市人力资源和社会保障局关于印发《高技能人才与专业技术人才职业融合发展试点实施方案》的通知"
+    },
+    {
+      "name": "009.txt",
+      "bytes": 9999,
+      "characters": 3722,
+      "first_nonempty_line": "深圳市鹏城工匠评选办法"
+    },
+    {
+      "name": "010.txt",
+      "bytes": 82730,
+      "characters": 27896,
+      "first_nonempty_line": "粤港澳大湾区发展规划纲要"
+    },
+    {
+      "name": "011.txt",
+      "bytes": 18584,
+      "characters": 6371,
+      "first_nonempty_line": "深圳经济特区人才工作条例"
+    },
+    {
+      "name": "012.txt",
+      "bytes": 12218,
+      "characters": 4219,
+      "first_nonempty_line": "珠海经济特区人才开发促进条例"
+    },
+    {
+      "name": "013.txt",
+      "bytes": 14328,
+      "characters": 4857,
+      "first_nonempty_line": "中共中央 国务院关于支持深圳建设中国特色社会主义先行示范区的意见"
+    },
+    {
+      "name": "014.txt",
+      "bytes": 22457,
+      "characters": 7583,
+      "first_nonempty_line": "横琴粤澳深度合作区建设总体方案"
+    },
+    {
+      "name": "015.txt",
+      "bytes": 23600,
+      "characters": 7977,
+      "first_nonempty_line": "广州南沙深化面向世界的粤港澳全面合作总体方案"
+    },
+    {
+      "name": "016.txt",
+      "bytes": 5541,
+      "characters": 1914,
+      "first_nonempty_line": "关于支持港澳青年在粤港澳大湾区就业创业的实施意见"
+    },
+    {
+      "name": "017.txt",
+      "bytes": 1333,
+      "characters": 526,
+      "first_nonempty_line": "关于粤港澳大湾区个人所得税优惠政策的通知"
+    },
+    {
+      "name": "018.txt",
+      "bytes": 19357,
+      "characters": 6596,
+      "first_nonempty_line": "广东省人才发展条例"
+    },
+    {
+      "name": "019.txt",
+      "bytes": 14111,
+      "characters": 4855,
+      "first_nonempty_line": "广东省人才优粤卡实施办法"
+    },
+    {
+      "name": "020.txt",
+      "bytes": 21570,
+      "characters": 7468,
+      "first_nonempty_line": "深圳市博士后工作管理规定"
+    },
+    {
+      "name": "021.txt",
+      "bytes": 20230,
+      "characters": 7035,
+      "first_nonempty_line": "深圳市人才安居办法"
+    },
+    {
+      "name": "022.txt",
+      "bytes": 34034,
+      "characters": 12058,
+      "first_nonempty_line": "东莞市人才分类评价实施办法"
+    },
+    {
+      "name": "023.txt",
+      "bytes": 2705,
+      "characters": 1003,
+      "first_nonempty_line": "澳门特别行政区人才引进制度"
+    },
+    {
+      "name": "024.txt",
+      "bytes": 55308,
+      "characters": 18757,
+      "first_nonempty_line": "前海深港现代服务业合作区总体发展规划"
+    },
+    {
+      "name": "025.txt",
+      "bytes": 12120,
+      "characters": 4181,
+      "first_nonempty_line": "广州市南沙人才发展促进条例"
+    },
+    {
+      "name": "026.txt",
+      "bytes": 32111,
+      "characters": 10878,
+      "first_nonempty_line": "河套深港科技创新合作区深圳园区发展规划"
+    },
+    {
+      "name": "027.txt",
+      "bytes": 15694,
+      "characters": 5337,
+      "first_nonempty_line": "全面深化前海深港现代服务业合作区改革开放方案"
+    },
+    {
+      "name": "028.txt",
+      "bytes": 15018,
+      "characters": 5252,
+      "first_nonempty_line": "支持港澳青年在粤港澳大湾区就业创业的若干政策措施"
+    },
+    {
+      "name": "029.txt",
+      "bytes": 16240,
+      "characters": 5480,
+      "first_nonempty_line": "关于加强新时代广东高技能人才队伍建设的实施意见"
+    },
+    {
+      "name": "030.txt",
+      "bytes": 12211,
+      "characters": 4188,
+      "first_nonempty_line": "广东省高技能领军人才培育计划"
+    },
+    {
+      "name": "031.txt",
+      "bytes": 36774,
+      "characters": 12689,
+      "first_nonempty_line": "香港高端人才通行证计划"
+    },
+    {
+      "name": "032.txt",
+      "bytes": 20969,
+      "characters": 7166,
+      "first_nonempty_line": "广东省“技能照亮前程 人才赋能产业”大规模职业技能提升培训行动方案（2025—2027年）"
+    },
+    {
+      "name": "033.txt",
+      "bytes": 9150,
+      "characters": 3149,
+      "first_nonempty_line": "关于进一步加强职称评审工作的通知"
+    },
+    {
+      "name": "034.txt",
+      "bytes": 3674,
+      "characters": 1308,
+      "first_nonempty_line": "广东省国（境）外职业技能水平比照采认"
+    },
+    {
+      "name": "035.txt",
+      "bytes": 19925,
+      "characters": 6804,
+      "first_nonempty_line": "广东省深化产教评技能生态链建设实施办法（试行）"
+    }
+  ],
+  "pure_function_analysis": [
+    {
+      "file": "001.txt",
+      "chunks": 5,
+      "metadata_match": false,
+      "document_id": "001",
+      "title": "《关于印发广东省文物博物专业技术人才职称评价标准条件的通知》的政策解读",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "粤人社规〔2020〕37号",
+      "status": "现行"
+    },
+    {
+      "file": "002.txt",
+      "chunks": 7,
+      "metadata_match": false,
+      "document_id": "002",
+      "title": "深圳市人力资源和社会保障局关于延长《深圳市鹏城工匠评选办法》有效期的通知",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "深人社规〔2026〕2号",
+      "status": "现行"
+    },
+    {
+      "file": "003.txt",
+      "chunks": 7,
+      "metadata_match": false,
+      "document_id": "003",
+      "title": "广州市人民政府办公厅关于重新发布广州市引进人才入户管理办法的通知",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "穗府办规〔2020〕10号",
+      "status": "现行"
+    },
+    {
+      "file": "004.txt",
+      "chunks": 4,
+      "metadata_match": false,
+      "document_id": "004",
+      "title": "《关于印发广东省标准化计量质量工程技术人才职称评价标准条件的通知》的政策解读",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "粤人社规〔2019〕55号",
+      "status": "现行"
+    },
+    {
+      "file": "005.txt",
+      "chunks": 14,
+      "metadata_match": false,
+      "document_id": "005",
+      "title": "广东省第十四届人民代表大会常务委员会公告（第26号）",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "006.txt",
+      "chunks": 14,
+      "metadata_match": false,
+      "document_id": "006",
+      "title": "广州市人力资源和社会保障局关于做好第三届粤港澳大湾区博士博士后创新创业大赛参赛工作的通知",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "粤人社规〔2021〕15号",
+      "status": "现行"
+    },
+    {
+      "file": "007.txt",
+      "chunks": 16,
+      "metadata_match": false,
+      "document_id": "007",
+      "title": "广州市人力资源和社会保障局关于印发广州市博士后管理服务工作实施办法的通知",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "穗人社规字〔2024〕5号",
+      "status": "现行"
+    },
+    {
+      "file": "008.txt",
+      "chunks": 9,
+      "metadata_match": false,
+      "document_id": "008",
+      "title": "广州市人力资源和社会保障局关于印发《高技能人才与专业技术人才职业融合发展试点实施方案》的通知",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "穗人社函〔2025〕442号",
+      "status": "现行"
+    },
+    {
+      "file": "009.txt",
+      "chunks": 8,
+      "metadata_match": false,
+      "document_id": "009",
+      "title": "",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "深发〔2016〕9号",
+      "status": "现行"
+    },
+    {
+      "file": "010.txt",
+      "chunks": 76,
+      "metadata_match": false,
+      "document_id": "010",
+      "title": "粤港澳大湾区发展规划纲要",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "011.txt",
+      "chunks": 14,
+      "metadata_match": false,
+      "document_id": "011",
+      "title": "深圳经济特区人才工作条例",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "012.txt",
+      "chunks": 9,
+      "metadata_match": false,
+      "document_id": "012",
+      "title": "珠海经济特区人才开发促进条例",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "013.txt",
+      "chunks": 12,
+      "metadata_match": false,
+      "document_id": "013",
+      "title": "中共中央 国务院关于支持深圳建设中国特色社会主义先行示范区的意见",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "014.txt",
+      "chunks": 20,
+      "metadata_match": false,
+      "document_id": "014",
+      "title": "横琴粤澳深度合作区建设总体方案",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "015.txt",
+      "chunks": 22,
+      "metadata_match": false,
+      "document_id": "015",
+      "title": "广州南沙深化面向世界的粤港澳全面合作总体方案",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "016.txt",
+      "chunks": 5,
+      "metadata_match": false,
+      "document_id": "016",
+      "title": "关于支持港澳青年在粤港澳大湾区就业创业的实施意见",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "017.txt",
+      "chunks": 2,
+      "metadata_match": false,
+      "document_id": "017",
+      "title": "关于粤港澳大湾区个人所得税优惠政策的通知",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "财税〔2019〕31号",
+      "status": "现行"
+    },
+    {
+      "file": "018.txt",
+      "chunks": 14,
+      "metadata_match": false,
+      "document_id": "018",
+      "title": "广东省人才发展条例",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "019.txt",
+      "chunks": 11,
+      "metadata_match": false,
+      "document_id": "019",
+      "title": "广东省人才优粤卡实施办法",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "粤府〔2023〕29号",
+      "status": "现行"
+    },
+    {
+      "file": "020.txt",
+      "chunks": 16,
+      "metadata_match": false,
+      "document_id": "020",
+      "title": "深圳市博士后工作管理规定",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "深人社规〔2024〕2号",
+      "status": "现行"
+    },
+    {
+      "file": "021.txt",
+      "chunks": 15,
+      "metadata_match": false,
+      "document_id": "021",
+      "title": "深圳市人才安居办法",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "022.txt",
+      "chunks": 27,
+      "metadata_match": false,
+      "document_id": "022",
+      "title": "东莞市人才分类评价实施办法",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "东人社规〔2025〕4号",
+      "status": "现行"
+    },
+    {
+      "file": "023.txt",
+      "chunks": 2,
+      "metadata_match": false,
+      "document_id": "023",
+      "title": "澳门特别行政区人才引进制度",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "024.txt",
+      "chunks": 47,
+      "metadata_match": false,
+      "document_id": "024",
+      "title": "前海深港现代服务业合作区总体发展规划",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "025.txt",
+      "chunks": 10,
+      "metadata_match": false,
+      "document_id": "025",
+      "title": "广州市南沙人才发展促进条例",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "026.txt",
+      "chunks": 31,
+      "metadata_match": false,
+      "document_id": "026",
+      "title": "河套深港科技创新合作区深圳园区发展规划",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "国发〔2023〕12号",
+      "status": "现行"
+    },
+    {
+      "file": "027.txt",
+      "chunks": 14,
+      "metadata_match": false,
+      "document_id": "027",
+      "title": "全面深化前海深港现代服务业合作区改革开放方案",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "028.txt",
+      "chunks": 12,
+      "metadata_match": false,
+      "document_id": "028",
+      "title": "支持港澳青年在粤港澳大湾区就业创业的若干政策措施",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "人社部发〔2021〕75号",
+      "status": "现行"
+    },
+    {
+      "file": "029.txt",
+      "chunks": 14,
+      "metadata_match": false,
+      "document_id": "029",
+      "title": "关于加强新时代广东高技能人才队伍建设的实施意见",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "030.txt",
+      "chunks": 11,
+      "metadata_match": false,
+      "document_id": "030",
+      "title": "广东省高技能领军人才培育计划",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "粤人社发〔2024〕17号",
+      "status": "现行"
+    },
+    {
+      "file": "031.txt",
+      "chunks": 27,
+      "metadata_match": false,
+      "document_id": "031",
+      "title": "香港高端人才通行证计划",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "未知",
+      "status": "现行"
+    },
+    {
+      "file": "032.txt",
+      "chunks": 19,
+      "metadata_match": false,
+      "document_id": "032",
+      "title": "广东省“技能照亮前程 人才赋能产业”大规模职业技能提升培训行动方案（2025—2027年）",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "人社部发〔2025〕10号",
+      "status": "现行"
+    },
+    {
+      "file": "033.txt",
+      "chunks": 9,
+      "metadata_match": false,
+      "document_id": "033",
+      "title": "关于进一步加强职称评审工作的通知",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "人社厅发〔2022〕60号",
+      "status": "现行"
+    },
+    {
+      "file": "034.txt",
+      "chunks": 3,
+      "metadata_match": false,
+      "document_id": "034",
+      "title": "广东省国（境）外职业技能水平比照采认",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "粤人社规〔2026〕13号",
+      "status": "现行"
+    },
+    {
+      "file": "035.txt",
+      "chunks": 17,
+      "metadata_match": false,
+      "document_id": "035",
+      "title": "广东省深化产教评技能生态链建设实施办法（试行）",
+      "source_url": "http://example.com/unknown",
+      "city": "未知",
+      "policy_no": "粤人社规〔2025〕25号",
+      "status": "现行"
+    }
+  ],
+  "read_only_hash_baseline": {
+    ".env.example": "447307efe641ba8d97b1499417697d1482a55577f8778e204247e5ae4431164e",
+    ".gitattributes": "cec46fb6a9ad704c8fd4bb0e777a84e481132559b7d5982c3a8db74271336f95",
+    ".gitignore": "a8802c034e7d9b35f0bc8f0cc8488eb5fc6714d37cbe7cc01fc97c373bba0f1c",
+    "compose.yaml": "27d7f2f27d95873415cf29fec51cdb3b5afbd2aa306a1ad5f587dc712426ae51",
+    "README.md": "26a4ed047cb91ff122620ed877d11f00f89defc9193e3699e3cfbd94b6e8d262",
+    "BACK/.env.example": "bf042de6b6604fe9155a106d349d8a7b0e85bf69b43036817fd26872e9a4c7f3",
+    "BACK/.python-version": "a7b9da5e355ce2ea4508cc53756849f44c960d87a38e5a76d0c734d7512c5371",
+    "BACK/main.py": "02bdcb251ad994e38bb44943131fc9d2e0cf7b24fd57a6c8ad6a4b9f660b725a",
+    "BACK/pyproject.toml": "aa4b38ce657dd1183b2ab722d23d349a5d75cb107b658f2f4117cdd682340ea7",
+    "BACK/README.md": "dddf90511c316cc06669f7e86b9252328503c9bf8449efa6d1c4d5026b6d4edb",
+    "BACK/uv.lock": "cf34251c47f16cfa32cb49dc58d9215b720aaa4d003a25497df5a8d11a961596",
+    "FRONT/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "paper/GOOD_WORDS.md": "82a0dfef9e93d75095e4e69cbcc9056b8694e0559c60e2e0e1a3b4c4fb6f04ae",
+    "paper/image/image-20261024222615282.png": "6d1f581ba705b14a7bd92e403c46c37659e0a3b86d4f475e2d56e5b637148d5b",
+    "BACK/.run/FastAPI.run.xml": "568dc27b8394df4ba61fc9bbfcd5353f8c0a59ec0e964cc1ecea850655ba4d65",
+    "BACK/data/metadata.json": "b5c0872d317d43a45370caeaed80585142c627b6caec9786dc4141c3f7d3ceb5",
+    "BACK/docs/migration.md": "ae91dcce82db46d35c57b7242a29a7465d6a37fd2fd2552739b7fb57d8a95cb3",
+    "BACK/docs/official-references-2026-10-22.md": "ba0a33d4a52b9423db1a6160bae71f97173a1d38eb00efe4fe0aeb85119a8b89",
+    "BACK/docs/validation.md": "481cfec66dde6b844e4867476a3aa8bb1dd08eea08406f1591e2e4bb1445238b",
+    "BACK/scripts/verify_learning_notes.py": "a7dcaa52e40435a1dbe3edb4f5f8cb0331201c45d63c7cce2505eb798b2df2bf",
+    "BACK/tests/test_chat_integration.py": "6184df0f58aa9e3b71246239f57e86afd8bbfa97b276c0efe8a22e2a5a677105",
+    "BACK/tests/test_rag_integration.py": "77536ad5946eb491e2928b175e1e50ef3fcdd41eb7f0e31a44628caeaee6272c",
+    "BACK/tests/test_retrieval.py": "28dbec714ca3f03326d37fbfa5d569633999117862929d22cedef8ef0bf68d1c",
+    "BACK/src/gba_policy/config.py": "34f71c1a4e704a684b743e5f8c31216ec563e81e5a93b6277f9408fe350e4049",
+    "BACK/src/gba_policy/main.py": "3b2a933449fea72e57f795f9c06371000f07dec196328a854c2ee7e809e7b52f",
+    "BACK/src/gba_policy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BACK/src/gba_policy/api/chat.py": "0380ad867a497a429d7bb38e15d25e9ff1212f422e9c5615a4ea3a4ac1c0a68f",
+    "BACK/src/gba_policy/api/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BACK/src/gba_policy/chat/archive.py": "f8f743b4f64fe6a6affdeb5eb48f5d23c7d7a1287c1721b61a2536de015f85d4",
+    "BACK/src/gba_policy/chat/compact_middleware.py": "7c537edf6b9707fcbcb617b5674d0ca157846a9d389b0dba1fd0cd576617ada5",
+    "BACK/src/gba_policy/chat/exceptions.py": "0413b342b8a86f4c4114a68614db173bb69e3650f8350903d6b8c090f9b1c401",
+    "BACK/src/gba_policy/chat/graph.py": "46e410e24e2dd46e2d5d1adec7480996b02adaae21e24cd774157176842cbc09",
+    "BACK/src/gba_policy/chat/llm.py": "09c77b1ed25b04532d55dac367fbb1ce48beb608e72d23b617966d22985fa374",
+    "BACK/src/gba_policy/chat/message_utils.py": "2d9c65430b38dc3d23f68a1a465c5e6f10edbf6ab001d17d7c7e840466fe2d8c",
+    "BACK/src/gba_policy/chat/service.py": "cfe6f423d95c463f3504fb9f5bbcf8740946ca71e9d91ffa35cbf1f12b3365a7",
+    "BACK/src/gba_policy/chat/state.py": "cf7d30af38561be2659dda9eab04f14d8ae5897169fb1ef0044eb9a503eca58a",
+    "BACK/src/gba_policy/chat/tools.py": "764f6bbce948a44c669e21802abb16005a6c40f435f196614150b13b8c95c23e",
+    "BACK/src/gba_policy/chat/tool_results.py": "10a9bd04ea15210074979f8d8665e2504c0509ccda258cda5038abdcc095ab8b",
+    "BACK/src/gba_policy/chat/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BACK/src/gba_policy/db/pg_store.py": "d5794fe5f098cd0c6e8dc1dd6c50e32e3352aad92a2426cd0b35a239cdf0e54a",
+    "BACK/src/gba_policy/db/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BACK/src/gba_policy/schemas/chat.py": "24c47c0f96f971852928dac77f923b6a2efc83f4aeba6499f09e5aee8b0ea8c3",
+    "BACK/src/gba_policy/schemas/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BACK/src/gba_policy/scripts/ingest.py": "e7adbf3b40a05945419e8236955070fe3a802cdbd29379e2b87a2cca0f4a1969",
+    "BACK/src/gba_policy/scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BACK/src/gba_policy/services/rag.py": "984606d8f584fafad4e06d7667b6782b0263e907d77136403df97874611c7105",
+    "BACK/src/gba_policy/services/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BACK/docs/learning/empty-project-pyproject.toml.txt": "ff19d8e4b88760a0bb53556b1f7869a1629d24be6ce2e6464c44ee571addf43b",
+    "BACK/docs/learning/manifest.json": "055434e18bf4a952648177ed76402ef7e81fe40a3715e770410519c53bbe1161",
+    "BACK/docs/learning/README.md": "9ad5f101c69315171194707bc8d3397d426e83532e85eff7c80eb7512d5134cc",
+    "BACK/docs/learning/relocated-comments.json": "96d434f7f5f620bc23d90cf87e361a03695c375dc366e7881786b8b07f212e68",
+    "BACK/docs/learning/originals/rag/pyproject.toml.txt": "b21dc4bc8043034cccc947cd5c7d3a20523a1c881fbdf83af3e7f224e82ad32e",
+    "BACK/docs/learning/originals/umi/api.py.txt": "48b1e2dc7e5419e3be63a943a054c177ccd2cbf4d1f9e9141893655d97a76d7d",
+    "BACK/docs/learning/originals/umi/main.py.txt": "52b450b9c8025c08828fe748b60771ac31821c3b30cd61438b66483d877879f8",
+    "BACK/docs/learning/originals/umi/pyproject.toml.txt": "c23f700f732187d8748983b75ee28ae0d03c449ee5e4c5de2c85100e164bf5b1",
+    "BACK/docs/learning/originals/umi/src/umi/archive.py.txt": "6261cc97f6abd9887874c82639dbcb3ba9e404a09953c3c29de9187c55073a06",
+    "BACK/docs/learning/originals/umi/src/umi/compact_middleware.py.txt": "f6044bd6cafd1668522b120a6f2d75c606c42de4fe1ad1e5b7114fe3b350608d",
+    "BACK/docs/learning/originals/umi/src/umi/config.py.txt": "cfcfbbea44f3322906650053e5d4474077cec773f9ecc1e341ea9175ab077916",
+    "BACK/docs/learning/originals/umi/src/umi/exceptions.py.txt": "a0996c1133f8c44975a095e81714195bd280236b62a535c0d988c43a144e1c59",
+    "BACK/docs/learning/originals/umi/src/umi/graph.py.txt": "781124bb8e195ab2f3ab15f10b231af3c2654d27f1108a95d449084599a34a17",
+    "BACK/docs/learning/originals/umi/src/umi/llm.py.txt": "535f344f149e78270e00b603821999d1a033824945dce4dbc0b02611ebd6fa21",
+    "BACK/docs/learning/originals/umi/src/umi/message_utils.py.txt": "fe9c743a94e17e3ecf1169489fb1675f747f8aed2cc2998cf4212eea9e6ec73f",
+    "BACK/docs/learning/originals/umi/src/umi/service.py.txt": "1f029b3398247dd919e83a496e33a4603b6b75baf40cd997e3dfc599b1e045c8",
+    "BACK/docs/learning/originals/umi/src/umi/state.py.txt": "a9ebc94d3079b6a282896b24ca2c3e2faf81c2ce42bd9b89d9e8ed54806c1e77",
+    "BACK/docs/learning/originals/umi/src/umi/store.py.txt": "316d2984f9491be2753bb6afb0ef402a088ddfd8aa0f174c551e3fca86766977",
+    "BACK/docs/learning/originals/umi/src/umi/tools.py.txt": "88fb7c41981fb12c1e6065009fa609693cbb1fb68d803cd5c52aaf2461f1970b",
+    "BACK/docs/learning/originals/umi/src/umi/tool_results.py.txt": "f1278169acb98ecf71346e538934c703dd6bf439bb3ad6cd3bec304d47c32654",
+    "BACK/docs/learning/originals/umi/src/umi/work_agent.py.txt": "9190281aadb673512e73b149215470619d0372a6f7b2c77cb3aa90420e777043",
+    "BACK/docs/learning/originals/umi/src/umi/__init__.py.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BACK/docs/learning/originals/rag/docker/docker-compose.yml.txt": "71e5e40184c2114d5458cc5f409c8f7216651a02edb17f850daceb0eba57eac4",
+    "BACK/docs/learning/originals/rag/src/config.py.txt": "4f400bda8b4fc2c7202a8e36116e7568c8924f4b1c368aaf654236a8140d3b89",
+    "BACK/docs/learning/originals/rag/src/main.py.txt": "f6344a3f879e0e253092a7be9273960d4b85e2a6e4cf0fa9ecfb4c2c7ed94413",
+    "BACK/docs/learning/originals/rag/src/__init__.py.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BACK/docs/learning/originals/rag/src/api/__init__.py.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BACK/docs/learning/originals/rag/src/core/exceptions.py.txt": "a0996c1133f8c44975a095e81714195bd280236b62a535c0d988c43a144e1c59",
+    "BACK/docs/learning/originals/rag/src/db/pg_store.py.txt": "fe55a786cb39b39c7959e204d03e1db209e96b0d8f3a5a1f1a9b809c18e227c7",
+    "BACK/docs/learning/originals/rag/src/graph/archive.py.txt": "1b9314195613384c53feca9d4f2c95ca83455cd924f93055e230a9d354fc3863",
+    "BACK/docs/learning/originals/rag/src/graph/compact_middleware.py.txt": "0ea721e11d9af28f36a7ce605ef4a8a456ca6f542ba04d2769928f73cba0b1cb",
+    "BACK/docs/learning/originals/rag/src/graph/graph.py.txt": "ae4f21d62100797c577d6ffece8222e762a3b0ff13eaa3dd8f389892e00fca4f",
+    "BACK/docs/learning/originals/rag/src/graph/llm.py.txt": "535f344f149e78270e00b603821999d1a033824945dce4dbc0b02611ebd6fa21",
+    "BACK/docs/learning/originals/rag/src/graph/state.py.txt": "a9ebc94d3079b6a282896b24ca2c3e2faf81c2ce42bd9b89d9e8ed54806c1e77",
+    "BACK/docs/learning/originals/rag/src/graph/tools.py.txt": "88fb7c41981fb12c1e6065009fa609693cbb1fb68d803cd5c52aaf2461f1970b",
+    "BACK/docs/learning/originals/rag/src/schemas/chat.py.txt": "5150e334afb90ec25a443e2a98f9f352e8f4d67319663bf6e2cfa4657874603b",
+    "BACK/docs/learning/originals/rag/src/scripts/ingest.py.txt": "5e384484d7c1b5519b99bf30f0f4adef4d6cf1e375e6cef31dcfac5a0899c1ef",
+    "BACK/docs/learning/originals/rag/src/scripts/__init__.py.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BACK/docs/learning/originals/rag/src/services/chat_service.py.txt": "cbecc578fc4481a7fbe82afa134f9403124f5b6baf26c591cd6d8ff4d6a7a693",
+    "BACK/docs/learning/originals/rag/src/services/rag.py.txt": "60370b50459f13f3f79b6874605a7fdcdf014e5ccae4ca30a87098b18682e0d0",
+    "BACK/docs/learning/originals/rag/src/services/__init__.py.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BACK/docs/learning/originals/rag/src/test/test_pg.py.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "BACK/docs/learning/originals/rag/src/utils/message_utils.py.txt": "fe9c743a94e17e3ecf1169489fb1675f747f8aed2cc2998cf4212eea9e6ec73f",
+    "BACK/docs/learning/originals/rag/src/api/routers/chat.py.txt": "33770f555d2518d91335a83b9d8086efe682d2d0bee7641b819ee8e1fc1b99f8",
+    "BACK/data/raw/001.txt": "cba01ac3c45b6291291f881eca25bb71f2ed23a41936e5f306db99b9b3d479c2",
+    "BACK/data/raw/002.txt": "cb81e98dfae6d95630a5fc78d17b4c66079a516f7671c9d36a9162750f15e4ee",
+    "BACK/data/raw/003.txt": "285f7c6469cfd1ceab9e144b90332f2951054789eef0817bd700a0b678b2179f",
+    "BACK/data/raw/004.txt": "bd8c7e89792b98f366d1f0e7e087558c8e5852ff6524f33ae31079e56a1bba4e",
+    "BACK/data/raw/005.txt": "f88cb44997abc99085880d455752c9264470b319d0e13adcd3afb80d7f74a868",
+    "BACK/data/raw/006.txt": "48459a045c5eb53ec3abc9835bfda7fe7cfcd30510e49a8f5eba22938cb22124",
+    "BACK/data/raw/007.txt": "4a1ecd3b0d5cf9ddb2e697093977b23c631440cdc70286d440cc861f70180460",
+    "BACK/data/raw/008.txt": "da4bf067a730399e5ac3d1324198c585113e116b5d81d6a209f6b4f6fd8050be",
+    "BACK/data/raw/009.txt": "6ff1fc684935af18e410f2421b5ef398d559f852313525a6d88993700da8aa1e",
+    "BACK/data/raw/010.txt": "9aa3a4ac0a5e1efb13296e9d88e5a8335de3801751fcc5ef097640d9dbaf7590",
+    "BACK/data/raw/011.txt": "ec0df791e9d1fa4466f6201b9a3f143ef90f6f66cdb2235c5518fd110604ffdf",
+    "BACK/data/raw/012.txt": "5d2a53dec4db42eab7a3e6a98411c64b73339916a6637bc3331e346c812573c4",
+    "BACK/data/raw/013.txt": "a002969931b9119620e070c20ad8630e017380b25141216c99f50ce792ad1af7",
+    "BACK/data/raw/014.txt": "3b6ac90d2584ae11242492497fc50e67a8ac26d740dea4fd145a8b5a1890cd66",
+    "BACK/data/raw/015.txt": "46099b76bb7813e1ac94f6d7cf17e870bba51db561abb2d02d79bec7c685b73f",
+    "BACK/data/raw/016.txt": "820f061421db8a3610f47828955bccdeef25397c4c6dec3461dc16cef9e55d10",
+    "BACK/data/raw/017.txt": "627f99dd1f868c1ca2e8b803f04e50f2e31f6d93bea03783bca3a743a34e9247",
+    "BACK/data/raw/018.txt": "c49677f26b2394ae4a5ae0e3ea87dfac7800766a2b0254876f8943fe6c9bd080",
+    "BACK/data/raw/019.txt": "b70678d844ebddb60a5730d5994469dfc41d40239765790c26cfe36518487a9a",
+    "BACK/data/raw/020.txt": "57b3a605e4ae9e01fccbbdaef16437e9cabe02780f934042f8e754abd4f5483b",
+    "BACK/data/raw/021.txt": "996b4d69723da56bb6acf1ad657330b8d3c16e782ae5de83f3fb87d92aa7740f",
+    "BACK/data/raw/022.txt": "7e788c49d3a7c104ca43b546e423eec7da40a45677c4810816c2f09343a4cf21",
+    "BACK/data/raw/023.txt": "5cce9cc7ba934149fe0f3e618e7d95072d5c35215dd017cb296e3bd91484a70c",
+    "BACK/data/raw/024.txt": "e560dde30b68dc561e7a22480fa0f2eec08c02721176fd6aff585b57ef7403a0",
+    "BACK/data/raw/025.txt": "84f3363b916149349f60d27cf408114dd06f0fe38b6271580fd6b6a0900a7aaa",
+    "BACK/data/raw/026.txt": "e3ae3de844cd8b43c3dfba0b26b3ebb3e6f32e431eefcf1d9c8a79f4c0f30101",
+    "BACK/data/raw/027.txt": "e7b37cd780b9ef30cc931479f6a23f5356f886597a441786c081a482cdb8611b",
+    "BACK/data/raw/028.txt": "b980cb4989f81ff4120360a9c38f5ae48ba641f2ae11eb698a493ae7d78c63ea",
+    "BACK/data/raw/029.txt": "92841dd60f2ec0a7e7fc85fce46b4821ed0d261a5b32d072febca7145d324a03",
+    "BACK/data/raw/030.txt": "d4479497ac600e3406bec6ca96dff5e4b7cd234efd504fbf05426ab586a1404e",
+    "BACK/data/raw/031.txt": "f680f229a64b205cdceb732aa03a0e2313d8e6be52f3464a12e66b1622180f7b",
+    "BACK/data/raw/032.txt": "4d638a9a33330564d0b6d27b86199f13c5466d003efc77f05130e5f7bf181e2b",
+    "BACK/data/raw/033.txt": "eb5be5f4a2d657a21eb66d5ff193ba5316f609da67b51f63d5f56853ba0a8490",
+    "BACK/data/raw/034.txt": "f758443d33a71cfe36daeef1e641a407f3dc9359e3870329195a5e00d8c7b746",
+    "BACK/data/raw/035.txt": "295ebc47b8dd624b02569c822af98e17c9ff7c475ab25ac077c904a1f17fa9f8"
+  },
+  "captured_at_local": "2026-10-25T00:27:57+08:00",
+  "git_head": "88d3ed64abd9115c8acdef80773d3e1595124449"
+}

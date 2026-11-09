@@ -1,0 +1,410 @@
+/* ==========================================================================
+   base.css — 设计基线：字体、色彩、排版尺度、通用零件
+   ========================================================================== */
+
+@font-face {
+  font-family: 'GBA Serif';
+  src: url('/fonts/gba-serif.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/explore-assets/Manrope.ttf') format('truetype');
+  font-weight: 200 800;
+  font-display: swap;
+  font-style: normal;
+}
+
+:root {
+  /* 纸与墨 */
+  --paper: #f3efe7;
+  --paper-warm: #ece6da;
+  --paper-deep: #e3dcd0;
+  --ink: #16150f;
+  --ink-80: rgba(22, 21, 15, 0.8);
+  --ink-60: rgba(22, 21, 15, 0.6);
+  --ink-42: rgba(22, 21, 15, 0.42);
+  --ink-24: rgba(22, 21, 15, 0.24);
+  --rule: rgba(22, 21, 15, 0.15);
+  --rule-soft: rgba(22, 21, 15, 0.08);
+
+  /* 湾区的三种颜色 */
+  --moss: #232d23;
+  --moss-soft: #2c372b;
+  --celadon: #ccd9bd;
+  --cinnabar: #bb3a24;
+  --cinnabar-soft: #d4573f;
+
+  /* 字体 */
+  --f-serif: 'GBA Serif', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
+  --f-sans: 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei', 'Noto Sans SC',
+    system-ui, sans-serif;
+  --f-latin: 'Manrope', 'PingFang SC', system-ui, sans-serif;
+
+  /* 版心与节奏 */
+  --pad: clamp(20px, 4.2vw, 64px);
+  --max: 1560px;
+  --gap: clamp(16px, 2vw, 28px);
+
+  /* 动效 */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
+  --fast: 0.34s;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 平滑滚动接管时关闭原生 scroll-behavior，否则锚点跳转会先被原生缓动一次、
+   再被 Lenis 追一次。只有没接管（减弱动态）时才用原生缓动。 */
+html:not(.has-smooth-scroll) {
+  scroll-behavior: smooth;
+}
+
+/* Lenis 需要的几条基础规则。它滚的仍然是 window，只是改了推进方式，
+   所以不需要给内容套一层 transform 容器。 */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-size: 16px;
+  line-height: 1.78;
+  font-weight: 400;
+  letter-spacing: 0.012em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* 纸的颗粒：原来是一层 fixed + mix-blend-mode 的全屏叠加，
+   它会让整个视口每帧都重新混合，滚动直接掉帧。改为只给独立色块用。 */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 18px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 100px;
+  font-size: 13px;
+  transform: translateY(-160%);
+  transition: transform var(--fast) var(--ease);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   排版尺度
+   -------------------------------------------------------------------------- */
+
+.display {
+  font-family: var(--f-serif);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.display-xl {
+  font-size: clamp(52px, 10.4vw, 156px);
+  line-height: 0.96;
+  letter-spacing: -0.028em;
+}
+
+.display-l {
+  font-size: clamp(38px, 5.6vw, 82px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.display-m {
+  font-size: clamp(28px, 3.4vw, 48px);
+  line-height: 1.18;
+}
+
+.lead {
+  font-size: clamp(15px, 1.12vw, 17px);
+  line-height: 1.85;
+  color: var(--ink-60);
+  letter-spacing: 0.014em;
+  max-width: 46ch;
+}
+
+.label {
+  font-family: var(--f-latin);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-42);
+  font-variant-numeric: tabular-nums;
+}
+
+.label-zh {
+  font-family: var(--f-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--ink-42);
+}
+
+.num {
+  font-family: var(--f-latin);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   通用零件
+   -------------------------------------------------------------------------- */
+
+.pill {
+  --pill-bg: rgba(255, 255, 255, 0.92);
+  --pill-fg: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 100px;
+  background: var(--pill-bg);
+  color: var(--pill-fg);
+  font-family: var(--f-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  transition: transform var(--fast) var(--ease), background var(--fast) var(--ease),
+    color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+
+.pill:hover {
+  transform: translateY(-1px);
+}
+
+.pill:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.pill-solid {
+  --pill-bg: var(--ink);
+  --pill-fg: var(--paper);
+  box-shadow: none;
+}
+
+.pill-solid:hover {
+  --pill-bg: var(--cinnabar);
+}
+
+.pill-ghost {
+  --pill-bg: transparent;
+  --pill-fg: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  backdrop-filter: none;
+}
+
+.pill-ghost:hover {
+  --pill-bg: var(--ink);
+  --pill-fg: var(--paper);
+}
+
+.pill-icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.pill-solid .pill-icon {
+  background: rgba(243, 239, 231, 0.18);
+  color: var(--paper);
+}
+
+/* 遮罩式文字揭示：外层裁切，内层位移 */
+.mask {
+  display: block;
+  overflow: clip;
+  padding-block: 0.14em 0.1em;
+  margin-block: -0.14em -0.1em;
+}
+
+.mask > span {
+  display: block;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mask > span {
+    transform: none !important;
+  }
+}
+
+/* 中文标点挤压：只作用于大标题，正文保持正常字距 */
+.punct {
+  font-style: normal;
+  margin-inline: -0.2em;
+}
+
+/* 细线网格 */
+.rule {
+  height: 1px;
+  background: var(--rule);
+  border: 0;
+}
+
+.rule-soft {
+  height: 1px;
+  background: var(--rule-soft);
+  border: 0;
+}
+
+/* 影像统一色调：把不同来源、不同天气的照片压进同一个色彩家族 */
+/* 影像调色已经烘进文件（scripts/grade-photos.py），页面上不再有 filter：
+   带 filter 的图片一旦参与滚动或缩放，浏览器每帧都要重算一次。 */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

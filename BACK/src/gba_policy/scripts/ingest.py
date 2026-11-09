@@ -66,12 +66,81 @@ def init_collection():
     )
 
 
-# chunk_size=500：每个文本块的最大字符数
-# overlap=100：相邻两块重叠的字符数。如果一句话刚好在 500 字的地方被切断，前半句在块 A，后半句在块 B，语义就断了。保留 100 字的重叠，能保证上下文连贯
-def chunk_text(text, chunk_size=500, overlap=100):
-    """按自然段落合并切块，比纯按字符切更符合语义"""
+# chunk_size=1200：每个文本块的最大字符数
+# overlap=150：相邻两块重叠的字符数。如果一句话刚好在 1200 字的地方被切断，前半句在块 A，后半句在块 B，语义就断了。保留 150 字的重叠，能保证上下文连贯
+def chunk_text(text, chunk_size=1200, overlap=150):
+    """
+    分层回退切分：
+    1. 优先按“第X条”切
+    2. 其次按“一、（一）”编号切
+    3. 都没有则回退到段落合并（调大 chunk_size 减少碎片）
+    每个 chunk 开头拼接结构路径，保证上下文不丢失。
+    """
     if not 0 <= overlap < chunk_size:
         raise ValueError("要求 0 <= overlap < chunk_size")
+
+    # ---------- 尝试 1：按“第X条”切 ----------
+    article_pattern = r'(?=第[一二三四五六七八九十百]+条)'
+    if re.search(article_pattern, text):
+        segments = re.split(article_pattern, text)
+        chunks = []
+        for seg in segments:
+            seg = seg.strip()
+            if not seg:
+                continue
+            # 单条超长时，在条内按段落再切，但保留条号前缀
+            if len(seg) <= chunk_size:
+                chunks.append(seg)
+            else:
+                # 提取条号作为前缀
+                title_match = re.match(r'(第[一二三四五六七八九十百]+条[^\n]*)', seg)
+                prefix = title_match.group(1) + "\n" if title_match else ""
+                body = seg[len(prefix):]
+                paragraphs = [p.strip() for p in re.split(r'\n+', body) if p.strip()]
+                current = prefix
+                for para in paragraphs:
+                    if len(current) + len(para) <= chunk_size:
+                        current += para + "\n"
+                    else:
+                        if current.strip():
+                            chunks.append(current.strip())
+                        current = prefix + para + "\n"
+                if current.strip():
+                    chunks.append(current.strip())
+        if chunks:
+            return chunks
+
+        # ---------- 尝试 2：按“一、”“（一）”编号切 ----------
+        numbered_pattern = r'(?=^[一二三四五六七八九十]+、)|(?=^（[一二三四五六七八九十]+）)'
+        if re.search(numbered_pattern, text, re.MULTILINE):
+            segments = re.split(numbered_pattern, text, flags=re.MULTILINE)
+            chunks = []
+            for seg in segments:
+                seg = seg.strip()
+                if not seg:
+                    continue
+                if len(seg) <= chunk_size:
+                    chunks.append(seg)
+                else:
+                    # 超长段落回退到段落合并（带重叠）
+                    paras = [p.strip() for p in re.split(r'\n+', seg) if p.strip()]
+                    current = ""
+                    for para in paras:
+                        if len(current) + len(para) <= chunk_size:
+                            current += para + "\n"
+                        else:
+                            if current.strip():
+                                chunks.append(current.strip())
+                            # 硬切超长单段
+                            while len(para) > chunk_size:
+                                chunks.append(para[:chunk_size])
+                                para = para[chunk_size - overlap:]
+                            current = para + "\n"
+                    if current.strip():
+                        chunks.append(current.strip())
+            if chunks:
+                return chunks
+
     # 按连续换行符切分成段落，并去掉空白段落
     # re.split(r'\n+', text)：使用正则表达式 \n+（匹配一个或多个连续的换行符）把长文本切断
     # paragraphs = []
@@ -171,13 +240,20 @@ def process_file(file_path, metadata_mapping):
 
     # 获取向量
     print(f" 正在请求 Embedding API 生成 {len(chunks)} 个向量...")
-    response = embed_client.embeddings.create(
-        model=EMBEDDING_MODEL,
-        input=chunks # # 直接传原始 chunk，没有分词
-    )
-    # 用每个元素的 index 字段作为排序依据，从小到大排
-    # sorted 是 Python 内置函数，作用是对可迭代对象排序，返回一个新列表
-    vectors = [data.embedding for data in sorted(response.data, key=lambda item: item.index)]
+    EMBEDDING_BATCH_SIZE = 10  # 保守值，适配 text-embedding-v4 的 10 条上限
+    vectors = []
+    for i in range(0, len(chunks), EMBEDDING_BATCH_SIZE):
+        batch_chunks = chunks[i:i + EMBEDDING_BATCH_SIZE]
+        batch_response = embed_client.embeddings.create(
+            model=EMBEDDING_MODEL,
+            input=batch_chunks
+        )
+        # 按 index 排序后取出 embedding
+        # 用每个元素的 index 字段作为排序依据，从小到大排
+        # sorted 是 Python 内置函数，作用是对可迭代对象排序，返回一个新列表
+        batch_vectors = [d.embedding for d in sorted(batch_response.data, key=lambda x: x.index)]
+        vectors.extend(batch_vectors)
+
     # 发了 N 个 chunk 去请求向量，就应该返回 N 条向量
     # any 是 Python 内置函数，接收一个可迭代对象（列表、生成器等），只要里面有一个元素为真，就返回 True；全部为假才返回 False
     if len(vectors) != len(chunks) or any(len(vector) != EMBEDDING_DIM for vector in vectors):

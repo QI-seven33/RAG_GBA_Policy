@@ -1,0 +1,32 @@
+[
+  {
+    "id": "Q1",
+    "category": "精确文号",
+    "query": "广州市引进人才入户管理办法的发文字号是多少？",
+    "expected_chunk_id": "gz_rencai_2025_003_0"
+  },
+  {
+    "id": "Q2",
+    "category": "精确数字",
+    "query": "博士研究生学历的人才，入户年龄限制是几岁？",
+    "expected_chunk_id": "gz_rencai_2025_003_5"
+  },
+  {
+    "id": "Q3",
+    "category": "口语化",
+    "query": "我是在广州刚毕业的大学生，想留下来工作并落户，需要满足哪些条件？",
+    "expected_chunk_id": "gz_rencai_2025_003_5"
+  },
+  {
+    "id": "Q4",
+    "category": "特定资格",
+    "query": "深圳的鹏城工匠可以通过什么方式申报？",
+    "expected_chunk_id": "sz_rencai_2016_009_8"
+  },
+  {
+    "id": "Q5",
+    "category": "精确数字",
+    "query": "如果在深圳评上了鹏城工匠，政府一次性发多少钱？",
+    "expected_chunk_id": "sz_rencai_2016_009_20"
+  }
+]

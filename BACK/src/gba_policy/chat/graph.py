@@ -67,6 +67,13 @@ def evaluate_node(state: OverAllState) -> OverAllState:
     # state.get("messages", []) 安全取字段，没有就返回 []
     messages = state.get("messages", [])
 
+    # 如果触发限额，直接返回 limit_reached，避免误判为 sufficient
+    for msg in reversed(messages):
+        if isinstance(msg, HumanMessage):
+            break
+        if isinstance(msg, AIMessage) and "Tool call limit reached" in str(msg.content):
+            return {"status": "limit_reached", "retry_count": state.get("retry_count", 0)}
+
     recent_tools = []
     # 从后往前遍历 messages 列表，找到最近的 ToolMessage 消息，直到遇到 HumanMessage
     for msg in reversed(messages):
@@ -115,12 +122,51 @@ def evaluate_node(state: OverAllState) -> OverAllState:
     return {"status": "sufficient", "retry_count": state.get("retry_count", 0)}
 
 
+async def force_answer_node(state: OverAllState) -> OverAllState:
+    """触发工具调用限额时，汇总本轮所有成功检索结果，强制生成回答。"""
+    messages = state.get("messages", [])
+
+    # 收集本轮所有成功的检索上下文（不 break，不 reversed）
+    context_parts = []
+    for msg in messages:
+        if isinstance(msg, ToolMessage) and getattr(msg, "artifact", None):
+            if getattr(msg.artifact, "evidence_status", None) == "found":
+                context_parts.append(str(msg.content))
+    context_str = "\n\n".join(context_parts) if context_parts else "未检索到相关政策依据。"
+
+    # 取最后一条 HumanMessage 作为当前问题
+    user_query = ""
+    for msg in reversed(messages):
+        if isinstance(msg, HumanMessage):
+            user_query = msg.content
+            break
+
+    prompt = f"""系统为您分配了检索次数以达上限，请根据以下已有的【政策背景材料】回答用户的问题。如果材料不足以回答，请如实说明，不可根据训练数据回答过时的信息。
+        【政策背景材料】
+        {context_str}
+
+        【用户问题】
+        {user_query}
+        """
+
+    try:
+        response = await model.ainvoke(prompt)
+        answer_text = response.content if hasattr(response, "content") else str(response)
+    except Exception as e:
+        logger.error(f"force_answer_node 模型调用失败: {e}")
+        answer_text = "已为您检索到相关政策，但生成回答时遇到问题，请参考下方来源原文。"
+
+    return {"messages": [AIMessage(content=answer_text)], "status": "sufficient"}
+
+
 # 是重试计数器节点
 def increment_node(state):
     return {"retry_count": state.get("retry_count", 0) + 1}
 
 
 def route_after_evaluate(state):
+    if state.get("status") == "limit_reached":
+        return "force_answer_node"
     if state.get("retry_count", 0) >= 2:
         return "__end__"
     if state.get("status") == "insufficient":
@@ -180,7 +226,7 @@ agent = create_agent(
         tool_timeout_middleware,
         # 工具重试器
         ToolRetryMiddleware(
-            max_retries=2,
+            max_retries=3,
             on_failure="error",
             tools=[tool.name for tool in tools],
             retry_on=(TimeoutError, ConnectionError),
@@ -193,7 +239,7 @@ agent = create_agent(
         ),
         # 工具调用限制器
         ToolCallLimitMiddleware(
-            run_limit=5,
+            run_limit=10,
             exit_behavior="end"
         ),
         # 模型调用限制器
@@ -217,6 +263,7 @@ def build_raw_graph():
     builder.add_node("finalize", finalize)
     builder.add_node("evaluate_node", evaluate_node)
     builder.add_node("increment_node", increment_node)
+    builder.add_node("force_answer_node", force_answer_node)
 
     builder.add_edge(START, "agent_node")
     builder.add_edge("agent_node", "evaluate_node")
@@ -224,11 +271,13 @@ def build_raw_graph():
         "evaluate_node",
         route_after_evaluate,
         {
+            "force_answer_node": "force_answer_node",
             "increment_node": "increment_node",
             "__end__": END,
         }
     )
     builder.add_edge("increment_node", "agent_node")
     builder.add_edge("finalize", END)
+    builder.add_edge("force_answer_node", END)
 
     return builder
