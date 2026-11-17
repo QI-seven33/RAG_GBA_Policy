@@ -31,7 +31,7 @@ async def init_db(pool: AsyncConnectionPool) -> None:
 
             await cur.execute("""
             INSERT INTO workspaces (workspace_id, name, mode)
-            VALUES ('default_chat', '人才政策问答', 'chat')
+            VALUES ('default_chat', '青年就业政策问答', 'chat')
             ON CONFLICT (workspace_id) DO NOTHING;
             """)
 

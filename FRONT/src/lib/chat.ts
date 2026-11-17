@@ -12,6 +12,8 @@
  *   event: done         data: [DONE]
  */
 
+import type { Attachment } from './attachments'
+
 const RAW_BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? 'http://127.0.0.1:8000'
 
 export const API_BASE = RAW_BASE.replace(/\/+$/, '')
@@ -35,15 +37,37 @@ export type ChatSource = {
 
 export type EvidenceStatus = 'found' | 'empty' | 'unknown'
 
+export type RuntimeStep = {
+  id: string
+  name: string
+  query: string
+  status: 'running' | 'done' | 'stopped' | 'error'
+  sources: ChatSource[]
+  evidence: EvidenceStatus
+  latencyMs: number | null
+  detail?: string
+}
+
+export type ChatRuntime = {
+  status: 'running' | 'done' | 'stopped' | 'error'
+  phase: 'thinking' | 'searching' | 'answering' | 'done' | 'stopped' | 'error'
+  startedAt: number | null
+  elapsedMs: number | null
+  steps: RuntimeStep[]
+}
+
 export type ChatEvent =
   | { type: 'text'; content: string }
   | { type: 'tool_call'; name: string }
   | { type: 'tool_result'; name: string; sources: ChatSource[]; evidence: EvidenceStatus }
+  | { type: 'runtime'; runtime: ChatRuntime }
   | { type: 'done' }
 
 export type ChatStreamOptions = {
   threadId: string
   query: string
+  attachments?: Attachment[]
+  draftId?: string
   signal?: AbortSignal
   onEvent: (event: ChatEvent) => void
   /** 编辑重发 / 重新生成时，后端要求把新分支的版本元数据带回来，否则新消息会另起一组。 */
@@ -87,6 +111,8 @@ export async function streamChat({
   signal,
   onEvent,
   version,
+  attachments,
+  draftId,
 }: ChatStreamOptions): Promise<void> {
   let response: Response
   try {
@@ -97,6 +123,8 @@ export async function streamChat({
         thread_id: threadId,
         workspace_id: WORKSPACE_ID,
         query,
+        attachment_ids: attachments?.map(file => file.id) ?? [],
+        draft_id: draftId,
         ...(version
           ? {
               human_version_group_id: version.humanVersionGroupId ?? null,
@@ -185,10 +213,15 @@ export type HistoryMessage = {
   versionGroupId: string | null
   versionNum: number
   role: 'user' | 'assistant'
+  attachments?: Attachment[]
   text: string
   createdAt: number | null
   sources?: ChatSource[]
   evidenceStatus?: EvidenceStatus
+  sourcesVisible?: boolean
+  runtime?: ChatRuntime
+  phase?: 'done' | 'stopped' | 'error'
+  error?: string
 }
 
 export type HistoryPage = {
@@ -208,6 +241,7 @@ export type VersionEntry = {
 /** 编辑重发 / 重新生成的结果，字段用于随后那一轮流式请求。 */
 export type BranchResult = {
   query: string
+  attachments?: Attachment[]
   exec_thread_id: string
   branch_num: number
   version_group_id: string
@@ -367,6 +401,12 @@ function handleFrame(frame: string, onEvent: (event: ChatEvent) => void) {
     if (parsed && typeof parsed.content === 'string' && parsed.content) {
       onEvent({ type: 'text', content: parsed.content })
     }
+    return
+  }
+  if (event === 'runtime') {
+    const parsed = parseJson(payload)
+    const runtime = parsed?.runtime as ChatRuntime | undefined
+    if (runtime && Array.isArray(runtime.steps)) onEvent({ type: 'runtime', runtime })
     return
   }
   if (event === 'tool_call') {

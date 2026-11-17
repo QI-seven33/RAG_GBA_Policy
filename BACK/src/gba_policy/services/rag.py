@@ -5,6 +5,7 @@ from qdrant_client.http import models
 from fastembed import SparseTextEmbedding
 from gba_policy.chat.tool_results import PolicySource
 from openai import OpenAI
+from gba_policy.policy_scope import POLICY_RULES
 from gba_policy.config import (
     QDRANT_URL, COLLECTION_NAME,
     EMBEDDING_BASE_URL, EMBEDDING_API_KEY, EMBEDDING_MODEL,
@@ -44,6 +45,17 @@ def retrieve_policy(
     if not EMBEDDING_API_KEY:
         raise RuntimeError("请先在 BACK/.env 中配置 EMBEDDING_API_KEY")
 
+    # 启发式城市识别，后续可替换为 LLM 提取或 query 预处理
+    # 注意：这段必须在执行 query_points 之前完成，否则 query_filter 永远是 None，城市过滤不生效。
+    # 学习说明（2026-11-16）：上两行是原有设想，目前并未实现城市硬过滤。
+    # 以下是旧版本过滤设计的原注释，保留供学习；2026-11-17已简化为仅过滤现行状态。
+    # 本次仅过滤资料版本及核验状态；省级与区县适用性仍须结合原文判断。
+    query_filter = models.Filter(must=[
+        models.FieldCondition(key="status", match=models.MatchValue(value="现行")),
+    ])
+    # 下行保留原设计说明；现在由用户掌控集合重建，不再执行固定版本校验及额外计数。
+    # 入库由用户手动执行；旧集合不能在新课题下悄悄充当有效依据。
+
     response = embed_client.embeddings.create(model=EMBEDDING_MODEL, input=query)
     dense_vec = response.data[0].embedding
 
@@ -51,9 +63,6 @@ def retrieve_policy(
     sparse_vec = list(sparse_model.embed([_tokenize_for_bm25(query)]))[0]
 
 
-    # 启发式城市识别，后续可替换为 LLM 提取或 query 预处理
-    # 注意：这段必须在执行 query_points 之前完成，否则 query_filter 永远是 None，城市过滤不生效。
-    query_filter = None
 
     if mode == "dense":
         threshold = score_threshold if score_threshold is not None else DEFAULT_SCORE_THRESHOLD
@@ -106,7 +115,9 @@ def retrieve_policy(
         section = payload.get("section_title", "未知条款")
         doc_id = payload.get("document_id", "")
         context_texts.append(
-            f"【来源：《{title}》 | 发文字号：{payload.get('policy_no')} | 适用城市：{payload.get('city')} | 章节：{section}】\n{text}"
+            f"【来源：《{title}》 | 发文字号：{payload.get('policy_no')} | 适用城市：{payload.get('city')} | 章节：{section}"
+            f" | 资料类型：{payload.get('document_type')} | 已核对的政策期限：{payload.get('effective_from') or '原文未明确'}至{payload.get('effective_to') or '原文未明确'}"
+            f" | 核验日期：{payload.get('verified_at')} | 适用提醒：{payload.get('scope_note', '')}】\n{text}"
         )
 
         sources.append(PolicySource(
@@ -141,7 +152,7 @@ def ask_policy_question(query: str, top_k: int = 3) -> dict:
     if not sources:
         return {"answer": "根据当前资料，未找到相关政策依据", "sources": []}
 
-    prompt = f"""你是粤港澳大湾区人才政策专家。请严格根据以下【政策背景材料】回答用户问题。
+    prompt = f"""请严格根据以下【政策背景材料】回答用户问题；这是单轮基准，不会再调用工具。
 如果材料中没有相关信息，请直接回答“根据当前资料，未找到相关政策依据”。
 
 【政策背景材料】
@@ -152,7 +163,10 @@ def ask_policy_question(query: str, top_k: int = 3) -> dict:
 """
     llm_response = llm_client.chat.completions.create(
         model=DEEPSEEK_MODEL,
-        messages=[{"role": "user", "content": prompt}],
+        messages=[
+            {"role": "system", "content": POLICY_RULES + "\n当前为单轮基准，只使用随问题附带的已检索材料，不调用工具。"},
+            {"role": "user", "content": prompt},
+        ],
         temperature=0.1
     )
 

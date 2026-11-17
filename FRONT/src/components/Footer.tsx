@@ -11,7 +11,7 @@ export function Footer({ onOpenChat }: { onOpenChat: () => void }) {
             <br />
             继续往前
           </h3>
-          <p>Explore 是大湾区人才政策问答平台的展示首页。城市影像来自 Wikimedia Commons，遵循各自许可。</p>
+          <p>Explore 面向粤港澳大湾区青年，提供就业政策查询与官方来源核对。城市影像来自 Wikimedia Commons，遵循各自许可。</p>
         </div>
 
         <div className="foot-col">
@@ -29,7 +29,7 @@ export function Footer({ onOpenChat }: { onOpenChat: () => void }) {
           <h4>Browse</h4>
           <a href="#cities">四城叙事</a>
           <a href="#index">十一城索引</a>
-          <a href="#shape">湾区构成</a>
+          <a href="#shape">就业事项</a>
           <a href="#ask">问一个问题</a>
         </div>
 

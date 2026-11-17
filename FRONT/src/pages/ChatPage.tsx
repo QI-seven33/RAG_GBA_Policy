@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AppHeader } from '../components/AppHeader'
 import { ChatSidebar } from '../components/ChatSidebar'
 import { ChatThread, type LoadState } from '../components/ChatThread'
 import {
@@ -18,21 +17,27 @@ import {
   streamChat,
   switchVersion,
   type ChatSource,
+  type ChatRuntime,
   type EvidenceStatus,
   type HistoryMessage,
   type ThreadSummary,
   type VersionArgs,
   type VersionEntry,
 } from '../lib/chat'
+import { LONG_TEXT, textFile, type Attachment } from '../lib/attachments'
+import { useAttachmentDraft } from '../lib/useAttachmentDraft'
 import { fromHistory, type Msg } from '../lib/messages'
-import { copyText, listTime } from '../lib/format'
+import { mergeRuntime, recordToolEvent, runtimeFromHistory } from '../lib/runtime'
+import { copyText } from '../lib/format'
 import { replaceQuery, useRoute } from '../lib/router'
 import { sampleQuestions } from '../content'
 import '../styles/home.css'
 import '../styles/app.css'
+import '../styles/attachments.css'
 
 const PAGE = 30
 const LAST_THREAD = 'gba:last-thread'
+const SIDE_OPEN = 'gba:side-open'
 
 type TurnArgs = {
   query: string
@@ -41,6 +46,8 @@ type TurnArgs = {
   /** 新提问气泡；重新生成时传 null */
   userText: string | null
   version?: VersionArgs
+  attachments?: Attachment[]
+  draftId?: string
 }
 
 /**
@@ -58,6 +65,7 @@ export function ChatPage() {
   const [threadsError, setThreadsError] = useState<string | null>(null)
   const [keyword, setKeyword] = useState('')
 
+  const [draft, setDraft] = useState(() => route.query.get('ask') ?? '')
   const [activeId, setActiveId] = useState<string | null>(null)
   const [messages, setMessages] = useState<Msg[]>([])
   const [versions, setVersions] = useState<Record<string, VersionEntry[]>>({})
@@ -71,6 +79,8 @@ export function ChatPage() {
   const [note, setNote] = useState<string | null>(null)
   const [toast, setToast] = useState<string | null>(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  /** 桌面端侧栏是否展开，跨会话记住选择。窄屏走抽屉，不看这个值。 */
+  const [sideOpen, setSideOpen] = useState(() => localStorage.getItem(SIDE_OPEN) !== '0')
 
   const activeRef = useRef<string | null>(null)
   const busyRef = useRef(false)
@@ -79,7 +89,7 @@ export function ChatPage() {
   const gen = useRef(0)
   const booted = useRef(false)
   const keywordRef = useRef('')
-  const initialAsk = useRef<string | null>(null)
+  const initialDraft = useRef<string | null>(null)
   const toastTimer = useRef<number | null>(null)
 
   keywordRef.current = keyword
@@ -89,6 +99,8 @@ export function ChatPage() {
     if (toastTimer.current) window.clearTimeout(toastTimer.current)
     toastTimer.current = window.setTimeout(() => setToast(null), 2600)
   }, [])
+
+  const attachmentDraft = useAttachmentDraft(notify)
 
   const fetchThreads = useCallback(
     (search: string) => (search.trim() ? searchThreads(search.trim()) : listThreads()),
@@ -122,12 +134,14 @@ export function ChatPage() {
       const used = new Set<number>()
       const next = local.map(item => {
         let hit = -1
-        for (let i = 0; i < server.length; i += 1) {
+        for (let i = server.length - 1; i >= 0; i -= 1) {
           if (used.has(i)) continue
           const candidate = server[i]
           if (candidate.role !== item.role) continue
-          const same =
-            candidate.text === item.text ||
+          // 重新生成会换物理 ID，但用户消息的版本组/版本号不变。
+          const same = item.messageId ? candidate.messageId === item.messageId ||
+            Boolean(item.versionGroupId && candidate.versionGroupId === item.versionGroupId && candidate.versionNum === item.versionNum) :
+            (candidate.text === item.text && (candidate.attachments ?? []).map(file => file.id).join() === (item.attachments ?? []).map(file => file.id).join()) ||
             (item.role === 'assistant' &&
               candidate.text &&
               item.text &&
@@ -139,15 +153,19 @@ export function ChatPage() {
         if (hit === -1) return item
         used.add(hit)
         const source = server[hit]
+        const recoveredRuntime = runtimeFromHistory(source)
         return {
           ...item,
-          key: source.messageId ?? item.key,
+          key: item.key,
           messageId: source.messageId,
           versionGroupId: source.versionGroupId,
           versionNum: source.versionNum,
           sources: item.sources.length ? item.sources : (source.sources ?? []),
           evidence: item.evidence ?? source.evidenceStatus ?? null,
           createdAt: source.createdAt ?? item.createdAt,
+          attachments: source.attachments ?? item.attachments,
+          runtime: recoveredRuntime ? mergeRuntime(item.runtime ?? recoveredRuntime, recoveredRuntime) : item.runtime,
+          sourcesVisible: item.phase === 'stopped' ? false : source.sourcesVisible ?? item.sourcesVisible,
         }
       })
 
@@ -155,7 +173,7 @@ export function ChatPage() {
       const last = next.length - 1
       if (last < 0 || next[last].role !== 'assistant') return next
       return next.map((item, index) =>
-        index === last ? { ...item, phase: 'stopped' as const } : item,
+        index === last ? { ...item, phase: 'stopped' as const, sourcesVisible: false } : item,
       )
     })
   }, [])
@@ -189,6 +207,7 @@ export function ChatPage() {
         void stopChat(activeRef.current ?? threadId)
       }
       activeRef.current = threadId
+      attachmentDraft.clear()
       setActiveId(threadId)
       localStorage.setItem(LAST_THREAD, threadId)
       setMessages([])
@@ -227,6 +246,8 @@ export function ChatPage() {
     gen.current += 1
     activeRef.current = null
     setActiveId(null)
+    setDraft('')
+    attachmentDraft.clear()
     setMessages([])
     setVersions({})
     setHistoryState('idle')
@@ -246,7 +267,7 @@ export function ChatPage() {
   }, [])
 
   const runTurn = useCallback(
-    async ({ query, base, userText, version }: TurnArgs) => {
+    async ({ query, base, userText, version, attachments = [], draftId }: TurnArgs) => {
       if (busyRef.current) return
 
       const threadId = activeRef.current ?? newThreadId()
@@ -259,6 +280,13 @@ export function ChatPage() {
       gen.current = token
 
       const answerKey = `local-a-${token}`
+      let runtime: ChatRuntime = { status: 'running', phase: 'thinking', startedAt: Date.now(), elapsedMs: null, steps: [] }
+      const finishRuntime = (status: 'done' | 'stopped' | 'error'): ChatRuntime => ({
+        ...runtime, status, phase: status,
+        elapsedMs: runtime.elapsedMs ?? Math.max(0, Date.now() - (runtime.startedAt ?? Date.now())),
+        steps: runtime.steps.map(step => step.status === 'running'
+          ? { ...step, status: status === 'stopped' ? 'stopped' : 'error' } : step),
+      })
       const answer: Msg = {
         key: answerKey,
         messageId: null,
@@ -269,9 +297,11 @@ export function ChatPage() {
         sources: [],
         evidence: null,
         phase: 'streaming',
+        runtime,
+        sourcesVisible: false,
         createdAt: null,
       }
-      const question: Msg | null = userText
+      const question: Msg | null = userText !== null
         ? {
             key: `local-q-${token}`,
             messageId: null,
@@ -279,6 +309,7 @@ export function ChatPage() {
             versionNum: 0,
             role: 'user',
             text: userText,
+            attachments,
             sources: [],
             evidence: null,
             phase: 'done',
@@ -289,7 +320,7 @@ export function ChatPage() {
       setMessages([...base, ...(question ? [question] : []), answer])
       setBusy(true)
       busyRef.current = true
-      setNote('正在理解问题')
+      setNote(null)
       setHistoryState('ready')
 
       if (fresh) {
@@ -298,7 +329,7 @@ export function ChatPage() {
           {
             thread_id: threadId,
             workspace_id: 'default_chat',
-            title: query.slice(0, 30),
+            title: (query || attachments[0]?.name || '附件对话').slice(0, 30),
             created_at: now,
             updated_at: now,
             pinned: false,
@@ -321,6 +352,8 @@ export function ChatPage() {
           threadId,
           query,
           version,
+          attachments,
+          draftId,
           signal: controller.signal,
           onEvent: event => {
             if (event.type === 'text') {
@@ -331,14 +364,16 @@ export function ChatPage() {
                   item.key === answerKey ? { ...item, text: item.text + event.content } : item,
                 ),
               )
-            } else if (event.type === 'tool_call') {
-              setNote('正在检索政策原文')
-            } else if (event.type === 'tool_result') {
-              sources = event.sources
-              evidence = event.evidence
-              if (event.sources.length) {
-                setNote(`已找到 ${event.sources.length} 条政策依据，正在作答`)
-              }
+            } else if (event.type === 'runtime') {
+              runtime = mergeRuntime(runtime, event.runtime)
+              setMessages(list => list.map(item => item.key === answerKey ? { ...item, runtime } : item))
+            } else if (event.type === 'tool_call' || event.type === 'tool_result') {
+              runtime = recordToolEvent(runtime, event)
+              setMessages(list => list.map(item => item.key === answerKey ? { ...item, runtime } : item))
+              if (event.type !== 'tool_result') return
+              const seen = new Set(sources.map(source => source.chunk_id || source.url || source.title))
+              sources = [...sources, ...event.sources.filter(source => !seen.has(source.chunk_id || source.url || source.title))]
+              if (event.evidence === 'found' || evidence === null) evidence = event.evidence
             }
           },
         })
@@ -350,8 +385,10 @@ export function ChatPage() {
                 ? {
                     ...item,
                     phase: 'error',
+                    runtime: finishRuntime('error'),
+                    sourcesVisible: false,
                     error:
-                      '这一轮没有生成正文，检索到的依据仍列在下面。可以重新生成，或把问题拆得更具体一些。',
+                      '这一轮没有生成正文，可以重新生成，或把问题拆得更具体一些。',
                     sources,
                     evidence,
                   }
@@ -362,7 +399,7 @@ export function ChatPage() {
           setMessages(list =>
             list.map(item =>
               item.key === answerKey
-                ? { ...item, phase: 'done', sources, evidence }
+                ? { ...item, phase: 'done', sources, evidence, runtime: finishRuntime('done'), sourcesVisible: true }
                 : item,
             ),
           )
@@ -372,7 +409,7 @@ export function ChatPage() {
           stopped = true
           setMessages(list =>
             list.map(item =>
-              item.key === answerKey ? { ...item, phase: 'stopped', sources, evidence } : item,
+              item.key === answerKey ? { ...item, phase: 'stopped', runtime: finishRuntime('stopped'), sourcesVisible: false } : item,
             ),
           )
         } else {
@@ -382,6 +419,8 @@ export function ChatPage() {
                 ? {
                     ...item,
                     phase: 'error',
+                    runtime: finishRuntime('error'),
+                    sourcesVisible: false,
                     error: readMessage(error, '这一轮没有完成，请稍后再试'),
                     sources,
                     evidence,
@@ -405,10 +444,12 @@ export function ChatPage() {
   const ask = useCallback(
     (text: string) => {
       const query = text.trim()
-      if (!query) return
-      void runTurn({ query, base: messages, userText: query })
+      if ((!query && !attachmentDraft.attachments.length) || !attachmentDraft.ready || busyRef.current) return
+      const attachments = attachmentDraft.attachments
+      attachmentDraft.clear(false)
+      void runTurn({ query, base: messages, userText: query, attachments, draftId: attachmentDraft.draftId })
     },
-    [messages, runTurn],
+    [messages, runTurn, attachmentDraft],
   )
 
   const regenerate = useCallback(
@@ -428,6 +469,7 @@ export function ChatPage() {
         setNote(null)
         await runTurn({
           query: branch.query,
+          attachments: branch.attachments,
           base: messages.slice(0, human + 1),
           userText: null,
           version: {
@@ -461,6 +503,7 @@ export function ChatPage() {
         setNote(null)
         await runTurn({
           query: branch.query,
+          attachments: branch.attachments,
           base: messages.slice(0, index),
           userText: text,
           version: {
@@ -586,15 +629,17 @@ export function ChatPage() {
     [notify],
   )
 
-  // 地址里的 ?ask= 只消费一次，然后从 URL 上抹掉，避免后退或分享链接时重复提问
+  // 首页带来的问题只写入新对话草稿；移除 URL 参数，发送由用户决定。
   useEffect(() => {
     const ask = route.query.get('ask')
     if (!ask) return
-    initialAsk.current = ask
+    initialDraft.current = ask
+    startNew()
+    setDraft(ask)
     replaceQuery('/chat', new URLSearchParams())
-  }, [route.query])
+  }, [route.query, startNew])
 
-  // 首次进入：读会话列表；带问题就直接开始，否则接上上次那段会话
+  // 首次进入：带问题时停留在草稿新对话，否则接上上次那段会话。
   useEffect(() => {
     let cancelled = false
     void (async () => {
@@ -602,10 +647,9 @@ export function ChatPage() {
       if (cancelled) return
       booted.current = true
 
-      const first = initialAsk.current
+      const first = initialDraft.current
       if (first) {
-        initialAsk.current = null
-        void runTurn({ query: first, base: [], userText: first })
+        initialDraft.current = null
         return
       }
 
@@ -619,7 +663,7 @@ export function ChatPage() {
       cancelled = true
       abortRef.current?.abort()
     }
-  }, [openThread, refreshThreads, runTurn])
+  }, [openThread, refreshThreads])
 
   // 搜索会话标题（防抖），关键词清空时回到全部
   useEffect(() => {
@@ -650,64 +694,82 @@ export function ChatPage() {
     }
   }, [])
 
+  useEffect(() => {
+    localStorage.setItem(SIDE_OPEN, sideOpen ? '1' : '0')
+  }, [sideOpen])
+
   const activeThread = threads.find(thread => thread.thread_id === activeId)
-  const turns = messages.filter(item => item.role === 'user').length
   const title =
     activeThread?.title?.trim() ||
     (messages[0]?.role === 'user' ? messages[0].text.slice(0, 20) : '新对话')
-  const meta = activeId
-    ? `${turns} 轮问答 · ${listTime(activeThread?.updated_at) || '刚刚更新'}`
-    : '还没有开始，问一句试试'
 
   return (
-    <div className="ws">
-      <AppHeader />
+    <div className="ws" data-side={sideOpen ? 'open' : 'closed'}>
+      <ChatSidebar
+        threads={threads}
+        state={threadsState}
+        error={threadsError}
+        activeId={activeId}
+        keyword={keyword}
+        open={sidebarOpen}
+        sideOpen={sideOpen}
+        onKeyword={setKeyword}
+        onSelect={thread => void openThread(thread.thread_id)}
+        onNew={startNew}
+        onReload={() => void refreshThreads()}
+        onPin={(thread, pinned) => void togglePin(thread, pinned)}
+        onRename={(thread, next) => void rename(thread, next)}
+        onDelete={thread => void remove(thread)}
+        onClose={() => setSidebarOpen(false)}
+        onSettings={() => notify('设置页还没做，先留一个入口')}
+        onToggleSide={() => setSideOpen(open => !open)}
+      />
 
-      <div className="ws-body">
-        <ChatSidebar
-          threads={threads}
-          state={threadsState}
-          error={threadsError}
-          activeId={activeId}
-          keyword={keyword}
-          open={sidebarOpen}
-          onKeyword={setKeyword}
-          onSelect={thread => void openThread(thread.thread_id)}
-          onNew={startNew}
-          onReload={() => void refreshThreads()}
-          onPin={(thread, pinned) => void togglePin(thread, pinned)}
-          onRename={(thread, next) => void rename(thread, next)}
-          onDelete={thread => void remove(thread)}
-          onClose={() => setSidebarOpen(false)}
+      {sidebarOpen && (
+        <button
+          className="ws-scrim"
+          type="button"
+          aria-label="收起会话列表"
+          onClick={() => setSidebarOpen(false)}
         />
+      )}
 
-        {sidebarOpen && <button className="ws-scrim" type="button" aria-label="收起会话列表" onClick={() => setSidebarOpen(false)} />}
-
-        <ChatThread
-          title={title}
-          meta={meta}
-          messages={messages}
-          versions={versions}
-          busy={busy}
-          locked={switching}
-          note={note}
-          historyState={historyState}
-          historyError={historyError}
-          hasMore={hasMore}
-          loadingMore={loadingMore}
-          seeds={sampleQuestions}
-          onSend={ask}
-          onStop={stop}
-          onNew={startNew}
-          onRetryHistory={() => activeId && void openThread(activeId)}
-          onLoadMore={loadMore}
-          onRegenerate={target => void regenerate(target)}
-          onEdit={(target, text) => void editMessage(target, text)}
-          onSwitchVersion={(target, branchNum) => void switchTo(target, branchNum)}
-          onCopy={text => void copy(text)}
-          onOpenSidebar={() => setSidebarOpen(true)}
-        />
-      </div>
+      <ChatThread
+        title={title}
+        draft={draft}
+        onDraftChange={text => {
+          if (text.length > LONG_TEXT) {
+            if (attachmentDraft.addFiles([textFile(text)])) { setDraft(''); notify('长文本已转为附件，可点击卡片查看和编辑') }
+            else setDraft(text)
+          } else setDraft(text)
+        }}
+        attachmentDrafts={attachmentDraft.items}
+        attachmentsReady={attachmentDraft.ready}
+        onFiles={files => { attachmentDraft.addFiles(files) }}
+        onRemoveAttachment={attachmentDraft.remove}
+        onReplaceAttachment={(key, file) => { attachmentDraft.remove(key); attachmentDraft.addFiles([file]) }}
+        onAttachmentError={notify}
+        messages={messages}
+        versions={versions}
+        busy={busy}
+        locked={switching}
+        note={note}
+        historyState={historyState}
+        historyError={historyError}
+        hasMore={hasMore}
+        loadingMore={loadingMore}
+        seeds={sampleQuestions}
+        onSend={ask}
+        onStop={stop}
+        onRetryHistory={() => activeId && void openThread(activeId)}
+        onLoadMore={loadMore}
+        onRegenerate={target => void regenerate(target)}
+        onEdit={(target, text) => void editMessage(target, text)}
+        onSwitchVersion={(target, branchNum) => void switchTo(target, branchNum)}
+        onCopy={text => void copy(text)}
+        onOpenSidebar={() => setSidebarOpen(true)}
+        onToggleSide={() => setSideOpen(open => !open)}
+      />
 
       {toast && (
         <div className="ws-toast" role="status">

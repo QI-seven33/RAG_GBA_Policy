@@ -22,7 +22,7 @@ export function HomePage() {
   }, [])
 
   const askCity = useCallback(
-    (city: string) => ask(`我想了解${city}的人才政策，先从哪份文件读起？`),
+    (city: string) => ask(`我想了解${city}的青年就业政策，需要先说明哪些毕业和就业情况？`),
     [ask],
   )
 

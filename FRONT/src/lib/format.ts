@@ -34,6 +34,15 @@ export function clockTime(ms: number | null | undefined): string {
   return `${pad(date.getHours())}:${pad(date.getMinutes())}`
 }
 
+/** 消息下方的时间戳，写法照 Umi：`11/09, 16:40`。 */
+export function stampTime(ms: number | null | undefined): string {
+  if (!ms) return ''
+  const date = new Date(ms)
+  if (Number.isNaN(date.getTime())) return ''
+  const day = `${pad(date.getMonth() + 1)}/${pad(date.getDate())}`
+  return `${day}, ${pad(date.getHours())}:${pad(date.getMinutes())}`
+}
+
 /** 剪贴板在非安全上下文里可能不存在，失败就算了。 */
 export async function copyText(text: string): Promise<boolean> {
   try {

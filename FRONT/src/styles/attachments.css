@@ -1,0 +1,232 @@
+.attachment-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 5px 6px;
+  max-height: 174px;
+  overflow: auto;
+}
+.attachment-card {
+  position: relative;
+  flex: 0 1 218px;
+  min-width: 0;
+  max-width: 238px;
+  height: 64px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: none;
+  overflow: hidden;
+}
+.attachment-open {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 100%;
+  padding: 8px 26px 8px 9px;
+  text-align: left;
+  border-radius: inherit;
+}
+.attachment-open:hover {
+  background: #fafafa;
+}
+.attachment-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 9px;
+  flex: none;
+}
+.attachment-file-icon {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 44px;
+  flex: none;
+  color: #64748b;
+}
+.attachment-file-icon svg {
+  width: 100%;
+  height: 100%;
+}
+.attachment-file-icon b {
+  position: absolute;
+  top: 17px;
+  left: 4px;
+  font-size: 8px;
+  letter-spacing: 0.2px;
+}
+.attachment-card[data-kind="pdf"] .attachment-file-icon {
+  color: #e15350;
+}
+.attachment-card[data-kind="word"] .attachment-file-icon {
+  color: #3977c5;
+}
+.attachment-card[data-kind="text"] .attachment-file-icon {
+  color: #b38731;
+}
+.attachment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.attachment-info strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  color: #323338;
+}
+.attachment-info small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  color: #929399;
+}
+.attachment-card[data-status="error"] {
+  border-color: #e9b3af;
+}
+.attachment-card[data-status="error"] small {
+  color: #be4e48;
+}
+.attachment-card[data-status="uploading"] small {
+  color: #4b8ccc;
+}
+.attachment-remove {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  font-size: 17px;
+  line-height: 1;
+  color: #999;
+}
+.attachment-remove:hover {
+  background: #eee;
+  color: #333;
+}
+.msg-user-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 100%;
+}
+.msg-user-content .attachment-list {
+  justify-content: flex-end;
+  max-height: none;
+  padding: 0;
+}
+.msg-user-content .msg[data-role="user"] {
+  max-width: 100%;
+}
+.attachment-dialog {
+  padding: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  width: min(860px, 92vw);
+  max-height: 90vh;
+  background: #fff;
+  color: #323338;
+  box-shadow: none;
+  margin: auto;
+}
+.attachment-dialog::backdrop {
+  background: rgba(20, 25, 35, 0.38);
+}
+.attachment-dialog-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 88vh;
+  padding: 18px;
+  gap: 15px;
+}
+.attachment-dialog header,
+.attachment-dialog footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+}
+.attachment-dialog header strong {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.attachment-dialog header button {
+  border: 0;
+  background: transparent;
+  color: #777;
+  font-size: 24px;
+  cursor: pointer;
+}
+.attachment-large {
+  max-height: 66vh;
+  max-width: 100%;
+  object-fit: contain;
+  min-height: 0;
+}
+.attachment-pdf {
+  height: 65vh;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+}
+.attachment-text {
+  width: 100%;
+  height: 55vh;
+  resize: vertical;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  color: inherit;
+  background: #fafafa;
+}
+.attachment-dialog footer a {
+  font-size: 12px;
+  color: #3977c5;
+  text-decoration: none;
+}
+.attachment-save {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #f8f8f8;
+  padding: 7px 12px;
+  color: #333;
+  cursor: pointer;
+}
+.attachment-preview-note {
+  font-size: 13px;
+  color: #777;
+  padding: 35px 0;
+}
+.runtime-attachment-detail {
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 220px;
+  overflow: auto;
+  color: var(--t3);
+  padding: 8px 0;
+}
+@media (max-width: 640px) {
+  .attachment-card {
+    flex-basis: 190px;
+  }
+  .attachment-list {
+    max-height: 150px;
+  }
+}

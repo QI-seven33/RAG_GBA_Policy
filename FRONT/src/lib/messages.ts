@@ -1,4 +1,6 @@
-import type { ChatSource, EvidenceStatus, HistoryMessage, VersionEntry } from './chat'
+import type { ChatSource, ChatRuntime, EvidenceStatus, HistoryMessage, VersionEntry } from './chat'
+import type { Attachment } from './attachments'
+import { runtimeFromHistory } from './runtime'
 
 export type Phase = 'done' | 'streaming' | 'stopped' | 'error'
 
@@ -13,9 +15,12 @@ export type Msg = {
   versionNum: number
   role: 'user' | 'assistant'
   text: string
+  attachments?: Attachment[]
   sources: ChatSource[]
   evidence: EvidenceStatus | null
   phase: Phase
+  sourcesVisible?: boolean
+  runtime?: ChatRuntime
   error?: string
   createdAt: number | null
 }
@@ -28,9 +33,13 @@ export function fromHistory(message: HistoryMessage, index: number): Msg {
     versionNum: message.versionNum ?? 0,
     role: message.role,
     text: message.text,
+    attachments: message.attachments,
     sources: message.sources ?? [],
     evidence: message.evidenceStatus ?? null,
-    phase: 'done',
+    phase: message.phase ?? 'done',
+    error: message.error,
+    sourcesVisible: message.sourcesVisible,
+    runtime: runtimeFromHistory(message),
     createdAt: message.createdAt,
   }
 }

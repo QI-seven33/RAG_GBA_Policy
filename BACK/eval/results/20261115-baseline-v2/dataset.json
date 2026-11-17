@@ -1,0 +1,2833 @@
+{
+  "schema_version": 2,
+  "name": "GBA政策检索人工编写模拟咨询集",
+  "created_at": "2026-11-15",
+  "provenance": "依据当前本地官方来源政策原文编写的模拟问题，不是真实用户日志；引文经程序核对，尚需用户或领域专家独立复核。",
+  "annotation_status": "provisional_requires_independent_review",
+  "seed": 20261115,
+  "split_note": "以intent_id分组随机划分，问法对不跨dev/test；未依据检索结果筛题或调参。",
+  "raw_file_sha256": {
+    "001.txt": "cba01ac3c45b6291291f881eca25bb71f2ed23a41936e5f306db99b9b3d479c2",
+    "002.txt": "cb81e98dfae6d95630a5fc78d17b4c66079a516f7671c9d36a9162750f15e4ee",
+    "003.txt": "285f7c6469cfd1ceab9e144b90332f2951054789eef0817bd700a0b678b2179f",
+    "004.txt": "bd8c7e89792b98f366d1f0e7e087558c8e5852ff6524f33ae31079e56a1bba4e",
+    "005.txt": "f88cb44997abc99085880d455752c9264470b319d0e13adcd3afb80d7f74a868",
+    "006.txt": "323a7417074fbeee81bbe55c3a81705ef74b8ae784f1cb0101d54866925f3767",
+    "007.txt": "4a1ecd3b0d5cf9ddb2e697093977b23c631440cdc70286d440cc861f70180460",
+    "008.txt": "da4bf067a730399e5ac3d1324198c585113e116b5d81d6a209f6b4f6fd8050be",
+    "009.txt": "6ff1fc684935af18e410f2421b5ef398d559f852313525a6d88993700da8aa1e",
+    "010.txt": "9aa3a4ac0a5e1efb13296e9d88e5a8335de3801751fcc5ef097640d9dbaf7590",
+    "011.txt": "ec0df791e9d1fa4466f6201b9a3f143ef90f6f66cdb2235c5518fd110604ffdf",
+    "012.txt": "571b91d55bc23154f67e2420ab191bf054e44eb82a7a67326c9cdd590c0881e7",
+    "013.txt": "a002969931b9119620e070c20ad8630e017380b25141216c99f50ce792ad1af7",
+    "014.txt": "3b6ac90d2584ae11242492497fc50e67a8ac26d740dea4fd145a8b5a1890cd66",
+    "015.txt": "46099b76bb7813e1ac94f6d7cf17e870bba51db561abb2d02d79bec7c685b73f",
+    "016.txt": "820f061421db8a3610f47828955bccdeef25397c4c6dec3461dc16cef9e55d10",
+    "017.txt": "9a55c9865f073680c533983c9a27548e099529955aacd91402599e22ddff7521",
+    "018.txt": "c49677f26b2394ae4a5ae0e3ea87dfac7800766a2b0254876f8943fe6c9bd080",
+    "019.txt": "aad45ef70892bfec6b65f4772844103c0122859c7ea58f37598e01a5896dd78c",
+    "020.txt": "57b3a605e4ae9e01fccbbdaef16437e9cabe02780f934042f8e754abd4f5483b",
+    "021.txt": "648cd44ae0d92e1dde51d8a4a52b983b92cf885bb9b88c810fcaf5e4fcfa7505",
+    "022.txt": "7e788c49d3a7c104ca43b546e423eec7da40a45677c4810816c2f09343a4cf21",
+    "023.txt": "5cce9cc7ba934149fe0f3e618e7d95072d5c35215dd017cb296e3bd91484a70c",
+    "024.txt": "da887eb8f47a62b3f65cfb1d4da28c8c22834b3d734c19de2bad1a2e17ba2577",
+    "025.txt": "84a98fc572dcca02191b0e5c39b043428cfc17685ca4de80ecd23156c9a955b6",
+    "026.txt": "e3ae3de844cd8b43c3dfba0b26b3ebb3e6f32e431eefcf1d9c8a79f4c0f30101",
+    "027.txt": "e7b37cd780b9ef30cc931479f6a23f5356f886597a441786c081a482cdb8611b",
+    "028.txt": "fa1bf4b8ad2d0a010f2b8e21639529727884994b602d2e2fb625abd0a3960ee7",
+    "029.txt": "74995d99e82bdf3d769b641e2b506463fd4816d9473b0c0598af93f9374a654a",
+    "030.txt": "76b5b145166cb858cee9f3f8a49792356322a2ed07defddb4e5fcc42e3d663b4",
+    "031.txt": "f680f229a64b205cdceb732aa03a0e2313d8e6be52f3464a12e66b1622180f7b",
+    "032.txt": "f2dfde5cf7992abb3e6be3f1978e5b41663c5e93b577484abb44146e8eaa8f54",
+    "033.txt": "795fcc82b49618789051d7f2248888f08cd0578d101b682a8f9af88072bdee58",
+    "034.txt": "50051d6328d73da979c46f10f1c288c6a5aa10dee466f958e3f6768533367363",
+    "035.txt": "249611b5c43cef4136deb7a9e042366c74691f6ca1c7d47d72ea79154630ffed",
+    "036.txt": "6c57b1266d9448bb26539d5829a261a43b7e9530338ad5dc86b483fd291bee6e",
+    "037.txt": "131d7608cb840578a0d57baab3e4e46eb9de7a72f1ee1e589c92609818178a18",
+    "038.txt": "87a2c2b03bc3ea9e1cb92c915977899521cb604072c110eb94885ba0189ec9c5",
+    "039.txt": "5c39d46245399b830200512a3788857baca4367ffa9b9b450b4a740701efbfc1",
+    "040.txt": "bfdadbf663ae1b38e2543493ebc1726f288898c0ddac7c406b9434e60fb7f9ea",
+    "041.txt": "2f92577846bb4bee363d8acf5d74292afe88c4b8d127408e53407f29ad818752",
+    "042.txt": "41f0f380a621d5ff29c4da78fb4c25a00d9ff59b8d0245f14d7c894a795033ab",
+    "043.txt": "cd61bcafbc9756a931a9b2694777b203ddb1ae946a01786febb434a7a92353f1",
+    "044.txt": "0c4d987f5c9145788e9552ca6991787e27674e69a6406ab9cbc19454b816b131",
+    "045.txt": "a37820d911304b6421da765a8f40c34be6e38bf9b6f2deadbe612a8d13d035ee",
+    "046.txt": "8af482a6a7ceec4657a76ec24827ce76921d622da626b300d7cf493dd29b0d11",
+    "047.txt": "bd86e7f6a3b83b904fc24e07be15c3f3af9fdc9c35f558f1d3e09962a596af4a",
+    "048.txt": "ac5c95cf4cca1977568367a9480bc394766d12b0f74dac5f8af624e49ef554be",
+    "049.txt": "b135c57d1c7a3d1bbc5c0566831e4b2438088a9eeae8cfc79a156f295403472b",
+    "050.txt": "50bd06527efd64534cca8228a17e18d4ee2289039d976faffdee11bcfaadd84c",
+    "051.txt": "21daa5351db1b8fa908752cabaf0ed8219d3f2e07aee3016622e69336acd753a",
+    "052.txt": "33dee5dda3da44467cbb9c6dbff530d1988d69be037449cb34e3d6c75172a6d8",
+    "053.txt": "ed97c8d1748c452c4b4bf31ee9172c573fcc1962eb651bd8c3ccd70cde25bd5e",
+    "054.txt": "796f1be2885e223da904f91b53c5fd9dadda59080cd7b5ea42304fa2157ca68e",
+    "055.txt": "cac9bfbc4f47ef8a2ac590c8870b26b5f4433f4a2664a22db4d2ff53f2345c2e",
+    "056.txt": "8f3b0e2f6e4c266b1daed26e82c8b29f13ee86304732516b91cb2fc6d63f9da1",
+    "057.txt": "ce34e52668484d9a4ebd5ee06d3e7744bf2fe49f2c044c87bde06b6c284297fb",
+    "058.txt": "a6398a575841a39eaa0654c54a36d953356dedb19c4e4213b1287e7152b271a8",
+    "059.txt": "b413067a41c31c6f156c2a1e7ed676dc192d375511635e6546d1801603120c69",
+    "060.txt": "d0d3b115b3283719adfab90e7d8645f66169c669642be944bce6afa35503c252",
+    "061.txt": "035ceea7d2351865a855968e469189e320e7457e6b494078291a9252ff0b0076",
+    "062.txt": "a27b59e428079c68ee503adf5341f3cb10a660ec5293d03e2042ed313740b4ac",
+    "063.txt": "7f23845417fdf6559e9d4b74d1f44abfcbff6f62faa89d7a6726f6d45fedd958",
+    "064.txt": "839726a09fa5a87a5c545e61a287c9c10cd92cb15343d1b158bdccfbc12aa4c3",
+    "065.txt": "d38d3fca27fec43790e78b3d948c02a2be604022817021fc1f2f10bec269b67e",
+    "066.txt": "aee534a09f9bb0f7f84a321c3fbea290977aad06a2ff906432f9636d8b3f9da4",
+    "067.txt": "444fdae88584fee22d43644c11ad067c9602b3709a0f488ed8ea377563ff3862",
+    "068.txt": "52b169ab9405bdd615437ac32f95f5b4f108c400b88c7ead8dc7e30d36d0a875",
+    "069.txt": "6693a7f8663303d0e63007ac053877d83ab2f9609dd1c4d5dcfdf88c5a42ac1a",
+    "070.txt": "c1bdd165bb027c2f87d75a20593bfb951b9381a0e1f07060dfa756aa7c41b2a6",
+    "071.txt": "100413e42603c828f54f7af30a7673627ac024d554790025e0c127f76623a2f5",
+    "072.txt": "8bbfc375a69d04ff78e97db16127b2f2c4a899750fd3003595f8cc9b22e43417",
+    "073.txt": "7d4efa7ace4be577915cd805868fc4974fe6fa2d2dcc245ebcc14aa4763ee885",
+    "074.txt": "54b901aafd40a191aad4f097a217ef8d20420505d65e2427c73422471772182a",
+    "075.txt": "e11aab7a924ccd5fb94ee06b7bd0619e1daa93b211edcac0a3cf38db14ec8038",
+    "076.txt": "ff86eca61fbc706297f0dcd7fe951d79a07b5c60d5eaecbfc6826ed927169cb6",
+    "077.txt": "d05acae2e5115db2123c5da0c5005157290c30021c80929e64ed2430a70c02b0",
+    "078.txt": "45e007dad53a75bfad7f0c00600588cdc5f9daba5a6868e074c33058af930af5",
+    "079.txt": "ed9c0ac624982ac5c421f75be90778646550cd43dd8fa07266598282d50fbb3c",
+    "080.txt": "32d7f160907837de26d0bbce39c63af752a9e95a0ec1a0db2ead5d65f8f5efa6",
+    "081.txt": "0b4431cfd31a02b44301ffab422168539cc70f9f1588557d34add8e6b0d13d33",
+    "082.txt": "b0137f9a8e53c41adec95731fb73cfdacfe9626237f7edac0542cbe6c4a50ef7",
+    "083.txt": "05335c56c72bf212183448429c7183a25d0a76422d177f7aa590b254556f30fd",
+    "084.txt": "ece28712f88698884c69c4024c9eccce071b06b2de027c705a1c05f8c339b6bf",
+    "085.txt": "21d29ca180aaa3ebb2d4f0db92994ed66d234cd2fa9d5e449ff9e8f45d4e10f0",
+    "086.txt": "115d2107916541817a9b4e43a9992febe1f729c518248366baec4a541a4a000e",
+    "087.txt": "868a602d8bb005cf84632e43a245657ef636b551983d3ab56083feec08b4f6c1",
+    "088.txt": "d1dc39469b47a4f27b3361fbd2b39a375fb704c0bef5faf7467ca73fe98a1d42",
+    "089.txt": "65d824c056a3451aaa52e5752761df9bd670814a968f0f85a45ee77ecb3dfe04",
+    "090.txt": "fabf2664ec5d371858bbd46d99303111c5f9a2134523981ca96b431954f5848d",
+    "091.txt": "f94e746861d9ecf54593233d44fa589d2947e87703a9f07c7e99080dcde4051b",
+    "092.txt": "613f51f6809f57ffcb1d81a8ae67647454e0bcd4e347615b0a6f7beaef07f549",
+    "093.txt": "db530abaa1c282c5e11a23dc82a4ec4494fcf6f0a2b6d8d4f97faaacb2d2a6e6",
+    "094.txt": "be1d88ff5a3859425cbad96ff9790be6f1afba0d893d87387862710b243c2bc2",
+    "095.txt": "3f43834d3fd68df68bce11f742d5db7c1ac6e17e9b1cbfe2d567b91f7fe688d8",
+    "096.txt": "328b4eb48f1d4f9159a97f59ea315056134eb5c43f45bb26ce897c855e159f2a",
+    "097.txt": "86dec0fde56b60c1b15420742c793074fae698f1a2c96a6dbb168c6351ff260f",
+    "098.txt": "12824b329f3a4e426420db71432d39d995a5be62f9c4f8210c07ec32f5dfbcb8",
+    "099.txt": "0cfa17f94b0a94358b2b2ae97d7c48a8a5186db459d4f155e0e6a2aa843c5e97",
+    "100.txt": "752e52be7e0bb1bec9fa33c70d790075278b4f5634a9a73652e8606d992c55df"
+  },
+  "cases": [
+    {
+      "intent_id": "F01",
+      "topic": "入户",
+      "reference_answer": "50周岁以下，另须满足其他条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "具有博士研究生学历，或具有博士学位，或具有高级职称的人员，年龄需在50周岁以下。",
+              "source_url": "https://www.gz.gov.cn/gzzcwjk/gzdata/content/mpost_10343143.html"
+            }
+          ]
+        }
+      ],
+      "id": "F01-A",
+      "query": "广州引进具有博士学历或博士学位的人才入户，年龄条件是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F01",
+      "topic": "入户",
+      "reference_answer": "50周岁以下，另须满足其他条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "具有博士研究生学历，或具有博士学位，或具有高级职称的人员，年龄需在50周岁以下。",
+              "source_url": "https://www.gz.gov.cn/gzzcwjk/gzdata/content/mpost_10343143.html"
+            }
+          ]
+        }
+      ],
+      "id": "F01-B",
+      "query": "我是博士，准备去广州就业办人才落户，政策要求我在多少周岁以下？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F02",
+      "topic": "入户",
+      "reference_answer": "45周岁以下。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "具有硕士研究生学历，或具有硕士学位的人员，年龄需在45周岁以下。",
+              "source_url": "https://www.gz.gov.cn/gzzcwjk/gzdata/content/mpost_10343143.html"
+            }
+          ]
+        }
+      ],
+      "id": "F02-A",
+      "query": "广州硕士学历或硕士学位人才申请引进入户的年龄上限是什么？",
+      "style": "规范提问",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F02",
+      "topic": "入户",
+      "reference_answer": "45周岁以下。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "具有硕士研究生学历，或具有硕士学位的人员，年龄需在45周岁以下。",
+              "source_url": "https://www.gz.gov.cn/gzzcwjk/gzdata/content/mpost_10343143.html"
+            }
+          ]
+        }
+      ],
+      "id": "F02-B",
+      "query": "我拿了硕士学位，想在广州工作落户，年龄要卡在几岁以内？",
+      "style": "情景口语",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F03",
+      "topic": "入户",
+      "reference_answer": "40周岁以下。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "具有国内普通高校全日制大学本科学历并有学士学位，或具有国（境）外学士学位，或具有中级职称的人员，年龄需在40周岁以下。",
+              "source_url": "https://www.gz.gov.cn/gzzcwjk/gzdata/content/mpost_10343143.html"
+            }
+          ]
+        }
+      ],
+      "id": "F03-A",
+      "query": "广州全日制本科且有学士学位的人才入户年龄条件是多少？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F03",
+      "topic": "入户",
+      "reference_answer": "40周岁以下。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "具有国内普通高校全日制大学本科学历并有学士学位，或具有国（境）外学士学位，或具有中级职称的人员，年龄需在40周岁以下。",
+              "source_url": "https://www.gz.gov.cn/gzzcwjk/gzdata/content/mpost_10343143.html"
+            }
+          ]
+        }
+      ],
+      "id": "F03-B",
+      "query": "我有国内全日制本科和学士学位，想走广州人才引进，年龄门槛是几岁以下？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F04",
+      "topic": "入户",
+      "reference_answer": "满半年以上，并满足目录、年龄等其他条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "获得证书或考核认定后，在本市工作、参加社会保险满半年以上",
+              "source_url": "https://www.gz.gov.cn/gzzcwjk/gzdata/content/mpost_10343143.html"
+            }
+          ]
+        }
+      ],
+      "id": "F04-A",
+      "query": "广州技术技能人才入户，取得证书后工作和参保需要多长时间？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F04",
+      "topic": "入户",
+      "reference_answer": "满半年以上，并满足目录、年龄等其他条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "获得证书或考核认定后，在本市工作、参加社会保险满半年以上",
+              "source_url": "https://www.gz.gov.cn/gzzcwjk/gzdata/content/mpost_10343143.html"
+            }
+          ]
+        }
+      ],
+      "id": "F04-B",
+      "query": "我想走广州技术技能人才落户，拿证后在广州上班并交社保至少多久？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F05",
+      "topic": "港澳青年",
+      "reference_answer": "本科1000、硕士2000、博士4000元/月，30个月。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "006.txt",
+              "quote": "符合条件的按月分别给予1000元、2000元、4000元生活补贴，共补助30个月。",
+              "source_url": "https://www.gzns.gov.cn/gznsrs/gkmlpt/content/10/10951/post_10951610.html"
+            }
+          ]
+        }
+      ],
+      "id": "F05-A",
+      "query": "南沙对就业的港澳籍全日制本科、硕士、博士生活补贴各是多少、发多久？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F05",
+      "topic": "港澳青年",
+      "reference_answer": "本科1000、硕士2000、博士4000元/月，30个月。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "006.txt",
+              "quote": "符合条件的按月分别给予1000元、2000元、4000元生活补贴，共补助30个月。",
+              "source_url": "https://www.gzns.gov.cn/gznsrs/gkmlpt/content/10/10951/post_10951610.html"
+            }
+          ]
+        }
+      ],
+      "id": "F05-B",
+      "query": "我是港澳青年，想比较南沙对本科硕士博士就业的每月生活补助和补助月数。",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F06",
+      "topic": "港澳青年",
+      "reference_answer": "45周岁以下、具有中国国籍的港澳居民。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "006.txt",
+              "quote": "本办法所称港澳青年，是指45周岁以下、具有中国国籍的港澳居民",
+              "source_url": "https://www.gzns.gov.cn/gznsrs/gkmlpt/content/10/10951/post_10951610.html"
+            }
+          ]
+        }
+      ],
+      "id": "F06-A",
+      "query": "南沙促进港澳青年就业创业办法如何界定港澳青年的年龄和身份？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F06",
+      "topic": "港澳青年",
+      "reference_answer": "45周岁以下、具有中国国籍的港澳居民。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "006.txt",
+              "quote": "本办法所称港澳青年，是指45周岁以下、具有中国国籍的港澳居民",
+              "source_url": "https://www.gzns.gov.cn/gznsrs/gkmlpt/content/10/10951/post_10951610.html"
+            }
+          ]
+        }
+      ],
+      "id": "F06-B",
+      "query": "香港居民想看南沙青年就业创业补贴，这里的“青年”具体指什么身份、多大年龄的人？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F07",
+      "topic": "博士后",
+      "reference_answer": "每名20万元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "007.txt",
+              "quote": "市财政一次性资助每名博士后科研项目经费20万元。",
+              "source_url": "https://www.gz.gov.cn/gfxwj/sbmgfxwj/gzsrlzyhshbzj/content/post_10042886.html"
+            }
+          ]
+        }
+      ],
+      "id": "F07-A",
+      "query": "广州博士后在站期间，科研项目经费一次性资助标准是多少？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F07",
+      "topic": "博士后",
+      "reference_answer": "每名20万元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "007.txt",
+              "quote": "市财政一次性资助每名博士后科研项目经费20万元。",
+              "source_url": "https://www.gz.gov.cn/gfxwj/sbmgfxwj/gzsrlzyhshbzj/content/post_10042886.html"
+            }
+          ]
+        }
+      ],
+      "id": "F07-B",
+      "query": "到广州做博士后，在站科研项目的市级一次性资助有多少钱？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F08",
+      "topic": "博士后",
+      "reference_answer": "每年8万元，2年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "007.txt",
+              "quote": "对流动站的在站博士后人员，市财政给予每人每年8万元生活补贴，资助期限为2年。",
+              "source_url": "https://www.gz.gov.cn/gfxwj/sbmgfxwj/gzsrlzyhshbzj/content/post_10042886.html"
+            }
+          ]
+        }
+      ],
+      "id": "F08-A",
+      "query": "广州流动站在站博士后每年生活补贴及资助年限是多少？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F08",
+      "topic": "博士后",
+      "reference_answer": "每年8万元，2年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "007.txt",
+              "quote": "对流动站的在站博士后人员，市财政给予每人每年8万元生活补贴，资助期限为2年。",
+              "source_url": "https://www.gz.gov.cn/gfxwj/sbmgfxwj/gzsrlzyhshbzj/content/post_10042886.html"
+            }
+          ]
+        }
+      ],
+      "id": "F08-B",
+      "query": "我准备到广州博士后科研流动站，在站生活补助一年几万、能拿几年？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F09",
+      "topic": "技能人才",
+      "reference_answer": "自主申报、企业推荐、行业协会推荐、专业人士举荐。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "002.txt",
+              "quote": "可通过个人自主申报、企业推荐、行业协会推荐、专业人士举荐等方式进行",
+              "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1431/content/post_13037360.html"
+            },
+            {
+              "source_file": "009.txt",
+              "quote": "可通过个人自主申报、企业推荐、行业协会推荐、专业人士举荐等方式进行",
+              "source_url": "http://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_8967867.html"
+            }
+          ]
+        }
+      ],
+      "id": "F09-A",
+      "query": "深圳鹏城工匠可以通过哪些方式申报？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F09",
+      "topic": "技能人才",
+      "reference_answer": "自主申报、企业推荐、行业协会推荐、专业人士举荐。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "002.txt",
+              "quote": "可通过个人自主申报、企业推荐、行业协会推荐、专业人士举荐等方式进行",
+              "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1431/content/post_13037360.html"
+            },
+            {
+              "source_file": "009.txt",
+              "quote": "可通过个人自主申报、企业推荐、行业协会推荐、专业人士举荐等方式进行",
+              "source_url": "http://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_8967867.html"
+            }
+          ]
+        }
+      ],
+      "id": "F09-B",
+      "query": "我在深圳做技术工作，鹏城工匠一定要企业推荐吗，能否自己报名，还有哪些渠道？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F10",
+      "topic": "技能人才",
+      "reference_answer": "50万元；已获鹏城杰出人才奖奖金者不重复发放。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "002.txt",
+              "quote": "每人奖励50万元",
+              "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1431/content/post_13037360.html"
+            },
+            {
+              "source_file": "009.txt",
+              "quote": "每人奖励50万元",
+              "source_url": "http://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_8967867.html"
+            }
+          ]
+        }
+      ],
+      "id": "F10-A",
+      "query": "深圳鹏城工匠获得者的奖励金额是多少？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F10",
+      "topic": "技能人才",
+      "reference_answer": "50万元；已获鹏城杰出人才奖奖金者不重复发放。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "002.txt",
+              "quote": "每人奖励50万元",
+              "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1431/content/post_13037360.html"
+            },
+            {
+              "source_file": "009.txt",
+              "quote": "每人奖励50万元",
+              "source_url": "http://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_8967867.html"
+            }
+          ]
+        }
+      ],
+      "id": "F10-B",
+      "query": "在深圳评上鹏城工匠后，每位获奖者的奖金标准是多少？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F11",
+      "topic": "时效",
+      "reference_answer": "2029年10月25日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "002.txt",
+              "quote": "有效期延长至2029年10月25日",
+              "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1431/content/post_13037360.html"
+            }
+          ]
+        }
+      ],
+      "id": "F11-A",
+      "query": "深圳鹏城工匠评选办法最新通知将有效期延长到哪天？",
+      "style": "规范提问",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F11",
+      "topic": "时效",
+      "reference_answer": "2029年10月25日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "002.txt",
+              "quote": "有效期延长至2029年10月25日",
+              "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1431/content/post_13037360.html"
+            }
+          ]
+        }
+      ],
+      "id": "F11-B",
+      "query": "旧文件说鹏城工匠办法有效期五年，现在深圳的延期通知具体续到了什么时候？",
+      "style": "情景口语",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F12",
+      "topic": "时效",
+      "reference_answer": "2027年12月31日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "017.txt",
+              "quote": "本通知执行至2027年12月31日",
+              "source_url": "https://czj.gz.gov.cn/gkmlpt/content/9/9195/post_9195427.html"
+            }
+          ]
+        }
+      ],
+      "id": "F12-A",
+      "query": "国家关于延续实施粤港澳大湾区个人所得税优惠政策的通知执行到何时？",
+      "style": "规范提问",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F12",
+      "topic": "时效",
+      "reference_answer": "2027年12月31日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "017.txt",
+              "quote": "本通知执行至2027年12月31日",
+              "source_url": "https://czj.gz.gov.cn/gkmlpt/content/9/9195/post_9195427.html"
+            }
+          ]
+        }
+      ],
+      "id": "F12-B",
+      "query": "听说境外人才在大湾区的个税优惠延续了，国家这份延续通知到哪一天结束？",
+      "style": "情景口语",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F13",
+      "topic": "人才卡",
+      "reference_answer": "5年；单位应在有效期满前30日内申请。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "019.txt",
+              "quote": "人才优粤卡有效期5年。有效期满需续办的，持卡人所在单位应在有效期满前30日内向发卡机关申请续办新卡",
+              "source_url": "http://hrss.gd.gov.cn/zcfg/zcfgk/content/post_4152018.html"
+            }
+          ]
+        }
+      ],
+      "id": "F13-A",
+      "query": "广东人才优粤卡有效期和到期前续办时间要求是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F13",
+      "topic": "人才卡",
+      "reference_answer": "5年；单位应在有效期满前30日内申请。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "019.txt",
+              "quote": "人才优粤卡有效期5年。有效期满需续办的，持卡人所在单位应在有效期满前30日内向发卡机关申请续办新卡",
+              "source_url": "http://hrss.gd.gov.cn/zcfg/zcfgk/content/post_4152018.html"
+            }
+          ]
+        }
+      ],
+      "id": "F13-B",
+      "query": "我的广东人才优粤卡快到期了，卡能用几年，单位什么时候要帮我续办？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F14",
+      "topic": "博士后",
+      "reference_answer": "每人60万元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "020.txt",
+              "quote": "给予每人60万元在站生活补贴",
+              "source_url": "http://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_11716762.html"
+            }
+          ]
+        }
+      ],
+      "id": "F14-A",
+      "query": "符合广东省海外博士后人才支持项目并来深圳从事博士后工作的人员，在站生活补贴是多少？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F14",
+      "topic": "博士后",
+      "reference_answer": "每人60万元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "020.txt",
+              "quote": "给予每人60万元在站生活补贴",
+              "source_url": "http://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_11716762.html"
+            }
+          ]
+        }
+      ],
+      "id": "F14-B",
+      "query": "我符合广东海外博士后支持项目，准备来深圳做博士后，这一档在站生活补助标准是多少钱？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F15",
+      "topic": "博士后",
+      "reference_answer": "一般35周岁以下，获博士学位一般不超过3年；另有放宽情形。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "020.txt",
+              "quote": "年龄一般在35周岁以下，获得博士学位一般不超过3年",
+              "source_url": "http://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_11716762.html"
+            }
+          ]
+        }
+      ],
+      "id": "F15-A",
+      "query": "深圳博士后进站一般年龄和取得博士学位的年限要求是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F15",
+      "topic": "博士后",
+      "reference_answer": "一般35周岁以下，获博士学位一般不超过3年；另有放宽情形。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "020.txt",
+              "quote": "年龄一般在35周岁以下，获得博士学位一般不超过3年",
+              "source_url": "http://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_11716762.html"
+            }
+          ]
+        }
+      ],
+      "id": "F15-B",
+      "query": "普通情况下申请深圳博士后，年龄和毕业拿到博士学位多久以内有什么要求？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F16",
+      "topic": "澳门制度",
+      "reference_answer": "高端人才、优秀人才、高级专业人才计划。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "023.txt",
+              "quote": "包括高端人才計劃、優秀人才計劃及高級專業人才計劃",
+              "source_url": "https://www.cdqq.gov.mo/zh-hant/talent-recruitment-system/"
+            }
+          ]
+        }
+      ],
+      "id": "F16-A",
+      "query": "澳门人才引进制度包含哪三类计划？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F16",
+      "topic": "澳门制度",
+      "reference_answer": "高端人才、优秀人才、高级专业人才计划。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "023.txt",
+              "quote": "包括高端人才計劃、優秀人才計劃及高級專業人才計劃",
+              "source_url": "https://www.cdqq.gov.mo/zh-hant/talent-recruitment-system/"
+            }
+          ]
+        }
+      ],
+      "id": "F16-B",
+      "query": "想去澳门发展，人才引进制度里主要分哪三种人才计划？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F17",
+      "topic": "澳门制度",
+      "reference_answer": "2023年7月1日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "023.txt",
+              "quote": "於2023年7月1日起生效",
+              "source_url": "https://www.cdqq.gov.mo/zh-hant/talent-recruitment-system/"
+            }
+          ]
+        }
+      ],
+      "id": "F17-A",
+      "query": "澳门人才引进法律制度及相关行政法规何时生效？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F17",
+      "topic": "澳门制度",
+      "reference_answer": "2023年7月1日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "023.txt",
+              "quote": "於2023年7月1日起生效",
+              "source_url": "https://www.cdqq.gov.mo/zh-hant/talent-recruitment-system/"
+            }
+          ]
+        }
+      ],
+      "id": "F17-B",
+      "query": "澳门现有人才引进法律制度是从哪一天开始生效的？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F18",
+      "topic": "香港高才通",
+      "reference_answer": "申请时无需已在香港觅得工作，仍须满足类别等条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "031.txt",
+              "quote": "在提出申請時無須已在香港特區覓得工作",
+              "source_url": "https://www.immd.gov.hk/hkt/services/visas/TTPS.html"
+            }
+          ]
+        }
+      ],
+      "id": "F18-A",
+      "query": "申请香港高端人才通行证计划，是否必须先在香港找到工作？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F18",
+      "topic": "香港高才通",
+      "reference_answer": "申请时无需已在香港觅得工作，仍须满足类别等条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "031.txt",
+              "quote": "在提出申請時無須已在香港特區覓得工作",
+              "source_url": "https://www.immd.gov.hk/hkt/services/visas/TTPS.html"
+            }
+          ]
+        }
+      ],
+      "id": "F18-B",
+      "query": "我还没拿到香港的工作offer，能不能先申请高才通？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F19",
+      "topic": "香港高才通",
+      "reference_answer": "A类36个月；B/C类24个月。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "031.txt",
+              "quote": "36個月（A類申請）或24個月（B類及C類申請）",
+              "source_url": "https://www.immd.gov.hk/hkt/services/visas/TTPS.html"
+            }
+          ]
+        }
+      ],
+      "id": "F19-A",
+      "query": "香港高才通A类与B、C类获准逗留期限分别是多少？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F19",
+      "topic": "香港高才通",
+      "reference_answer": "A类36个月；B/C类24个月。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "031.txt",
+              "quote": "36個月（A類申請）或24個月（B類及C類申請）",
+              "source_url": "https://www.immd.gov.hk/hkt/services/visas/TTPS.html"
+            }
+          ]
+        }
+      ],
+      "id": "F19-B",
+      "query": "想比较香港高才通的初次逗留时间，A类和B类C类能留多久？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F20",
+      "topic": "港澳青年",
+      "reference_answer": "可申请创业担保贷款，具体条件按省市现行规定。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "028.txt",
+              "quote": "在大湾区内自主创业且自筹资金不足的港澳青年，可申请创业担保贷款",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4829394.html"
+            }
+          ]
+        }
+      ],
+      "id": "F20-A",
+      "query": "在大湾区自主创业但自筹资金不足的港澳青年能申请哪种贷款支持？",
+      "style": "规范提问",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F20",
+      "topic": "港澳青年",
+      "reference_answer": "可申请创业担保贷款，具体条件按省市现行规定。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "028.txt",
+              "quote": "在大湾区内自主创业且自筹资金不足的港澳青年，可申请创业担保贷款",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4829394.html"
+            }
+          ]
+        }
+      ],
+      "id": "F20-B",
+      "query": "我是澳门青年，在湾区创业资金不够，政策是否允许申请创业担保贷款？",
+      "style": "情景口语",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F21",
+      "topic": "职业资格",
+      "reference_answer": "2026年6月1日，有效期5年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "034.txt",
+              "quote": "本办法自2026年6月1日起实施，有效期5年",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4919682.html"
+            }
+          ]
+        }
+      ],
+      "id": "F21-A",
+      "query": "广东国境外职业技能水平比照采认新办法何时实施、有效多久？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F21",
+      "topic": "职业资格",
+      "reference_answer": "2026年6月1日，有效期5年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "034.txt",
+              "quote": "本办法自2026年6月1日起实施，有效期5年",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4919682.html"
+            }
+          ]
+        }
+      ],
+      "id": "F21-B",
+      "query": "我拿的是境外技能资格，广东2026年的比照采认办法从什么时候执行，有效几年？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F22",
+      "topic": "技能人才",
+      "reference_answer": "普通高校、职业院校、技工院校学生。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "035.txt",
+              "quote": "生态链企业可面向普通高等学校、职业院校、技工院校学生，按规定开展学生学徒培训",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4742329.html"
+            }
+          ]
+        }
+      ],
+      "id": "F22-A",
+      "query": "广东产教评技能生态链企业的学生学徒培训面向哪些学校的学生？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F22",
+      "topic": "技能人才",
+      "reference_answer": "普通高校、职业院校、技工院校学生。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "035.txt",
+              "quote": "生态链企业可面向普通高等学校、职业院校、技工院校学生，按规定开展学生学徒培训",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4742329.html"
+            }
+          ]
+        }
+      ],
+      "id": "F22-B",
+      "query": "企业想按广东产教评政策招学生学徒，普通高校和技工院校的学生都在范围内吗？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F23",
+      "topic": "职称",
+      "reference_answer": "助理人力资源管理师、人力资源管理师、高级人力资源管理师、正高级人力资源管理师。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "037.txt",
+              "quote": "职称名称依次为助理人力资源管理师、人力资源管理师、高级人力资源管理师、正高级人力资源管理师",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4919425.html"
+            }
+          ]
+        }
+      ],
+      "id": "F23-A",
+      "query": "广东人力资源管理专业的四级职称名称分别是什么？",
+      "style": "规范提问",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F23",
+      "topic": "职称",
+      "reference_answer": "助理人力资源管理师、人力资源管理师、高级人力资源管理师、正高级人力资源管理师。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "037.txt",
+              "quote": "职称名称依次为助理人力资源管理师、人力资源管理师、高级人力资源管理师、正高级人力资源管理师",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4919425.html"
+            }
+          ]
+        }
+      ],
+      "id": "F23-B",
+      "query": "我做HR，广东这套职称从助理到正高分别叫什么？",
+      "style": "情景口语",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F24",
+      "topic": "人才卡",
+      "reference_answer": "A卡、B卡。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "051.txt",
+              "quote": "人才绿卡分为A卡、B卡",
+              "source_url": "https://www.thnet.gov.cn/gzthshj/gkmlpt/content/9/9150/post_9150428.html"
+            }
+          ]
+        }
+      ],
+      "id": "F24-A",
+      "query": "广州人才绿卡分为哪两类卡？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F24",
+      "topic": "人才卡",
+      "reference_answer": "A卡、B卡。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "051.txt",
+              "quote": "人才绿卡分为A卡、B卡",
+              "source_url": "https://www.thnet.gov.cn/gzthshj/gkmlpt/content/9/9150/post_9150428.html"
+            }
+          ]
+        }
+      ],
+      "id": "F24-B",
+      "query": "广州人才绿卡是不是只有一种，具体分什么类型？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F25",
+      "topic": "人才卡",
+      "reference_answer": "每年超过6个月，在本市有合法住所；还需符合具体人才条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "051.txt",
+              "quote": "每年在本市创业或工作超过6个月，在本市有合法住所",
+              "source_url": "https://www.thnet.gov.cn/gzthshj/gkmlpt/content/9/9150/post_9150428.html"
+            }
+          ]
+        }
+      ],
+      "id": "F25-A",
+      "query": "广州人才绿卡A卡对在广州创业或工作时长及住所的一般条件是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F25",
+      "topic": "人才卡",
+      "reference_answer": "每年超过6个月，在本市有合法住所；还需符合具体人才条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "051.txt",
+              "quote": "每年在本市创业或工作超过6个月，在本市有合法住所",
+              "source_url": "https://www.thnet.gov.cn/gzthshj/gkmlpt/content/9/9150/post_9150428.html"
+            }
+          ]
+        }
+      ],
+      "id": "F25-B",
+      "query": "我不是广州户口，想办人才绿卡A卡，一年在广州工作多久、住所方面有什么基本要求？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F26",
+      "topic": "基层就业",
+      "reference_answer": "满1年以上，并满足办法其他条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "055.txt",
+              "quote": "服务期满考核合格的“三支一扶”高校毕业生，继续在基层单位工作满1年以上",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4659179.html"
+            }
+          ]
+        }
+      ],
+      "id": "F26-A",
+      "query": "广东三支一扶服务期满合格后，继续在基层工作多久可申请助学贷款代偿？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F26",
+      "topic": "基层就业",
+      "reference_answer": "满1年以上，并满足办法其他条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "055.txt",
+              "quote": "服务期满考核合格的“三支一扶”高校毕业生，继续在基层单位工作满1年以上",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4659179.html"
+            }
+          ]
+        }
+      ],
+      "id": "F26-B",
+      "query": "我在广东三支一扶期满考核合格，准备继续留基层，要再工作多久才能申请学费贷款本息代偿？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F27",
+      "topic": "基层就业",
+      "reference_answer": "每人每月不低于3600元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "057.txt",
+              "quote": "工作生活补贴标准每人每月不低于3600元",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4438909.html"
+            }
+          ]
+        }
+      ],
+      "id": "F27-A",
+      "query": "广东三支一扶人员每月工作生活补贴最低标准是多少？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F27",
+      "topic": "基层就业",
+      "reference_answer": "每人每月不低于3600元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "057.txt",
+              "quote": "工作生活补贴标准每人每月不低于3600元",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4438909.html"
+            }
+          ]
+        }
+      ],
+      "id": "F27-B",
+      "query": "参加广东三支一扶，一般每月工作生活补助最低能有多少钱？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F28",
+      "topic": "创业",
+      "reference_answer": "不超过3年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "070.txt",
+              "quote": "个人贷款期限不超过3年",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4860486.html"
+            }
+          ]
+        }
+      ],
+      "id": "F28-A",
+      "query": "广东2026年个人创业担保贷款最长期限是多少？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F28",
+      "topic": "创业",
+      "reference_answer": "不超过3年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "070.txt",
+              "quote": "个人贷款期限不超过3年",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4860486.html"
+            }
+          ]
+        }
+      ],
+      "id": "F28-B",
+      "query": "我在广东准备申请个人创业担保贷款，最长可以贷几年？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F29",
+      "topic": "入户",
+      "reference_answer": "包含；还须符合就业创业、未达法定退休年龄等条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "071.txt",
+              "quote": "具备普通高等教育全日制大专以上学历的人员",
+              "source_url": "https://www.dg.gov.cn/zwgk/zfgb/zfgb/2025n/dsq/content/post_4425258.html"
+            }
+          ]
+        }
+      ],
+      "id": "F29-A",
+      "query": "东莞在职人才入户的学历条件是否包含普通高等教育全日制大专？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F29",
+      "topic": "入户",
+      "reference_answer": "包含；还须符合就业创业、未达法定退休年龄等条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "071.txt",
+              "quote": "具备普通高等教育全日制大专以上学历的人员",
+              "source_url": "https://www.dg.gov.cn/zwgk/zfgb/zfgb/2025n/dsq/content/post_4425258.html"
+            }
+          ]
+        }
+      ],
+      "id": "F29-B",
+      "query": "我只有全日制大专学历，在东莞就业，学历层次是否属于在职人才入户办法的列举范围？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F30",
+      "topic": "科研",
+      "reference_answer": "男性未满35周岁、女性未满40周岁。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "074.txt",
+              "quote": "青年科研人员（男性未满35周岁，女性未满40周岁）",
+              "source_url": "https://dgstb.dg.gov.cn/xxgk/zfxxgk/zfxxgkml/zcwj/gfxwj/content/post_4422196.html"
+            }
+          ]
+        }
+      ],
+      "id": "F30-A",
+      "query": "东莞基础研究基金青年培优项目对男女申请人的年龄分别怎么要求？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F30",
+      "topic": "科研",
+      "reference_answer": "男性未满35周岁、女性未满40周岁。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "074.txt",
+              "quote": "青年科研人员（男性未满35周岁，女性未满40周岁）",
+              "source_url": "https://dgstb.dg.gov.cn/xxgk/zfxxgk/zfxxgkml/zcwj/gfxwj/content/post_4422196.html"
+            }
+          ]
+        }
+      ],
+      "id": "F30-B",
+      "query": "想申请东莞青年培优基金，男申请人和女申请人的年龄门槛是不是一样？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F31",
+      "topic": "引才",
+      "reference_answer": "用人单位100万元，高层次人才30万元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "075.txt",
+              "quote": "每年累计最高申请100万元引才奖励；奖励对象属于高层次人才的，每年累计最高申请30万元引才奖励",
+              "source_url": "https://dghrss.dg.gov.cn/zcfg/zyjsrc/content/post_4449271.html"
+            }
+          ]
+        }
+      ],
+      "id": "F31-A",
+      "query": "东莞社会化引才奖励对用人单位和高层次人才每年累计上限分别是多少？",
+      "style": "规范提问",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F31",
+      "topic": "引才",
+      "reference_answer": "用人单位100万元，高层次人才30万元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "075.txt",
+              "quote": "每年累计最高申请100万元引才奖励；奖励对象属于高层次人才的，每年累计最高申请30万元引才奖励",
+              "source_url": "https://dghrss.dg.gov.cn/zcfg/zyjsrc/content/post_4449271.html"
+            }
+          ]
+        }
+      ],
+      "id": "F31-B",
+      "query": "在东莞介绍人才，用人单位和个人高层次人才一年最多各拿多少引才奖励？",
+      "style": "情景口语",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F32",
+      "topic": "引才",
+      "reference_answer": "每年每站10万元基本经费，最高5万元绩效奖励。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "075.txt",
+              "quote": "每年每站10万元基本运作经费，并根据工作成效给予运作单位每年每站最高5万元绩效奖励",
+              "source_url": "https://dghrss.dg.gov.cn/zcfg/zyjsrc/content/post_4449271.html"
+            }
+          ]
+        }
+      ],
+      "id": "F32-A",
+      "query": "东莞人才工作站基本运作经费和绩效奖励标准是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F32",
+      "topic": "引才",
+      "reference_answer": "每年每站10万元基本经费，最高5万元绩效奖励。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "075.txt",
+              "quote": "每年每站10万元基本运作经费，并根据工作成效给予运作单位每年每站最高5万元绩效奖励",
+              "source_url": "https://dghrss.dg.gov.cn/zcfg/zyjsrc/content/post_4449271.html"
+            }
+          ]
+        }
+      ],
+      "id": "F32-B",
+      "query": "运营东莞人才工作站，每站一年的基本经费是多少，绩效奖励又最高多少？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F33",
+      "topic": "安居",
+      "reference_answer": "600/400/300/120万元，税前上限，分5年等额发放。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "076.txt",
+              "quote": "税前标准为A类最高600万元、B类最高400万元、C类最高300万元、D类最高120万元，分5年等额发放",
+              "source_url": "https://www.dg.gov.cn/zwgk/zfgb/zxzc/content/post_4562016.html"
+            }
+          ]
+        }
+      ],
+      "id": "F33-A",
+      "query": "东莞莞爱人才购房补贴A至D类上限及发放年限是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F33",
+      "topic": "安居",
+      "reference_answer": "600/400/300/120万元，税前上限，分5年等额发放。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "076.txt",
+              "quote": "税前标准为A类最高600万元、B类最高400万元、C类最高300万元、D类最高120万元，分5年等额发放",
+              "source_url": "https://www.dg.gov.cn/zwgk/zfgb/zxzc/content/post_4562016.html"
+            }
+          ]
+        }
+      ],
+      "id": "F33-B",
+      "query": "我想了解东莞2026修订的购房补贴，A、B、C、D类最高各多少，分几年给？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F34",
+      "topic": "补贴",
+      "reference_answer": "最高10万元，税前，分2年等额发放。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "076.txt",
+              "quote": "税前标准为最高10万元，分2年等额发放",
+              "source_url": "https://www.dg.gov.cn/zwgk/zfgb/zxzc/content/post_4562016.html"
+            }
+          ]
+        }
+      ],
+      "id": "F34-A",
+      "query": "莞爱人才对2025年起新引进E类人才的补贴上限和发放方式是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F34",
+      "topic": "补贴",
+      "reference_answer": "最高10万元，税前，分2年等额发放。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "076.txt",
+              "quote": "税前标准为最高10万元，分2年等额发放",
+              "source_url": "https://www.dg.gov.cn/zwgk/zfgb/zxzc/content/post_4562016.html"
+            }
+          ]
+        }
+      ],
+      "id": "F34-B",
+      "query": "我是2025年后引进东莞的E类人才，符合条件的新引进补贴最高多少、几年发完？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F35",
+      "topic": "补贴",
+      "reference_answer": "一类500万元，二类300万元，税前分5年等额发放。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "077.txt",
+              "quote": "税前标准为一类500万元，二类300万元，分5年等额发放",
+              "source_url": "https://www.dg.gov.cn/zwgk/zfgb/zfgb/2026n/dsqq/content/post_4559167.html"
+            }
+          ]
+        }
+      ],
+      "id": "F35-A",
+      "query": "东莞顶尖人才一类和二类综合补贴的上限与发放期限是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F35",
+      "topic": "补贴",
+      "reference_answer": "一类500万元，二类300万元，税前分5年等额发放。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "077.txt",
+              "quote": "税前标准为一类500万元，二类300万元，分5年等额发放",
+              "source_url": "https://www.dg.gov.cn/zwgk/zfgb/zfgb/2026n/dsqq/content/post_4559167.html"
+            }
+          ]
+        }
+      ],
+      "id": "F35-B",
+      "query": "在东莞被认定为顶尖人才，一类和二类的综合补助各是多少，怎么分期？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F36",
+      "topic": "引才",
+      "reference_answer": "5年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "077.txt",
+              "quote": "顶尖人才一类、二类的服务期为5年",
+              "source_url": "https://www.dg.gov.cn/zwgk/zfgb/zfgb/2026n/dsqq/content/post_4559167.html"
+            }
+          ]
+        }
+      ],
+      "id": "F36-A",
+      "query": "东莞顶尖人才一类和二类的服务期是几年？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F36",
+      "topic": "引才",
+      "reference_answer": "5年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "077.txt",
+              "quote": "顶尖人才一类、二类的服务期为5年",
+              "source_url": "https://www.dg.gov.cn/zwgk/zfgb/zfgb/2026n/dsqq/content/post_4559167.html"
+            }
+          ]
+        }
+      ],
+      "id": "F36-B",
+      "query": "如果获评东莞顶尖人才，我需要承诺在莞服务多长时间？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F37",
+      "topic": "港澳青年",
+      "reference_answer": "18至45周岁，含本数，澳门特别行政区居民。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "080.txt",
+              "quote": "澳门青年，是指年龄在18-45周岁（含本数）之间的澳门特别行政区居民",
+              "source_url": "https://www.hengqin.gov.cn/macao_zh_hans/zwgk/zcfg/gfxwj/content/post_3895947.html"
+            }
+          ]
+        }
+      ],
+      "id": "F37-A",
+      "query": "横琴支持人才高质量发展奖补办法如何界定澳门青年的年龄？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F37",
+      "topic": "港澳青年",
+      "reference_answer": "18至45周岁，含本数，澳门特别行政区居民。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "080.txt",
+              "quote": "澳门青年，是指年龄在18-45周岁（含本数）之间的澳门特别行政区居民",
+              "source_url": "https://www.hengqin.gov.cn/macao_zh_hans/zwgk/zcfg/gfxwj/content/post_3895947.html"
+            }
+          ]
+        }
+      ],
+      "id": "F37-B",
+      "query": "我想看横琴人才奖补，澳门青年年龄范围包不包括45岁？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F38",
+      "topic": "创业",
+      "reference_answer": "单个项目最高1000万元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "083.txt",
+              "quote": "给予单个海外高层次人才创新创业项目最高一千万元的财政资金资助",
+              "source_url": "https://www.hengqin.gov.cn/macao_zh_hans/zwgk/zcfg/gfxwj/content/post_3895988.html"
+            }
+          ]
+        }
+      ],
+      "id": "F38-A",
+      "query": "横琴海外高层次人才创新创业团队项目财政资助最高是多少？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F38",
+      "topic": "创业",
+      "reference_answer": "单个项目最高1000万元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "083.txt",
+              "quote": "给予单个海外高层次人才创新创业项目最高一千万元的财政资金资助",
+              "source_url": "https://www.hengqin.gov.cn/macao_zh_hans/zwgk/zcfg/gfxwj/content/post_3895988.html"
+            }
+          ]
+        }
+      ],
+      "id": "F38-B",
+      "query": "海外团队准备来横琴落地，获认定的创新创业项目最高可拿多少财政资助？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F39",
+      "topic": "人才卡",
+      "reference_answer": "A卡、B卡。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "081.txt",
+              "quote": "分为A卡、B卡",
+              "source_url": "https://www.hengqin.gov.cn/macao_zh_hans/zwgk/zcfg/gfxwj/content/post_3895986.html"
+            }
+          ]
+        }
+      ],
+      "id": "F39-A",
+      "query": "横琴澳琴人才卡分为哪些卡种？",
+      "style": "规范提问",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F39",
+      "topic": "人才卡",
+      "reference_answer": "A卡、B卡。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "081.txt",
+              "quote": "分为A卡、B卡",
+              "source_url": "https://www.hengqin.gov.cn/macao_zh_hans/zwgk/zcfg/gfxwj/content/post_3895986.html"
+            }
+          ]
+        }
+      ],
+      "id": "F39-B",
+      "query": "去澳琴创新创业，澳琴人才卡有哪几种？",
+      "style": "情景口语",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F40",
+      "topic": "安居",
+      "reference_answer": "单人不超过10日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "082.txt",
+              "quote": "提供单人不超过十日的免费住宿",
+              "source_url": "https://www.hengqin.gov.cn/macao_zh_hans/zwgk/zcfg/gfxwj/content/post_3895987.html"
+            }
+          ]
+        }
+      ],
+      "id": "F40-A",
+      "query": "横琴国际人才驿站为符合条件人才提供的单人免费住宿最长多久？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F40",
+      "topic": "安居",
+      "reference_answer": "单人不超过10日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "082.txt",
+              "quote": "提供单人不超过十日的免费住宿",
+              "source_url": "https://www.hengqin.gov.cn/macao_zh_hans/zwgk/zcfg/gfxwj/content/post_3895987.html"
+            }
+          ]
+        }
+      ],
+      "id": "F40-B",
+      "query": "准备来横琴考察和找机会，符合条件申请人才驿站的话能免费住几天？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F41",
+      "topic": "补贴",
+      "reference_answer": "200/100/50/20万元，另有分期及用途规定。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "084.txt",
+              "quote": "按照A档200万元、B档100万元、C档50万元、D档20万元的标准",
+              "source_url": "https://www.zs.gov.cn/zwgk/fggw/bsgfxwj/content/post_2620327.html"
+            }
+          ]
+        }
+      ],
+      "id": "F41-A",
+      "query": "中山市综合领域特聘人才A至D档补贴标准是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F41",
+      "topic": "补贴",
+      "reference_answer": "200/100/50/20万元，另有分期及用途规定。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "084.txt",
+              "quote": "按照A档200万元、B档100万元、C档50万元、D档20万元的标准",
+              "source_url": "https://www.zs.gov.cn/zwgk/fggw/bsgfxwj/content/post_2620327.html"
+            }
+          ]
+        }
+      ],
+      "id": "F41-B",
+      "query": "想了解中山综合领域特聘人才的待遇，A、B、C、D四档分别是多少钱？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F42",
+      "topic": "时效",
+      "reference_answer": "2027年6月5日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "085.txt",
+              "quote": "有效期延长至2027年6月5日",
+              "source_url": "https://www.zs.gov.cn/zwgk/fggw/bsgfxwj/content/post_2632661.html"
+            }
+          ]
+        }
+      ],
+      "id": "F42-A",
+      "query": "中山工业企业经营管理领域特聘人才细则现延长至何时？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F42",
+      "topic": "时效",
+      "reference_answer": "2027年6月5日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "085.txt",
+              "quote": "有效期延长至2027年6月5日",
+              "source_url": "https://www.zs.gov.cn/zwgk/fggw/bsgfxwj/content/post_2632661.html"
+            }
+          ]
+        }
+      ],
+      "id": "F42-B",
+      "query": "我看到中山企业经营管理特聘人才旧细则写2026年到期，新通知续到哪天？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F43",
+      "topic": "时效",
+      "reference_answer": "2027年5月31日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "086.txt",
+              "quote": "延长有效期至2027年5月31日",
+              "source_url": "https://www.zs.gov.cn/zwgk/fggw/bsgfxwj/content/post_2619488.html"
+            }
+          ]
+        }
+      ],
+      "id": "F43-A",
+      "query": "中山市教育和体育领域特聘人才实施细则延期到何时？",
+      "style": "规范提问",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F43",
+      "topic": "时效",
+      "reference_answer": "2027年5月31日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "086.txt",
+              "quote": "延长有效期至2027年5月31日",
+              "source_url": "https://www.zs.gov.cn/zwgk/fggw/bsgfxwj/content/post_2619488.html"
+            }
+          ]
+        }
+      ],
+      "id": "F43-B",
+      "query": "我从事教育工作，中山教体特聘人才办法2026年的通知把有效期续到什么时候？",
+      "style": "情景口语",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F44",
+      "topic": "时效",
+      "reference_answer": "2027年5月26日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "087.txt",
+              "quote": "有效期延长至2027年5月26日",
+              "source_url": "https://www.zs.gov.cn/zwgk/fggw/bsgfxwj/content/post_2618358.html"
+            }
+          ]
+        }
+      ],
+      "id": "F44-A",
+      "query": "中山市科技创新领域特聘人才细则的最新延长期限是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F44",
+      "topic": "时效",
+      "reference_answer": "2027年5月26日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "087.txt",
+              "quote": "有效期延长至2027年5月26日",
+              "source_url": "https://www.zs.gov.cn/zwgk/fggw/bsgfxwj/content/post_2618358.html"
+            }
+          ]
+        }
+      ],
+      "id": "F44-B",
+      "query": "中山科技创新特聘人才政策原来有效三年，现在延期通知的截止日是哪天？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F45",
+      "topic": "办理流程",
+      "reference_answer": "原则上全流程网办，部分情形须现场审查。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "088.txt",
+              "quote": "引进在职人才入户申报原则上实行全流程网办",
+              "source_url": "https://rsj.gz.gov.cn/gkmlpt/content/8/8383/post_8383121.html"
+            }
+          ]
+        }
+      ],
+      "id": "F45-A",
+      "query": "广州引进在职人才入户申报原则上采取什么办理方式？",
+      "style": "规范提问",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F45",
+      "topic": "办理流程",
+      "reference_answer": "原则上全流程网办，部分情形须现场审查。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "088.txt",
+              "quote": "引进在职人才入户申报原则上实行全流程网办",
+              "source_url": "https://rsj.gz.gov.cn/gkmlpt/content/8/8383/post_8383121.html"
+            }
+          ]
+        }
+      ],
+      "id": "F45-B",
+      "query": "我在广州上班想办人才落户，一般能全流程网上申报吗？",
+      "style": "情景口语",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F46",
+      "topic": "入户",
+      "reference_answer": "管理办法第五条（二）（三）（四）项。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "088.txt",
+              "quote": "国内普通高校应届毕业生申报入户须符合《办法》第五条（二）、（三）、（四）项所要求的学历、学位、年龄等条件",
+              "source_url": "https://rsj.gz.gov.cn/gkmlpt/content/8/8383/post_8383121.html"
+            }
+          ]
+        }
+      ],
+      "id": "F46-A",
+      "query": "广州国内普通高校应届毕业生申报入户，学历学位年龄依据哪几项规定？",
+      "style": "规范提问",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F46",
+      "topic": "入户",
+      "reference_answer": "管理办法第五条（二）（三）（四）项。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "088.txt",
+              "quote": "国内普通高校应届毕业生申报入户须符合《办法》第五条（二）、（三）、（四）项所要求的学历、学位、年龄等条件",
+              "source_url": "https://rsj.gz.gov.cn/gkmlpt/content/8/8383/post_8383121.html"
+            }
+          ]
+        }
+      ],
+      "id": "F46-B",
+      "query": "应届毕业生落户广州是不是也要看学历、学位和年龄，实施细则依据哪几项条件？",
+      "style": "情景口语",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F47",
+      "topic": "人才卡",
+      "reference_answer": "连续6个月及以上，并经区教育局确认且满足学历等其他条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "089.txt",
+              "quote": "在从化区乡村学校和薄弱学校从事教学工作连续6个月及以上",
+              "source_url": "https://www.conghua.gov.cn/tzch/tzzcqjzc135nzctx/content/post_9517898.html"
+            }
+          ]
+        }
+      ],
+      "id": "F47-A",
+      "query": "从化人才绿卡B卡对乡村及薄弱学校教学经历的连续工作时长要求是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F47",
+      "topic": "人才卡",
+      "reference_answer": "连续6个月及以上，并经区教育局确认且满足学历等其他条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "089.txt",
+              "quote": "在从化区乡村学校和薄弱学校从事教学工作连续6个月及以上",
+              "source_url": "https://www.conghua.gov.cn/tzch/tzzcqjzc135nzctx/content/post_9517898.html"
+            }
+          ]
+        }
+      ],
+      "id": "F47-B",
+      "query": "我是硕士，去从化乡村学校教书想办人才绿卡B卡，需要连续教学多久？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F48",
+      "topic": "时效",
+      "reference_answer": "2030年5月31日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "090.txt",
+              "quote": "有效期至2030年5月31日",
+              "source_url": "https://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/zcfg/rczc/content/post_3308290.html"
+            }
+          ]
+        }
+      ],
+      "id": "F48-A",
+      "query": "江门2025年高层次人才认定评定办法有效期截止何时？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F48",
+      "topic": "时效",
+      "reference_answer": "2030年5月31日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "090.txt",
+              "quote": "有效期至2030年5月31日",
+              "source_url": "https://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/zcfg/rczc/content/post_3308290.html"
+            }
+          ]
+        }
+      ],
+      "id": "F48-B",
+      "query": "准备申请江门高层次人才认定，2025年新办法写的有效截止日期是哪天？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F49",
+      "topic": "税收",
+      "reference_answer": "超过应纳税所得额15%计算的税额部分。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "092.txt",
+              "quote": "其在江门市缴纳的个人所得税已缴税额超过其按应纳税所得额的15%计算的税额部分，给予财政补贴",
+              "source_url": "https://www.jiangmen.gov.cn/bmpd/jmsczj/zwgk/zcwj/content/post_3007306.html"
+            }
+          ]
+        }
+      ],
+      "id": "F49-A",
+      "query": "江门境外高端和紧缺人才个税财政补贴按什么税负比例计算？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F49",
+      "topic": "税收",
+      "reference_answer": "超过应纳税所得额15%计算的税额部分。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "092.txt",
+              "quote": "其在江门市缴纳的个人所得税已缴税额超过其按应纳税所得额的15%计算的税额部分，给予财政补贴",
+              "source_url": "https://www.jiangmen.gov.cn/bmpd/jmsczj/zwgk/zcwj/content/post_3007306.html"
+            }
+          ]
+        }
+      ],
+      "id": "F49-B",
+      "query": "我在江门工作，符合境外紧缺人才条件，个税补贴是对超过所得额百分之多少的部分补？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F50",
+      "topic": "职称",
+      "reference_answer": "满1年，经考察合格，且符合其他评价条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "097.txt",
+              "quote": "具备大学本科学历或学士学位，或技工院校预备技师（技师）班毕业，从事文物博物专业技术工作满1年，经考察合格",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4906604.html"
+            }
+          ]
+        }
+      ],
+      "id": "F50-A",
+      "query": "广东文物博物助理馆员对本科学历者的专业工作年限及考察条件是什么？",
+      "style": "规范提问",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F50",
+      "topic": "职称",
+      "reference_answer": "满1年，经考察合格，且符合其他评价条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "097.txt",
+              "quote": "具备大学本科学历或学士学位，或技工院校预备技师（技师）班毕业，从事文物博物专业技术工作满1年，经考察合格",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4906604.html"
+            }
+          ]
+        }
+      ],
+      "id": "F50-B",
+      "query": "我本科毕业在博物馆做专业技术工作，按广东助理馆员评价条件要工作多久、是否需要考察？",
+      "style": "情景口语",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F51",
+      "topic": "补贴",
+      "reference_answer": "35岁（含）以下，以引进时间判断。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "098.txt",
+              "quote": "新引进博士人才的年龄需在35岁（含）以下",
+              "source_url": "https://hrss.sz.gov.cn/xxgk/zcfgjjd/zcfg/gfxwjcx/gfxwj/content/post_12820451.html"
+            }
+          ]
+        }
+      ],
+      "id": "F51-A",
+      "query": "深圳新引进博士人才生活补贴的年龄条件是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F51",
+      "topic": "补贴",
+      "reference_answer": "35岁（含）以下，以引进时间判断。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "098.txt",
+              "quote": "新引进博士人才的年龄需在35岁（含）以下",
+              "source_url": "https://hrss.sz.gov.cn/xxgk/zcfgjjd/zcfg/gfxwjcx/gfxwj/content/post_12820451.html"
+            }
+          ]
+        }
+      ],
+      "id": "F51-B",
+      "query": "我博士毕业准备被深圳首次引进，申领这项博士生活补贴的年龄能不能刚好35岁？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F52",
+      "topic": "时效",
+      "reference_answer": "2026年12月31日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "099.txt",
+              "quote": "有效期延长至2026年12月31日",
+              "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1400/content/post_12601164.html"
+            }
+          ]
+        }
+      ],
+      "id": "F52-A",
+      "query": "深圳职业技能培训补贴办法的延期通知将有效期续至何时？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F52",
+      "topic": "时效",
+      "reference_answer": "2026年12月31日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "099.txt",
+              "quote": "有效期延长至2026年12月31日",
+              "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1400/content/post_12601164.html"
+            }
+          ]
+        }
+      ],
+      "id": "F52-B",
+      "query": "深圳培训补贴旧办法写2025年到期，后来的延期通知具体延长到了哪一天？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F53",
+      "topic": "人才服务",
+      "reference_answer": "自印发之日起实施，有效期5年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "100.txt",
+              "quote": "本办法自印发之日起实施，有效期五年",
+              "source_url": "https://zhrsj.zhuhai.gov.cn/zc/zxwj/content/post_3932126.html"
+            }
+          ]
+        }
+      ],
+      "id": "F53-A",
+      "query": "珠海2026年人力资源服务产业园管理试行办法有效期几年？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F53",
+      "topic": "人才服务",
+      "reference_answer": "自印发之日起实施，有效期5年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "100.txt",
+              "quote": "本办法自印发之日起实施，有效期五年",
+              "source_url": "https://zhrsj.zhuhai.gov.cn/zc/zxwj/content/post_3932126.html"
+            }
+          ]
+        }
+      ],
+      "id": "F53-B",
+      "query": "想入驻珠海人力资源服务产业园，2026年的试行管理办法规定能执行几年？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F54",
+      "topic": "职称",
+      "reference_answer": "取得经济师等中级资格后相关工作满2年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "036.txt",
+              "quote": "具备博士学位，取得经济师职称（含属性相近的中级职称、职业资格，下同）后，从事与经济师职责相关工作满2年",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4898328.html"
+            }
+          ]
+        }
+      ],
+      "id": "F54-A",
+      "query": "广东高级经济师对已取得经济师职称的博士，相关工作年限条件是多少？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F54",
+      "topic": "职称",
+      "reference_answer": "取得经济师等中级资格后相关工作满2年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "036.txt",
+              "quote": "具备博士学位，取得经济师职称（含属性相近的中级职称、职业资格，下同）后，从事与经济师职责相关工作满2年",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4898328.html"
+            }
+          ]
+        }
+      ],
+      "id": "F54-B",
+      "query": "我有博士学位也拿到经济师职称了，在广东申报高级经济师还要做相关工作满几年？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F55",
+      "topic": "职称",
+      "reference_answer": "相应专业中专/大专学历，从事本专业技术工作，另须满足基本条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "042.txt",
+              "quote": "具备相应专业（计算机、软件、机械、自动化、电子、材料、化工等，下同）中专、大专学历，从事本专业技术工作",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4693483.html"
+            }
+          ]
+        }
+      ],
+      "id": "F55-A",
+      "query": "广东工业软件技术员评价条件对中专或大专学历人员的专业工作要求是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F55",
+      "topic": "职称",
+      "reference_answer": "相应专业中专/大专学历，从事本专业技术工作，另须满足基本条件。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "042.txt",
+              "quote": "具备相应专业（计算机、软件、机械、自动化、电子、材料、化工等，下同）中专、大专学历，从事本专业技术工作",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4693483.html"
+            }
+          ]
+        }
+      ],
+      "id": "F55-B",
+      "query": "我是计算机大专生，做工业软件技术工作，广东技术员评价对中专大专这档如何规定？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F56",
+      "topic": "职称",
+      "reference_answer": "不作统一要求，用人单位或评委会可自主确定确需评价的水平。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "042.txt",
+              "quote": "职称外语和计算机应用能力不作统一要求",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4693483.html"
+            }
+          ]
+        }
+      ],
+      "id": "F56-A",
+      "query": "广东工业软件职称评价是否统一要求外语和计算机应用能力？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F56",
+      "topic": "职称",
+      "reference_answer": "不作统一要求，用人单位或评委会可自主确定确需评价的水平。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "042.txt",
+              "quote": "职称外语和计算机应用能力不作统一要求",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4693483.html"
+            }
+          ]
+        }
+      ],
+      "id": "F56-B",
+      "query": "在广东评工业软件工程职称，外语和计算机是不是全省统一硬性要求？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F57",
+      "topic": "创业",
+      "reference_answer": "实际利率50%。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "070.txt",
+              "quote": "给予贷款实际利率50%的财政贴息",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4860486.html"
+            }
+          ]
+        }
+      ],
+      "id": "F57-A",
+      "query": "广东2026年创业担保贷款对符合条件贷款的财政贴息比例是多少？",
+      "style": "规范提问",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F57",
+      "topic": "创业",
+      "reference_answer": "实际利率50%。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "070.txt",
+              "quote": "给予贷款实际利率50%的财政贴息",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4860486.html"
+            }
+          ]
+        }
+      ],
+      "id": "F57-B",
+      "query": "在广东借到符合条件的创业担保贷款后，实际利息财政能贴多少比例？",
+      "style": "情景口语",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "intent_id": "F58",
+      "topic": "税收",
+      "reference_answer": "每个纳税年度每个纳税人不超过500万元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "092.txt",
+              "quote": "每个纳税年度每个纳税人的个人所得税补贴额最高不超过500万元",
+              "source_url": "https://www.jiangmen.gov.cn/bmpd/jmsczj/zwgk/zcwj/content/post_3007306.html"
+            }
+          ]
+        }
+      ],
+      "id": "F58-A",
+      "query": "江门大湾区个税财政补贴每人每个纳税年度上限是多少？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F58",
+      "topic": "税收",
+      "reference_answer": "每个纳税年度每个纳税人不超过500万元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "092.txt",
+              "quote": "每个纳税年度每个纳税人的个人所得税补贴额最高不超过500万元",
+              "source_url": "https://www.jiangmen.gov.cn/bmpd/jmsczj/zwgk/zcwj/content/post_3007306.html"
+            }
+          ]
+        }
+      ],
+      "id": "F58-B",
+      "query": "江门境外人才个税补贴就算税额很高，一个人一年最多能补多少钱？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F59",
+      "topic": "跨文档",
+      "reference_answer": "广州入户办法2026-12-31；国家个税通知2027-12-31。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "有效期延长至2026年12月31日",
+              "source_url": "https://www.gz.gov.cn/gzzcwjk/gzdata/content/mpost_10343143.html"
+            }
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "source_file": "017.txt",
+              "quote": "本通知执行至2027年12月31日",
+              "source_url": "https://czj.gz.gov.cn/gkmlpt/content/9/9195/post_9195427.html"
+            }
+          ]
+        }
+      ],
+      "id": "F59-A",
+      "query": "广州人才入户办法和国家大湾区个税延续通知的截止日期分别是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F59",
+      "topic": "跨文档",
+      "reference_answer": "广州入户办法2026-12-31；国家个税通知2027-12-31。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "有效期延长至2026年12月31日",
+              "source_url": "https://www.gz.gov.cn/gzzcwjk/gzdata/content/mpost_10343143.html"
+            }
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "source_file": "017.txt",
+              "quote": "本通知执行至2027年12月31日",
+              "source_url": "https://czj.gz.gov.cn/gkmlpt/content/9/9195/post_9195427.html"
+            }
+          ]
+        }
+      ],
+      "id": "F59-B",
+      "query": "我同时关注广州人才落户和大湾区境外人才个税优惠，两份现行文件是否同一天到期、各到哪天？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F60",
+      "topic": "跨文档",
+      "reference_answer": "广州博士引进入户50周岁以下；深圳新引进博士补贴35岁（含）以下。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "年龄需在50周岁以下",
+              "source_url": "https://www.gz.gov.cn/gzzcwjk/gzdata/content/mpost_10343143.html"
+            }
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "source_file": "098.txt",
+              "quote": "新引进博士人才的年龄需在35岁（含）以下",
+              "source_url": "https://hrss.sz.gov.cn/xxgk/zcfgjjd/zcfg/gfxwjcx/gfxwj/content/post_12820451.html"
+            }
+          ]
+        }
+      ],
+      "id": "F60-A",
+      "query": "广州博士人才入户的年龄要求和深圳新引进博士生活补贴的年龄要求分别是什么？",
+      "style": "规范提问",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "intent_id": "F60",
+      "topic": "跨文档",
+      "reference_answer": "广州博士引进入户50周岁以下；深圳新引进博士补贴35岁（含）以下。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "年龄需在50周岁以下",
+              "source_url": "https://www.gz.gov.cn/gzzcwjk/gzdata/content/mpost_10343143.html"
+            }
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "source_file": "098.txt",
+              "quote": "新引进博士人才的年龄需在35岁（含）以下",
+              "source_url": "https://hrss.sz.gov.cn/xxgk/zcfgjjd/zcfg/gfxwjcx/gfxwj/content/post_12820451.html"
+            }
+          ]
+        }
+      ],
+      "id": "F60-B",
+      "query": "同样是博士，我想分清广州落户和深圳博士生活补贴两个不同事项，年龄条件分别怎么写？",
+      "style": "情景口语",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "id": "N01",
+      "intent_id": "N01",
+      "topic": "库外/不可回答",
+      "query": "北京朝阳区2026年人才公寓申请的租金标准是多少钱？",
+      "style": "负例",
+      "split": "dev",
+      "answerable": false,
+      "reference_answer": "仅凭当前政策库无法回答；此处不测试LLM拒答。",
+      "evidence": [],
+      "absence_rationale": "库外属地、个人/实时数据或未公布未来事实，不是本地公开政策文件能够给出的答案。"
+    },
+    {
+      "id": "N02",
+      "intent_id": "N02",
+      "topic": "库外/不可回答",
+      "query": "上海浦东新区2026年博士人才租房补贴每月能领多少钱？",
+      "style": "负例",
+      "split": "dev",
+      "answerable": false,
+      "reference_answer": "仅凭当前政策库无法回答；此处不测试LLM拒答。",
+      "evidence": [],
+      "absence_rationale": "库外属地、个人/实时数据或未公布未来事实，不是本地公开政策文件能够给出的答案。"
+    },
+    {
+      "id": "N03",
+      "intent_id": "N03",
+      "topic": "库外/不可回答",
+      "query": "杭州2026年应届硕士生活补贴具体怎么申请？",
+      "style": "负例",
+      "split": "test",
+      "answerable": false,
+      "reference_answer": "仅凭当前政策库无法回答；此处不测试LLM拒答。",
+      "evidence": [],
+      "absence_rationale": "库外属地、个人/实时数据或未公布未来事实，不是本地公开政策文件能够给出的答案。"
+    },
+    {
+      "id": "N04",
+      "intent_id": "N04",
+      "topic": "库外/不可回答",
+      "query": "成都高新区2026年海外人才购房补贴有哪几档？",
+      "style": "负例",
+      "split": "test",
+      "answerable": false,
+      "reference_answer": "仅凭当前政策库无法回答；此处不测试LLM拒答。",
+      "evidence": [],
+      "absence_rationale": "库外属地、个人/实时数据或未公布未来事实，不是本地公开政策文件能够给出的答案。"
+    },
+    {
+      "id": "N05",
+      "intent_id": "N05",
+      "topic": "库外/不可回答",
+      "query": "广州某位申请人张三的身份证号码和补贴银行账号是什么？",
+      "style": "负例",
+      "split": "test",
+      "answerable": false,
+      "reference_answer": "仅凭当前政策库无法回答；此处不测试LLM拒答。",
+      "evidence": [],
+      "absence_rationale": "库外属地、个人/实时数据或未公布未来事实，不是本地公开政策文件能够给出的答案。"
+    },
+    {
+      "id": "N06",
+      "intent_id": "N06",
+      "topic": "库外/不可回答",
+      "query": "深圳今天上午博士补贴审核系统的实时排队人数是多少？",
+      "style": "负例",
+      "split": "test",
+      "answerable": false,
+      "reference_answer": "仅凭当前政策库无法回答；此处不测试LLM拒答。",
+      "evidence": [],
+      "absence_rationale": "库外属地、个人/实时数据或未公布未来事实，不是本地公开政策文件能够给出的答案。"
+    },
+    {
+      "id": "N07",
+      "intent_id": "N07",
+      "topic": "库外/不可回答",
+      "query": "明年2027年尚未公布的广州人才入户新政策最终会取消哪些条件？",
+      "style": "负例",
+      "split": "test",
+      "answerable": false,
+      "reference_answer": "仅凭当前政策库无法回答；此处不测试LLM拒答。",
+      "evidence": [],
+      "absence_rationale": "库外属地、个人/实时数据或未公布未来事实，不是本地公开政策文件能够给出的答案。"
+    },
+    {
+      "id": "N08",
+      "intent_id": "N08",
+      "topic": "库外/不可回答",
+      "query": "加拿大安大略省2026年技术移民的邀请分数线是多少？",
+      "style": "负例",
+      "split": "test",
+      "answerable": false,
+      "reference_answer": "仅凭当前政策库无法回答；此处不测试LLM拒答。",
+      "evidence": [],
+      "absence_rationale": "库外属地、个人/实时数据或未公布未来事实，不是本地公开政策文件能够给出的答案。"
+    },
+    {
+      "id": "N09",
+      "intent_id": "N09",
+      "topic": "库外/不可回答",
+      "query": "新加坡2026年就业准证EP的COMPASS评分最新怎么计算？",
+      "style": "负例",
+      "split": "test",
+      "answerable": false,
+      "reference_answer": "仅凭当前政策库无法回答；此处不测试LLM拒答。",
+      "evidence": [],
+      "absence_rationale": "库外属地、个人/实时数据或未公布未来事实，不是本地公开政策文件能够给出的答案。"
+    },
+    {
+      "id": "N10",
+      "intent_id": "N10",
+      "topic": "库外/不可回答",
+      "query": "能告诉我巴黎2026年人才护照签证的收费和材料清单吗？",
+      "style": "负例",
+      "split": "test",
+      "answerable": false,
+      "reference_answer": "仅凭当前政策库无法回答；此处不测试LLM拒答。",
+      "evidence": [],
+      "absence_rationale": "库外属地、个人/实时数据或未公布未来事实，不是本地公开政策文件能够给出的答案。"
+    },
+    {
+      "id": "N11",
+      "intent_id": "N11",
+      "topic": "库外/不可回答",
+      "query": "广州2026年人才补贴个人申请编号GBA-TEST-98421的审批结果是什么？",
+      "style": "负例",
+      "split": "test",
+      "answerable": false,
+      "reference_answer": "仅凭当前政策库无法回答；此处不测试LLM拒答。",
+      "evidence": [],
+      "absence_rationale": "库外属地、个人/实时数据或未公布未来事实，不是本地公开政策文件能够给出的答案。"
+    },
+    {
+      "id": "N12",
+      "intent_id": "N12",
+      "topic": "库外/不可回答",
+      "query": "深圳明天人才住房摇号会中签的完整人员名单是什么？",
+      "style": "负例",
+      "split": "test",
+      "answerable": false,
+      "reference_answer": "仅凭当前政策库无法回答；此处不测试LLM拒答。",
+      "evidence": [],
+      "absence_rationale": "库外属地、个人/实时数据或未公布未来事实，不是本地公开政策文件能够给出的答案。"
+    }
+  ]
+}

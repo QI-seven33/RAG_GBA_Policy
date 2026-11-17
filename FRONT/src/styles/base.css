@@ -19,17 +19,17 @@
 }
 
 :root {
-  /* 纸与墨 */
-  --paper: #f3efe7;
-  --paper-warm: #ece6da;
-  --paper-deep: #e3dcd0;
-  --ink: #16150f;
-  --ink-80: rgba(22, 21, 15, 0.8);
-  --ink-60: rgba(22, 21, 15, 0.6);
-  --ink-42: rgba(22, 21, 15, 0.42);
-  --ink-24: rgba(22, 21, 15, 0.24);
-  --rule: rgba(22, 21, 15, 0.15);
-  --rule-soft: rgba(22, 21, 15, 0.08);
+  /* 纸与墨：底色改白，墨色改中性黑，明暗只靠灰阶拉开，不靠暖色 */
+  --paper: #ffffff;
+  --paper-warm: #fafafa;
+  --paper-deep: #f2f2f3;
+  --ink: #18181b;
+  --ink-80: rgba(24, 24, 27, 0.84);
+  --ink-60: rgba(24, 24, 27, 0.64);
+  --ink-42: rgba(24, 24, 27, 0.44);
+  --ink-24: rgba(24, 24, 27, 0.24);
+  --rule: rgba(24, 24, 27, 0.12);
+  --rule-soft: rgba(24, 24, 27, 0.07);
 
   /* 湾区的三种颜色 */
   --moss: #232d23;
@@ -183,15 +183,9 @@ input {
   color: inherit;
 }
 
-::selection {
-  background: var(--ink);
-  color: var(--paper);
-}
-
 :focus-visible {
   outline: 2px solid var(--cinnabar);
   outline-offset: 4px;
-  border-radius: 2px;
 }
 
 .sr-only {
@@ -323,10 +317,6 @@ input {
   box-shadow: none;
 }
 
-.pill-solid:hover {
-  --pill-bg: var(--cinnabar);
-}
-
 .pill-ghost {
   --pill-bg: transparent;
   --pill-fg: var(--ink);
@@ -353,7 +343,7 @@ input {
 }
 
 .pill-solid .pill-icon {
-  background: rgba(243, 239, 231, 0.18);
+  background: rgba(255, 255, 255, 0.18);
   color: var(--paper);
 }
 

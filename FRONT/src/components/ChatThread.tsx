@@ -1,17 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
+import { AttachmentCards } from './AttachmentCards'
+import { ATTACHMENT_ACCEPT, LONG_TEXT, textFile } from '../lib/attachments'
+import type { DraftAttachment } from '../lib/useAttachmentDraft'
 import { MessageItem } from './MessageItem'
+import { ConversationMap } from './ConversationMap'
 import type { Msg } from '../lib/messages'
 import type { VersionEntry } from '../lib/chat'
 
 export type LoadState = 'idle' | 'loading' | 'ready' | 'error'
 
 /**
- * 一段对话。滚动只在用户贴着底部时跟随，往上翻读历史时不打断；
- * 载入更早的消息前先记下高度，插入后再补回滚动位置。
+ * 一段对话。
+ *
+ * 滚动只在用户贴着底部时跟随，往上翻读历史时不打断；载入更早的消息前
+ * 先记下高度，插入后再补回滚动位置。离开底部超过一屏时，右下角浮出回底按钮——
+ * 比把滚动条画粗更安静。
  */
 export function ChatThread({
   title,
-  meta,
+  draft,
+  onDraftChange,
   messages,
   versions,
   busy,
@@ -24,7 +32,6 @@ export function ChatThread({
   seeds,
   onSend,
   onStop,
-  onNew,
   onRetryHistory,
   onLoadMore,
   onRegenerate,
@@ -32,9 +39,12 @@ export function ChatThread({
   onSwitchVersion,
   onCopy,
   onOpenSidebar,
+  onToggleSide,
+  attachmentDrafts, attachmentsReady, onFiles, onRemoveAttachment, onReplaceAttachment, onAttachmentError,
 }: {
   title: string
-  meta: string
+  draft: string
+  onDraftChange: (text: string) => void
   messages: Msg[]
   versions: Record<string, VersionEntry[]>
   busy: boolean
@@ -48,27 +58,54 @@ export function ChatThread({
   seeds: string[]
   onSend: (text: string) => void
   onStop: () => void
-  onNew: () => void
   onRetryHistory: () => void
   onLoadMore: () => Promise<void> | void
   onRegenerate: (msg: Msg) => void
   onEdit: (msg: Msg, text: string) => void
   onSwitchVersion: (msg: Msg, branchNum: number) => void
   onCopy: (text: string) => void
+  /** 窄屏走抽屉，桌面走整列收起，两个入口各自一份按钮 */
   onOpenSidebar: () => void
+  onToggleSide: () => void
+  attachmentDrafts: DraftAttachment[]
+  attachmentsReady: boolean
+  onFiles: (files: File[]) => void
+  onRemoveAttachment: (key: string) => void
+  onReplaceAttachment: (key: string, file: File) => void
+  onAttachmentError: (message: string) => void
 }) {
-  const [value, setValue] = useState('')
+  const [away, setAway] = useState(false)
   const body = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLTextAreaElement>(null)
+  const fileInput = useRef<HTMLInputElement>(null)
+  const root = useRef<HTMLElement>(null)
+  const compose = useRef<HTMLDivElement>(null)
   const stick = useRef(true)
+
+  // 输入区是浮在会话之上的，正文底部要让出它的高度；
+  // 输入框会长高，所以实测而不是写死。
+  useEffect(() => {
+    const el = compose.current
+    const host = root.current
+    if (!el || !host) return
+    const apply = () => {
+      host.style.setProperty('--compose-h', `${Math.round(el.offsetHeight)}px`)
+      // 输入卡长高时，贴底阅读的位置也随之让开；上翻历史时保持原位。
+      if (stick.current && body.current) body.current.scrollTop = body.current.scrollHeight
+    }
+    apply()
+    const ro = new ResizeObserver(apply)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
   // 输入框跟着内容长高，最多五行
   useEffect(() => {
     const el = input.current
     if (!el) return
     el.style.height = 'auto'
-    el.style.height = `${Math.min(el.scrollHeight, 132)}px`
-  }, [value])
+    el.style.height = `${Math.min(el.scrollHeight, 200)}px`
+  }, [draft])
 
   useEffect(() => {
     const el = body.current
@@ -77,16 +114,25 @@ export function ChatThread({
 
   useEffect(() => {
     stick.current = true
+    setAway(false)
     const el = body.current
     if (el) el.scrollTop = el.scrollHeight
   }, [title])
 
   const send = () => {
-    const text = value.trim()
-    if (!text || busy) return
-    setValue('')
+    const text = draft.trim()
+    if ((!text && !attachmentDrafts.length) || busy || !attachmentsReady) return
+    onDraftChange('')
     stick.current = true
     onSend(text)
+  }
+
+  const toBottom = () => {
+    const el = body.current
+    if (!el) return
+    el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+    stick.current = true
+    setAway(false)
   }
 
   const loadMore = async () => {
@@ -107,128 +153,146 @@ export function ChatThread({
   const idle = messages.length === 0 && historyState !== 'loading'
 
   return (
-    <section className="ws-main" aria-label="政策问答">
+    <section className="ws-main" aria-label="青年就业政策问答" ref={root}>
       <header className="ws-thread-head">
+        {/* 桌面：侧栏收起后补一个开关；窄屏：抽屉入口常驻。两者由样式表切换 */}
+        <button
+          className="ws-icon ws-toggle-main"
+          type="button"
+          onClick={onToggleSide}
+          aria-label="展开会话列表"
+          title="展开会话列表"
+        >
+          <IconPanel />
+        </button>
+
         <button
           className="ws-icon ws-menu-btn"
           type="button"
           onClick={onOpenSidebar}
           aria-label="打开会话列表"
+          title="打开会话列表"
         >
-          ☰
+          <IconPanel />
         </button>
 
-        <div className="ws-thread-title">
-          <h1>{title}</h1>
-          <p>{meta}</p>
-        </div>
-
-        <div className="ws-thread-actions">
-          {messages.length > 0 && (
-            <button className="chat-tool" type="button" onClick={onNew}>
-              新对话
-            </button>
-          )}
-        </div>
+        <h1 className="ws-thread-title">{title}</h1>
       </header>
 
-      <div
-        className="chat-body"
-        ref={body}
-        data-lenis-prevent
-        aria-busy={busy}
-        onScroll={() => {
-          const el = body.current
-          if (!el) return
-          stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 90
-        }}
-      >
-        <div className="ws-log">
-          {hasMore && (
-            <button
-              className="ws-more"
-              type="button"
-              onClick={() => void loadMore()}
-              disabled={loadingMore}
-            >
-              {loadingMore ? '正在读取…' : '载入更早的消息'}
-            </button>
-          )}
-
-          {historyState === 'loading' && (
-            <div className="ws-skeleton" aria-label="正在读取会话">
-              <i />
-              <i />
-              <i />
-            </div>
-          )}
-
-          {historyState === 'error' && (
-            <div className="ws-history-error">
-              <p>{historyError || '这段会话没能读出来'}</p>
-              <button className="msg-act" type="button" onClick={onRetryHistory}>
-                重试
+      <div className="ws-stream">
+        <ConversationMap messages={messages} canvasRef={body} />
+        <div
+          className="chat-body"
+          ref={body}
+          data-lenis-prevent
+          aria-busy={busy}
+          onScroll={() => {
+            const el = body.current
+            if (!el) return
+            const distance = el.scrollHeight - el.scrollTop - el.clientHeight
+            stick.current = distance < 90
+            setAway(distance > 240)
+          }}
+        >
+          <div className="ws-log">
+            {hasMore && (
+              <button
+                className="ws-more"
+                type="button"
+                onClick={() => void loadMore()}
+                disabled={loadingMore}
+              >
+                {loadingMore ? '正在读取…' : '载入更早的消息'}
               </button>
-            </div>
-          )}
+            )}
 
-          {idle && (
-            <div className="chat-empty ws-empty">
-              <span className="label">Ask · 政策问答</span>
-              <h3>从一个具体的问题开始</h3>
-              <p>
-                写明城市、身份和打算，比只写政策名字更容易得到有用的回答。
-                回答下方会列出检索到的政策原文，可回到文件核对。
-              </p>
-              <div className="chat-seeds">
-                {seeds.map(question => (
-                  <button
-                    className="chat-seed"
-                    type="button"
-                    key={question}
-                    onClick={() => {
-                      stick.current = true
-                      onSend(question)
-                    }}
-                  >
-                    {question}
-                  </button>
-                ))}
+            {historyState === 'loading' && (
+              <div className="ws-skeleton" aria-label="正在读取会话">
+                <i />
+                <i />
+                <i />
               </div>
-            </div>
-          )}
+            )}
 
-          {messages.map(message => (
-            <MessageItem
-              key={message.key}
-              msg={message}
-              versions={versions}
-              busy={busy || locked}
-              onRegenerate={onRegenerate}
-              onEdit={onEdit}
-              onSwitchVersion={onSwitchVersion}
-              onCopy={onCopy}
-            />
-          ))}
+            {historyState === 'error' && (
+              <div className="ws-history-error">
+                <p>{historyError || '这段会话没能读出来'}</p>
+                <button className="msg-act" type="button" onClick={onRetryHistory}>
+                  重试
+                </button>
+              </div>
+            )}
 
-          {note && (
-            <span className="msg-tools">
-              <i aria-hidden="true" />
-              {note}
-            </span>
-          )}
+            {idle && (
+              <div className="chat-empty ws-empty">
+                <h3>想了解哪项青年就业政策？</h3>
+                <p>说出城市、毕业时间和就业情况，一起核对适用条件、补贴对象与办理流程。</p>
+                <div className="chat-seeds">
+                  {seeds.map(question => (
+                    <button
+                      className="chat-seed"
+                      type="button"
+                      key={question}
+                      onClick={() => {
+                        stick.current = true
+                        onDraftChange(question)
+                        input.current?.focus()
+                      }}
+                    >
+                      {question}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {messages.map(message => (
+              <MessageItem
+                key={message.key}
+                msg={message}
+                versions={versions}
+                busy={busy || locked}
+                onRegenerate={onRegenerate}
+                onEdit={onEdit}
+                onSwitchVersion={onSwitchVersion}
+                onCopy={onCopy}
+              />
+            ))}
+
+            {note && (
+              <span className="msg-tools">
+                <i aria-hidden="true" />
+                {note}
+              </span>
+            )}
+          </div>
         </div>
+
+        {away && (
+          <button className="ws-jump" type="button" onClick={toBottom} aria-label="回到底部">
+            <IconDown />
+          </button>
+        )}
       </div>
 
-      <div className="chat-foot ws-compose">
+      <div className="chat-foot ws-compose" ref={compose}>
         <form
           className="chat-form"
+          onDragOver={event => { if (event.dataTransfer.types.includes('Files')) event.preventDefault() }}
+          onDrop={event => {
+            if (!event.dataTransfer.files.length) return
+            event.preventDefault()
+            if (!locked && !busy) onFiles(Array.from(event.dataTransfer.files))
+          }}
           onSubmit={event => {
             event.preventDefault()
             if (busy) onStop()
             else if (!locked) send()
           }}
         >
+          <input className="sr-only" ref={fileInput} type="file" multiple accept={ATTACHMENT_ACCEPT} tabIndex={-1} aria-label="选择附件文件"
+            onChange={event => { if (event.target.files) onFiles(Array.from(event.target.files)); event.target.value = '' }}/>
+          <AttachmentCards drafts={attachmentDrafts} onRemove={onRemoveAttachment} onReplace={onReplaceAttachment} onError={onAttachmentError}/>
           <label className="sr-only" htmlFor="ws-input">
             继续提问
           </label>
@@ -237,34 +301,99 @@ export function ChatThread({
             id="ws-input"
             ref={input}
             rows={1}
-            value={value}
-            onChange={event => setValue(event.target.value)}
+            value={draft}
+            onChange={event => onDraftChange(event.target.value)}
+            onPaste={event => {
+              const files = Array.from(event.clipboardData.files)
+              if (files.length) { event.preventDefault(); if (!locked && !busy) onFiles(files); return }
+              const text = event.clipboardData.getData('text/plain')
+              if (text.length > LONG_TEXT) {
+                event.preventDefault()
+                onFiles([textFile(text)])
+                onAttachmentError('长文本已转为附件，可点击卡片查看和编辑')
+              }
+            }}
             onKeyDown={event => {
               if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault()
                 if (!busy && !locked) send()
               }
             }}
-            placeholder={locked ? '正在准备新版本…' : busy ? '正在回答…' : '继续问，或换一个问题…'}
+            placeholder={locked ? '正在准备新版本…' : busy ? '正在回答…' : '发消息或输入问题…'}
             autoComplete="off"
           />
-          {busy ? (
-            <button className="chat-send" type="button" onClick={onStop} aria-label="停止生成">
-              <span className="chat-send-stop" aria-hidden="true" />
-            </button>
-          ) : (
+          <div className="chat-tools">
             <button
-              className="chat-send"
-              type="submit"
-              disabled={!value.trim() || locked}
-              aria-label="发送"
+              className="chat-attach"
+              type="button"
+              onClick={() => fileInput.current?.click()}
+              disabled={busy || locked}
+              aria-label="添加附件"
+              title="添加附件"
             >
-              ↑
+              <IconPlus />
             </button>
-          )}
+
+            {busy ? (
+              <button className="chat-send" type="button" onClick={onStop} aria-label="停止生成">
+                <span className="chat-send-stop" aria-hidden="true" />
+              </button>
+            ) : (
+              <button
+                className="chat-send"
+                type="submit"
+                disabled={(!draft.trim() && !attachmentDrafts.length) || !attachmentsReady || locked}
+                aria-label="发送"
+              >
+                <IconArrowUp />
+              </button>
+            )}
+          </div>
         </form>
-        <p className="chat-hint">回答仅供参考，请以主管部门发布的原文为准</p>
+        <p className="chat-disclaimer">回答仅供参考，请以主管部门发布的原文为准</p>
       </div>
     </section>
+  )
+}
+
+const ICON = {
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.7,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+} as const
+
+function IconPanel() {
+  return (
+    <svg viewBox="0 0 24 24" width="17" height="17" {...ICON} aria-hidden="true">
+      <rect x="3" y="4" width="18" height="16" rx="4.5" />
+      <path d="M9.4 4v16" />
+    </svg>
+  )
+}
+
+function IconPlus() {
+  return (
+    <svg viewBox="0 0 24 24" width="17" height="17" {...ICON} aria-hidden="true">
+      <path d="M12 5.5v13M5.5 12h13" />
+    </svg>
+  )
+}
+
+/** 实心箭头上指：发送键是圆的，里面放描边线条会显得空 */
+function IconArrowUp() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+      <path d="M12 3.6 20.6 20a.6.6 0 0 1-.83.79L12 16.7l-7.77 4.09A.6.6 0 0 1 3.4 20Z" />
+    </svg>
+  )
+}
+
+function IconDown() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" {...ICON} aria-hidden="true">
+      <path d="M12 5v14M5.5 12.5 12 19l6.5-6.5" />
+    </svg>
   )
 }

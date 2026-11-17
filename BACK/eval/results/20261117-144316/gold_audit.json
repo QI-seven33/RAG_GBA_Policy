@@ -1,0 +1,980 @@
+{
+  "Y001A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_002_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y001B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_002_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y002A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_003_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y002B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_003_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y003A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_004_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y003B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_004_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y004A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_007_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y004B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_007_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y005A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_009_17"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y005B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_009_17"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y006A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_010_26"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y006B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_010_26"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y007A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_012_15"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y007B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_012_15"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y008A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_013_65"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y008B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_013_65"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y009A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_014_13"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y009B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_014_13"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y010A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_016_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y010B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_016_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y011A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_017_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y011B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_017_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y012A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_018_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y012B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_018_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y013A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_019_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y013B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_019_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y014A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_020_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y014B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_020_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y015A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_021_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y015B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_021_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y016A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_022_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y016B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_022_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y017A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_023_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y017B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_023_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y018A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_024_27"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y018B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_024_27"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y019A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_025_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y019B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_025_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y020A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y020B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y021A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_027_5"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y021B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_027_5"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y022A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_028_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y022B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_028_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y023A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_029_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y023B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_029_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y024A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_030_33"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y024B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_030_33"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y025A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_031_30"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y025B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_031_30"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y026A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_032_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y026B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_032_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y027A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_033_12"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y027B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_033_12"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y028A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_034_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y028B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_034_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y029A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_036_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y029B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_036_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y030A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_037_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y030B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_037_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y031A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_038_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y031B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_038_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y032A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_039_1"
+      ],
+      [
+        "gba_youth_employment_20261116_039_2"
+      ],
+      [
+        "gba_youth_employment_20261116_039_3"
+      ],
+      [
+        "gba_youth_employment_20261116_039_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y032B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_039_1"
+      ],
+      [
+        "gba_youth_employment_20261116_039_2"
+      ],
+      [
+        "gba_youth_employment_20261116_039_3"
+      ],
+      [
+        "gba_youth_employment_20261116_039_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y033A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_040_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y033B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_040_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y034A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_041_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y034B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_041_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y035A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_042_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y035B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_042_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y036A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_043_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y036B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_043_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y037A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_044_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y037B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_044_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y038A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_046_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y038B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_046_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y039A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_048_11"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y039B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_048_11"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y040A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_049_17"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y040B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_049_17"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y041A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_050_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y041B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_050_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y042A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_051_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y042B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_051_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y043A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_052_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y043B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_052_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y044A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_053_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y044B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_053_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y045A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_054_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y045B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_054_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y046A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_056_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y046B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_056_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y047A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_059_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y047B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_059_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y048A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_061_7"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y048B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_061_7"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y049A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_063_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y049B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_063_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y050A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_064_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y050B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_064_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y051A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_067_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y051B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_067_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y052A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_069_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y052B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_069_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y053A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_071_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y053B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_071_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y054A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_073_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y054B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_073_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y055A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_075_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y055B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_075_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y056A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_076_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y056B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_076_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y057A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_077_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y057B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_077_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y058A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_079_15"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y058B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_079_15"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y059A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_083_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y059B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_083_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y060A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_084_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "Y060B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gba_youth_employment_20261116_084_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  }
+}

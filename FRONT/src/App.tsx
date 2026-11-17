@@ -17,7 +17,7 @@ export default function App() {
     window.scrollTo(0, 0)
     const titles: Record<string, string> = {
       '/': 'Explore — 一湾，十一城',
-      '/chat': '政策问答 — Explore',
+      '/chat': '青年就业政策问答 — Explore',
       '/policies': '政策库 — Explore',
       '/me': '我的 — Explore',
     }
@@ -34,7 +34,7 @@ export default function App() {
         lead="问答回答的每一条依据，将来都能在这里顺着城市、发文机关和有效期找回去，而不只是一张检索结果列表。"
         items={[
           '按十一城浏览已入库政策，标出发文字号与现行状态',
-          '按人才类型、学历层次、补贴事项筛选条款',
+          '按就业阶段、申请主体、补贴事项筛选条款',
           '从回答里的依据直接跳到对应条款原文',
         ]}
       />

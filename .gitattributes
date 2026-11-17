@@ -3,3 +3,10 @@
 # Preserve byte-exact learning archives used by manifest.json.
 BACK/docs/learning/originals/** -text
 BACK/docs/learning/empty-project-pyproject.toml.txt -text
+
+# Keep the verified policy corpus and evaluation hashes stable across checkouts.
+BACK/data/raw/*.txt text eol=lf
+BACK/data/metadata.json text eol=lf
+BACK/data/corpus_manifest.json text eol=lf
+BACK/eval/eval_queries.json text eol=lf
+BACK/eval/legacy/** -text

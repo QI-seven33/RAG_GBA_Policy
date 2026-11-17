@@ -31,6 +31,7 @@ coverage/
 pg_storage/
 qdrant_storage/
 backups/
+BACK/storage/
 
 # Local credentials and operating-system files
 *.pem
@@ -39,3 +40,10 @@ backups/
 .pypirc
 .DS_Store
 Thumbs.db
+
+# 评测派生缓存：查询Embedding与索引快照都是可再生成的中间产物，
+# 单份 2~4MB、六个实验目录合计约 36MB，不进 git 历史。
+# 指标报告（report.md / summary.json / manifest.json / gold_audit.json / per_query.csv）
+# 与逐题明细 per_query.jsonl 仍然纳入版本管理。
+BACK/eval/results/**/query_vectors.json
+BACK/eval/results/**/index_payload_snapshot.json

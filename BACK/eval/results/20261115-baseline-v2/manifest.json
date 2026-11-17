@@ -1,0 +1,40 @@
+{
+  "started_at": "2026-11-15T12:22:38.975816+00:00",
+  "collection": "gba_policies",
+  "point_count": 2057,
+  "document_count": 100,
+  "dataset_sha256": "b167b2caf723f3f637cecb021862209625fbb9a4815d45c83ce6b779a38b858d",
+  "payload_snapshot_sha256": "2b36853afc1f46392642d52a47dc5b5042bc096879ff180d5437c0b576da95eb",
+  "rag_code_sha256": "e69a8edf9ca2258ff25d5c1932498e7337c68ece2282a9748e4e1b85ea53809d",
+  "ingest_code_sha256": "6cc03fb34414e10d315cac21ecfcc863186d2336f7dd38303ab00964ae56eed7",
+  "runner_sha256": "a3b5a2b7a02fecd1383f0597f71e85e058d04ef71b6541ea3c73f15ca8ee2848",
+  "embedding_model": "qwen3.7-text-embedding-flash",
+  "embedding_dimension": 1024,
+  "top_k": 3,
+  "hybrid_prefetch_per_route": 9,
+  "profiles": {
+    "dense": {
+      "mode": "dense",
+      "threshold": -1.0
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "threshold": null
+    },
+    "dense_default": {
+      "mode": "dense",
+      "threshold": 0.5
+    }
+  },
+  "package_versions": {
+    "qdrant-client": "1.19.1",
+    "fastembed": "0.9.0",
+    "openai": "3.36.1",
+    "jieba": "0.42.1"
+  },
+  "annotation_status": "provisional_requires_independent_review",
+  "python": "3.13.13 (tags/v3.13.13:01104ce, Apr  7 2026, 19:25:48) [MSC v.1944 64 bit (AMD64)]",
+  "validated_only": false,
+  "index_changed_during_run": false,
+  "finished_at": "2026-11-15T12:22:49.268887+00:00"
+}

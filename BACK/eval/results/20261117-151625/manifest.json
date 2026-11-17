@@ -1,0 +1,43 @@
+{
+  "started_at": "2026-11-17T07:16:32.210741+00:00",
+  "collection": "gba_policies",
+  "corpus_id": "gba_youth_employment_20261116_v1",
+  "dataset_version": "youth-employment-20261116-v1",
+  "point_count": 1298,
+  "document_count": 100,
+  "dataset_sha256": "5f9b30653c25fd521e6fdde9c3fc07dc4f88960c4679b144f4a1116510c80330",
+  "payload_snapshot_sha256": "597c473e3afb8b3d58e498fc26884fddc5b2e566567cf58784168c7afda8cee9",
+  "rag_code_sha256": "6e8ce00614d915239c4f0af875e8a6a4c31a960717a0312649ae97c2f160ab90",
+  "ingest_code_sha256": "132bf76ee66837159f4e9b6762ff1d292b0bb1218a36a174e4737382cc8d273c",
+  "runner_sha256": "2a27cee1dc0ee99f847507fc2400e9b4f7b09b28c5922ad92e9931fb75bb26ef",
+  "embedding_model": "qwen3.7-text-embedding-flash",
+  "embedding_dimension": 1024,
+  "top_k": 3,
+  "hybrid_prefetch_per_route": 9,
+  "profiles": {
+    "dense": {
+      "mode": "dense",
+      "threshold": -1.0
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "threshold": null
+    },
+    "dense_default": {
+      "mode": "dense",
+      "threshold": 0.5
+    }
+  },
+  "package_versions": {
+    "qdrant-client": "1.19.1",
+    "fastembed": "0.9.0",
+    "openai": "3.36.1",
+    "jieba": "0.42.1"
+  },
+  "annotation_status": "依据官方原文编写的模拟咨询；引文已自动校验，尚未经独立专家复核，未运行真实检索评分",
+  "python": "3.13.13 (tags/v3.13.13:01104ce, Apr  7 2026, 19:25:48) [MSC v.1944 64 bit (AMD64)]",
+  "validated_only": false,
+  "embedding_cache_sha256": "b7c8f626febe8b1c321cc21fc872167ba9dc8cb5975f540d80ecc73a17dc5a4e",
+  "index_changed_during_run": false,
+  "finished_at": "2026-11-17T07:16:39.890941+00:00"
+}

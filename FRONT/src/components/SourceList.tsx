@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import type { ChatSource, EvidenceStatus } from '../lib/chat'
 
 const PREVIEW = 3
@@ -8,6 +8,7 @@ type Group = {
   title: string
   href: string
   meta: string
+  quote: string
   sections: string[]
 }
 
@@ -17,6 +18,9 @@ type Group = {
  *
  * 同一份文件的多个条款按文件合并，标题只出现一次，条款列在下面——
  * 否则检索命中三个片段就会把同一个文件名重复印三遍。
+ *
+ * 样式做成一行行外链：链接图标 + 文件名 + 一行章节。它指向的是原文，
+ * 所以给的是链接图标和蓝色，而不是一叠文件袋。
  */
 export function SourceList({
   sources,
@@ -26,29 +30,31 @@ export function SourceList({
   evidence: EvidenceStatus | null
 }) {
   const [expanded, setExpanded] = useState(false)
+  const listId = useId()
 
   const groups = groupSources(sources)
 
   if (!groups.length) {
     return evidence === 'empty' ? (
-      <p className="refs-empty">这一轮没有检索到政策原文，回答缺少可核对的依据。</p>
+      <p className="refs-empty">这一轮没有检索到参考来源，请结合原始资料核对回答。</p>
     ) : null
   }
 
   const visible = expanded ? groups : groups.slice(0, PREVIEW)
-  const rest = groups.length - visible.length
+  const rest = groups.length - PREVIEW
 
   return (
     <div className="refs">
-      <div className="refs-head">
-        <span className="label">依据 · Sources</span>
-        <span className="refs-count num">{groups.length}</span>
-      </div>
+      {/* 原“政策依据”专用于政策检索；改成中性文案，也适合天气等联网查询。 */}
+      <p className="refs-label">参考来源</p>
 
-      <ol className="refs-list">
-        {visible.map((group, index) => (
-          <li className="ref" key={group.key}>
-            <span className="ref-index num">{String(index + 1).padStart(2, '0')}</span>
+      <ol className="refs-list" id={listId}>
+        {visible.map(group => (
+          <li className="ref" key={group.key} data-link={Boolean(group.href)}>
+            {/* 有地址才给链接图标；没有地址的来源留一个同宽的位，标题仍然对齐 */}
+            <span className="ref-icon" aria-hidden="true">
+              {group.href && <IconLink />}
+            </span>
             <div className="ref-body">
               {group.href ? (
                 <a className="ref-title" href={group.href} target="_blank" rel="noreferrer noopener">
@@ -57,20 +63,30 @@ export function SourceList({
               ) : (
                 <span className="ref-title">{group.title}</span>
               )}
-              {group.meta && <p className="ref-meta">{group.meta}</p>}
-              {group.sections.map(section => (
-                <p className="ref-section" key={section}>
-                  {section}
-                </p>
-              ))}
+              <p className="ref-meta">
+                {group.quote ? (
+                  <span className="ref-quote" title={group.quote}>
+                    {group.quote}
+                  </span>
+                ) : (
+                  group.meta
+                )}
+              </p>
             </div>
           </li>
         ))}
       </ol>
 
       {rest > 0 && (
-        <button className="refs-more" type="button" onClick={() => setExpanded(true)}>
-          还有 {rest} 份文件
+        <button
+          className="refs-more"
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={listId}
+          onClick={() => setExpanded(value => !value)}
+        >
+          {expanded ? '收起文件' : `还有 ${rest} 份文件`}
+          <IconChevron />
         </button>
       )}
     </div>
@@ -106,6 +122,7 @@ function groupSources(sources: ChatSource[]): Group[] {
       title,
       href,
       meta: [source.city, source.policy_no, source.status].filter(Boolean).join(' · '),
+      quote: showSection ? section : '',
       sections: showSection ? [section] : [],
     })
   }
@@ -121,4 +138,30 @@ function httpUrl(url: string): string {
 function fileName(path: string): string {
   const name = path.split(/[\\/]/).pop() ?? ''
   return name.replace(/\.(txt|md|pdf|docx?)$/i, '') || '未命名文件'
+}
+
+const ICON = {
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.6,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+} as const
+
+function IconLink() {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" {...ICON} aria-hidden="true">
+      <path d="M10.6 13.4a4.2 4.2 0 0 0 6 0l2.6-2.6a4.2 4.2 0 0 0-6-6l-1 1" />
+      <path d="M13.4 10.6a4.2 4.2 0 0 0-6 0l-2.6 2.6a4.2 4.2 0 0 0 6 6l1-1" />
+    </svg>
+  )
+}
+
+/** 展开更多依据：一个向下的折角，比给整行铺一块灰底安静 */
+function IconChevron() {
+  return (
+    <svg viewBox="0 0 24 24" width="13" height="13" {...ICON} aria-hidden="true">
+      <path d="m6 9.5 6 6 6-6" />
+    </svg>
+  )
 }

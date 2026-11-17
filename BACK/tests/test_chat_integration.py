@@ -30,7 +30,7 @@ def test_chat_postgres_branches_history_archive_and_delete(monkeypatch):
         thread = "test_" + uuid4().hex
         await service.init_agent_service()
         try:
-            events = [event async for event in service.chat_stream("广州人才入户条件", thread, "default_chat")]
+            events = [event async for event in service.chat_stream("广州青年就业见习补贴条件", thread, "default_chat")]
             assert "".join(event["content"] for event in events if event["type"] == "text") == "测试回复"
             history = await service.get_conversation_messages_paginated(thread, limit=1)
             assert history["total"] == 2
@@ -39,7 +39,7 @@ def test_chat_postgres_branches_history_archive_and_delete(monkeypatch):
             all_messages = await service.get_messages_from_thread(thread)
             user, assistant = all_messages
 
-            branch = await service.create_version_branch(thread, user["messageId"], "深圳入户条件", "edit")
+            branch = await service.create_version_branch(thread, user["messageId"], "深圳高校毕业生就业补贴条件", "edit")
             branch_events = [event async for event in service.chat_stream(
                 branch["query"], branch["thread_id"], "default_chat",
                 human_version_group_id=branch["human_version_group_id"],
@@ -49,15 +49,15 @@ def test_chat_postgres_branches_history_archive_and_delete(monkeypatch):
             )]
             assert branch_events
             edited = await service.get_conversation_messages_paginated(thread)
-            assert edited["messages"][0]["text"] == "深圳入户条件"
+            assert edited["messages"][0]["text"] == "深圳高校毕业生就业补贴条件"
             assert edited["messages"][0]["versionNum"] == 1
             versions = await service.get_message_versions(thread)
             assert [v["branch_num"] for v in versions[branch["version_group_id"]]] == [0, 1]
             await service.switch_active_version(thread, branch["version_group_id"], 0)
-            assert (await service.get_conversation_messages_paginated(thread))["messages"][0]["text"] == "广州人才入户条件"
+            assert (await service.get_conversation_messages_paginated(thread))["messages"][0]["text"] == "广州青年就业见习补贴条件"
 
             regenerated = await service.create_version_branch(thread, assistant["messageId"], None, "regenerate")
-            assert regenerated["query"] == "广州人才入户条件"
+            assert regenerated["query"] == "广州青年就业见习补贴条件"
             assert regenerated["assistant_version_num"] == 1
             assert regenerated["human_version_num"] == 0
 

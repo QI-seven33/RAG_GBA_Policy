@@ -19,3 +19,20 @@ EMBEDDING_DIM = int(os.getenv("EMBEDDING_DIM", "1024"))
 ENABLE_WEB_SEARCH = os.getenv("ENABLE_WEB_SEARCH", "false").lower() == "true"
 COMPACT_TRIGGER_TOKENS = int(os.getenv("COMPACT_TRIGGER_TOKENS", "600000"))
 CORS_ORIGINS = [item.strip() for item in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if item.strip()]
+
+# 本地附件存储与限制；目录不通过 StaticFiles 暴露。
+ATTACHMENT_DIR = Path(os.getenv("ATTACHMENT_DIR", str(BACK_DIR / "storage" / "attachments"))).resolve()
+ATTACHMENT_MAX_BYTES = int(os.getenv("ATTACHMENT_MAX_MB", "20")) * 1024 * 1024
+
+# 2026-11-13：DeepSeek 原生文档输入；关闭后仍可使用旧的本地分页读取工具。
+DEEPSEEK_NATIVE_DOCUMENTS = os.getenv("DEEPSEEK_NATIVE_DOCUMENTS", "true").lower() == "true"
+DEEPSEEK_DOCUMENT_PURPOSE = os.getenv("DEEPSEEK_DOCUMENT_PURPOSE", "rich_layout_recognition")
+if DEEPSEEK_DOCUMENT_PURPOSE not in {"text_recognition", "rich_layout_recognition"}:
+    raise ValueError("DEEPSEEK_DOCUMENT_PURPOSE 只能是 text_recognition 或 rich_layout_recognition")
+
+
+def native_documents_enabled():
+    # 官方文档输入目前只支持 Flash；Pro 等模型继续走本地工具，避免发送不支持的块。
+    return DEEPSEEK_NATIVE_DOCUMENTS and DEEPSEEK_MODEL in {
+        "deepseek-flash", "deepseek-v4-flash", "deepseek-v4-flash-vision-exp"
+    }

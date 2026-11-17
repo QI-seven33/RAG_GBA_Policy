@@ -62,8 +62,8 @@ export function Header({ onOpenChat }: { onOpenChat: () => void }) {
       <nav className="nav" aria-label="首页导航">
         <a href="#cities">城市</a>
         <a href="#index">十一城</a>
-        <a href="#shape">构成</a>
-        <a href="#/chat">政策问答</a>
+        <a href="#shape">就业事项</a>
+        <a href="#/chat">就业问答</a>
         <button className="pill pill-solid head-cta" onClick={onOpenChat} type="button">
           <span className="pill-icon" aria-hidden="true">↗</span>
           开始对话

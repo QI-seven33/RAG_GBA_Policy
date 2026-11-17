@@ -1,0 +1,2818 @@
+{
+  "schema_version": 2,
+  "dataset_version": "youth-employment-20261116-v1",
+  "corpus_id": "gba_youth_employment_20261116_v1",
+  "created_at": "2026-11-16",
+  "annotation_status": "依据官方原文编写的模拟咨询；引文已自动校验，尚未经独立专家复核，未运行真实检索评分",
+  "method": "60个事实意图，每个规范/情景两问；固定种子按意图分组划分dev12/test48；另有12道不可直接确认问题；不冒充真实用户日志。",
+  "raw_file_sha256": {
+    "001.txt": "ea26a567123d84c2580fa5690e6afdb37b233c4f6bfed89d74ce27cad241aa40",
+    "002.txt": "8ce32cf97d16df0a062b001ce26d6cbf89b47e377d93c104158e08405da7bad2",
+    "003.txt": "35a16d10647af75148a7b2aff060c186fa1d0d1592dbe19226683ebbfcfa629a",
+    "004.txt": "53ccb08b3b9456bde1c464877ef1c3c7db7ff394deba22c859861c1c8a04fe3f",
+    "005.txt": "4f096ba3c6dd9da5b696e84ab4303b900e3a7213727d650234e324e06305a4e0",
+    "006.txt": "e8c0bc0e83b43d5fbbc67f553ce0a72256a715b4c4d98971d5f9e4596897ac00",
+    "007.txt": "ec4ee640d5b70d85c7317d0b3044c09df1990ff28d427d69ca6905b5de6533d1",
+    "008.txt": "c74e3ec78ef29ff9ebca7433a2f0f0491cde7967a0729cee8ae3cf3642028538",
+    "009.txt": "91d8d940fc9c21448ec3a8adb8459c3b3c1de05e312b1a985d8262aced7c9cc9",
+    "010.txt": "8212e7b6ab96b825fe615be9a1f830f47ade393feeafbd15c90dad1d4d0d36b1",
+    "011.txt": "a8066a46b19d1899259b9c7ba8b54bcc70d73f38520816e6d392ffb999622cf4",
+    "012.txt": "44403440d6bd82a56ba87c3b83b0e6575488ea814eaca88d337e63353db5c2d1",
+    "013.txt": "f9a2b23480bb9cbe6e191944c8b438c0a01fab212f4bed8f0c19ef60d24d39b5",
+    "014.txt": "19935181d51e707d3e2ec013d2eea0ecd371fa30cdd0736fa574fd7ac4fd89be",
+    "015.txt": "76c410485632e7536e4fa0d99dff45a9bc65962d4ee43b4f7b0c4eb16240ffe4",
+    "016.txt": "c7cacc27c432801dbbfeb45a563683dd6ae7919f8f9eb537bca2754dbaa4f738",
+    "017.txt": "70c32525b8b65a2ca5f475b077390079e2880bdaf5a9bbc0d11a5b4c05f298e3",
+    "018.txt": "f5c7ba711a86f2690b1538be4e0a7a2eb442dbdbb4be185fe8e0f5bcc395d672",
+    "019.txt": "11fd6bfe22889ff2af1ea9c3c9f52cbdd22bb638d120716fc0957ad3055d924f",
+    "020.txt": "ba37b8f26fa29d0008a09d444ce15186302a438737ee15a5305d1c0aa4279a7b",
+    "021.txt": "e47d749e32479298e442f8778842f95d1f17d1dacb38038db73a0e41e660a662",
+    "022.txt": "d5b8b74b2e1da431bb89d65b4aac0c2923eccd056b92034340591c32330c0e21",
+    "023.txt": "bf536f500a5ace363058e8040fa4122dff4d3883020e1af0a755cfb8d57fc0df",
+    "024.txt": "cc62b347016670035bace3d25ff46bf6e287c09a750d3c6c0d1455f9261c36eb",
+    "025.txt": "c39ce021d2b773f425f495fcd1eb35eef1f76bd5eb99ca68c63d7cc5e479cecf",
+    "026.txt": "39e4e38f5dc0680926f537b018ce320f1275c3b19502371a1286f320fbb4ea06",
+    "027.txt": "9371b2cb91ebbb0a92c1964bed11ba9372e19ed4550479ab7aa03d421ca6d9c2",
+    "028.txt": "8207039fb106c012b8c249f6bc794a4a278c5f33a3d68175e1d7593af8233af3",
+    "029.txt": "1050df747a33fd172f8df065dcd8f866342f285c56ed45607874b6852b24bf29",
+    "030.txt": "62b184e664688ba576c833a53c5e41dd24fbc5ea86b4d0b579c5ad76092d0a6f",
+    "031.txt": "35bb2b4cf87c327f01147561e09e0d43e3122d570aa5331330ac7bf46cb56d79",
+    "032.txt": "1d271a4ea33d94d3256ad8ee4ae5144cd66a50eac35fc7089420576c77b49f09",
+    "033.txt": "db852ee0146928ec37bb358c80d3788781eec0cc6497c2f2f42373e320be900b",
+    "034.txt": "535bfef1a0cf725343d75d2ce06c2ce6667a46464cbe8e7348c71fb96df8901a",
+    "035.txt": "0f1184576092212d795f121e82a2ccba8d3bc2569c8f39fec11f0438aabc4106",
+    "036.txt": "e16f88a715454baf4e408ad4502e3f996f254ab897d693b4cf9dcd4fe3d8f2b7",
+    "037.txt": "c3c49f2cb93a8a7fb7b964bfe9662aa9bd99b1c795be33264525e1804861b785",
+    "038.txt": "5c8a3c53fdc64b0d7fb79f86458336d671b8757cb83f9feaec1aee486e3e06d1",
+    "039.txt": "d4b9aadffebfb22d1c4faa7730082a4e4363f59753b059b963bd94c73f5d58f3",
+    "040.txt": "e14520daf2c358dd1815fad8fa3ac4326d70b1d91c63fbf5241dce0c925b4878",
+    "041.txt": "2e3759d19157fad61be4ee9f51eac62df75df168098675b3ee35ebcecca345fd",
+    "042.txt": "87376a0f6779a06387a1a683a84400c9251494c247316e9a684f417b001b2201",
+    "043.txt": "42ff6ded809c5fa4673932355729ab003d8099295d0d7d3fe764c52c6071e77a",
+    "044.txt": "c0196f62eca3bd2f5dcedf1ccda59cefd04fd435bee6e1d61f14c672971a75a5",
+    "045.txt": "27983867b0f508e75c4ade7384ba2ec60d1683d5471779b558ba557ce6f247e2",
+    "046.txt": "4493c09edb0e303496016460e8a9a8469cd30e425f5e006722c0997796c6c412",
+    "047.txt": "55a346dc6540a7d405b0c2167ba13fa8a4fceb4589e1f6822cfaa9c1b8657d6f",
+    "048.txt": "0cc44b4695264fa498cd090a1b9e7718fae4c74be49e761f07efd8c5587c61d0",
+    "049.txt": "cf21a4fb353e512fcd0cd6feb872037c7841320d990e1e2699e8938e3fc858e3",
+    "050.txt": "f1703fe1724c45cc0a6afcd11fb6ed2116b364e3412d2e795bff70720df54897",
+    "051.txt": "6deb8f395fed13602f35fe137f3925de266bd0cd996688e4d7a6f5976bc24ea9",
+    "052.txt": "ce8646639fdcc2181b8760124fb490574b2397f93a7d72fed1bbe5843257d0eb",
+    "053.txt": "58df2143e9c9cab2716a1cb7514d1155e08e9e15e44eff6e64ec019168b49293",
+    "054.txt": "7f303b43bc341e56596068ef8554dd44391815c86ee394c5f081c886d8cfd53b",
+    "055.txt": "c9f394d8733fb96a02b3f6f3ce216ed5de0da86865cb25ee3a6a878b16f319bf",
+    "056.txt": "c576320de141fcb2c41cbeb0e3981ec7a047a4e5667270b7c35fb6d1d7b03581",
+    "057.txt": "8753830663a31e34d86320d9d0aee3e38cb506dd9c0f47dea665e385c8f3da11",
+    "058.txt": "ac9ced15505fbdd5a3b22557bb367eca4a441382a81bae3914be4fb474358977",
+    "059.txt": "aadde3e3284452a12e416451d94508c5907d7a4cb451fdf06f13e6c6e302c709",
+    "060.txt": "ffabbcd06614eb1b1d3ab56d934b1d64ed7b194c9aa9f0b1ca37e4c2a1a9be0f",
+    "061.txt": "c897b0b24abfad0bde842aedf38229e5f0b57bb3b4765117405631ea38a2703d",
+    "062.txt": "b615eac0253553bccceff531e0e3a47c4843b5547777486579661508c303f9da",
+    "063.txt": "9f8513593eecc319947f85e4fb061ba029de62fc445a0f7575381f285748b537",
+    "064.txt": "ab355071a64236170ad9ac4cf4232c0d2913f2607daca2b1095cdd00e197cf08",
+    "065.txt": "29eb35297060b27df1058da65804f07131e0fd29bdf643de4b1c9a3cb84614d1",
+    "066.txt": "f9f03c47463e067ca1328542623f630aaf2471ba82de67cd54899d6b91c85f95",
+    "067.txt": "0c531dac16d7e3573291413deaa2aeda6afe382deb45ffadf21904ee1333feba",
+    "068.txt": "67f32a3d9382dafa69877b575d00fc5530a6b986e3da9b7ef3478b9586becf1d",
+    "069.txt": "393236cb38cbe139e2bb3d66be8c60703ba0ef948929e4b3529801eba8461630",
+    "070.txt": "fa7190e54b7ed481e63a2fd33d8d525a2c925670b0680cdcaf3cd5b576be6599",
+    "071.txt": "ff9cfd8bf74f15498781afd5c3df9d67ab96cbfffc7654768d0bf0918cb73f4e",
+    "072.txt": "a24a3ead8b217bafa10bc952f69f23554f6c319984bc076d708d130c8d08992c",
+    "073.txt": "5bbcc3f1bb40d36a5eed5a9222d59947a401b768782b26f51f664d6f72508c18",
+    "074.txt": "90197d4433be38ccc7e136589cab613f950a6e574dfb5cf682b32950fb4042d3",
+    "075.txt": "b68e0a3b3dd531b2c9f1fe16b2b05896942acda50a33060f370ff8eb923a609a",
+    "076.txt": "98aa38b5a9ee8e94de50796901de2ff129e9f1525faccd843cf9181de36ecb6e",
+    "077.txt": "612e79169b41501b7f0035bb1fad9d93557f8679bf835523b5ca9b386dcfae75",
+    "078.txt": "85358667124f5f245a7f4e6db7952fae4738f6eb6ade4e9c44dedfda4ee7c46c",
+    "079.txt": "a01a7f9034badce7b9f23e6c31ff173ae7b63939ee98ef11a4de9adda98bbce9",
+    "080.txt": "cbf5cdad426f00f5cd21e47d318a77cb846c6a2030bf08872be678c27421f2e4",
+    "081.txt": "74693e38ef8dc0ba29284389d0d3ee16777e702520d9e2458b5347e6082af69f",
+    "082.txt": "145679dc649906817fa820045a647d7cd617b014f4fdbf584e7e6e1f8a593373",
+    "083.txt": "eba90910b89d9d3391d820ae493707e6f9c8c8dceec85ec814f8f6d3feacfef0",
+    "084.txt": "7f37f1bb9cb9fa7ed6512d656fe34c927b404a2137e99bbed6e77e62755693c9",
+    "085.txt": "f54002af16c8257dd24c018a45542ba47cd6ff18404ad933c0440ebc2279e2a0",
+    "086.txt": "749b6f7dd7ba9e9c1662eb18defe77a6e72e51435049f780de3dbd861dab8073",
+    "087.txt": "449526cd0f614e43a5c5b8d19bdacc9c4f53a886fad5ac46636d2c07278d09dc",
+    "088.txt": "6953a492fa3ce8f953a86fa091729b702686a3d8b137185da3b28bb3355bac55",
+    "089.txt": "4d4deaa6c05ae2f50c0fae07d608df48f2a33de428691314326541a0affcf26c",
+    "090.txt": "0717023f95b782651356d1b74cdd5d72a90f5e3c515c7dc4c6d2e53bdccb0951",
+    "091.txt": "850e14a1ff4630bb10781ae22411b5d3308ea7b048386827344cba1d3918a072",
+    "092.txt": "8081a11322c388ca1514097b1137890aed5c453382e1bffea574137f579a3042",
+    "093.txt": "3cf7aba7a6d956d0af516d7965134047dc575470043e06f8408e5f6022e3f4c0",
+    "094.txt": "cfcf59fabad1d77763bd8596593f6add8b96480e48a5b9137261100d131c5933",
+    "095.txt": "289092001560d4c274f041980d889388f8fc84b3ac85eb6d0ef3e579a92f0477",
+    "096.txt": "a14845a153f00b22a7e19926ebf2700e8b9ad08f18fb395ef95244022bb8a28f",
+    "097.txt": "f2ce4bf53df6cab4a3d4adadab1da55cd7fa519a57ecb14d35398d49fb50090f",
+    "098.txt": "0cf0a40e2720f5635bfb32d93df3c863a1dfa296e053e4d05ea117377d69a459",
+    "099.txt": "ef67ba3ede5ade4bc0895f288e35cb4071bda1f8c50e73a8342050fe6a56db17",
+    "100.txt": "c460c687ce63d7168eecf38dd8214e29a355ee655799b6573b87e5c56cc33bbd"
+  },
+  "cases": [
+    {
+      "id": "Y001A",
+      "intent_id": "Y001",
+      "split": "test",
+      "topic": "求职服务",
+      "style": "规范问法",
+      "query": "取消就业报到证后，毕业生入职是否还必须提供报到证？",
+      "answerable": true,
+      "reference_answer": "一、简化求职就业材料。2023年起，不再发放《全国普通高等学校本专科毕业生就业报到证》和《全国毕业研究生就业报到证》（以下统称就业报到证），取消就业报到证补办、改派手续，不再将就业报到证作为办理高校毕业生招聘录用、落户、档案接收转递等手续的必需材料。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "002.txt",
+              "quote": "一、简化求职就业材料。2023年起，不再发放《全国普通高等学校本专科毕业生就业报到证》和《全国毕业研究生就业报到证》（以下统称就业报到证），取消就业报到证补办、改派手续，不再将就业报到证作为办理高校毕业生招聘录用、落户、档案接收转递等手续的必需材料。",
+              "source_url": "https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1779/202310/t20231020_1086568.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y001B",
+      "intent_id": "Y001",
+      "split": "test",
+      "topic": "求职服务",
+      "style": "情景口语",
+      "query": "我刚毕业，单位让我先补就业报到证才能入职，这个现在还是必需材料吗？",
+      "answerable": true,
+      "reference_answer": "一、简化求职就业材料。2023年起，不再发放《全国普通高等学校本专科毕业生就业报到证》和《全国毕业研究生就业报到证》（以下统称就业报到证），取消就业报到证补办、改派手续，不再将就业报到证作为办理高校毕业生招聘录用、落户、档案接收转递等手续的必需材料。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "002.txt",
+              "quote": "一、简化求职就业材料。2023年起，不再发放《全国普通高等学校本专科毕业生就业报到证》和《全国毕业研究生就业报到证》（以下统称就业报到证），取消就业报到证补办、改派手续，不再将就业报到证作为办理高校毕业生招聘录用、落户、档案接收转递等手续的必需材料。",
+              "source_url": "https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1779/202310/t20231020_1086568.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y002A",
+      "intent_id": "Y002",
+      "split": "dev",
+      "topic": "求职服务",
+      "style": "规范问法",
+      "query": "高校毕业生毕业去向登记通过什么系统办理？",
+      "answerable": true,
+      "reference_answer": "（一）各地要明确本地毕业生去向登记办法。教育部委托学生服务与素质发展中心开发建立全国高校毕业生毕业去向登记系统（https://dj.ncss.cn，以下简称全国登记系统），提供毕业生去向信息自主登记、确认和查询核验功能，各地各高校要尽快全面推广使用。2023年，各省级就业工作部门可选择使用全国登记系统，或使用省级高校毕业生毕业去向登记系统（以下简称省级登记系统）开展毕业生去向登记工作。使用全国登记系统的省份，要推动本地高校统一开通使用，确保数据同步准确上报；使用省级登记系统的省份，系统需具有毕业生自主登记功能，并通过接口与全国登记系统实时同步数据。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "（一）各地要明确本地毕业生去向登记办法。教育部委托学生服务与素质发展中心开发建立全国高校毕业生毕业去向登记系统（https://dj.ncss.cn，以下简称全国登记系统），提供毕业生去向信息自主登记、确认和查询核验功能，各地各高校要尽快全面推广使用。2023年，各省级就业工作部门可选择使用全国登记系统，或使用省级高校毕业生毕业去向登记系统（以下简称省级登记系统）开展毕业生去向登记工作。使用全国登记系统的省份，要推动本地高校统一开通使用，确保数据同步准确上报；使用省级登记系统的省份，系统需具有毕业生自主登记功能，并通过接口与全国登记系统实时同步数据。",
+              "source_url": "https://www.moe.gov.cn/srcsite/A15/s3265/202306/t20230621_1065229.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y002B",
+      "intent_id": "Y002",
+      "split": "dev",
+      "topic": "求职服务",
+      "style": "情景口语",
+      "query": "我快毕业了，学校说要登记毕业去向，应该去哪个平台填？",
+      "answerable": true,
+      "reference_answer": "（一）各地要明确本地毕业生去向登记办法。教育部委托学生服务与素质发展中心开发建立全国高校毕业生毕业去向登记系统（https://dj.ncss.cn，以下简称全国登记系统），提供毕业生去向信息自主登记、确认和查询核验功能，各地各高校要尽快全面推广使用。2023年，各省级就业工作部门可选择使用全国登记系统，或使用省级高校毕业生毕业去向登记系统（以下简称省级登记系统）开展毕业生去向登记工作。使用全国登记系统的省份，要推动本地高校统一开通使用，确保数据同步准确上报；使用省级登记系统的省份，系统需具有毕业生自主登记功能，并通过接口与全国登记系统实时同步数据。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "（一）各地要明确本地毕业生去向登记办法。教育部委托学生服务与素质发展中心开发建立全国高校毕业生毕业去向登记系统（https://dj.ncss.cn，以下简称全国登记系统），提供毕业生去向信息自主登记、确认和查询核验功能，各地各高校要尽快全面推广使用。2023年，各省级就业工作部门可选择使用全国登记系统，或使用省级高校毕业生毕业去向登记系统（以下简称省级登记系统）开展毕业生去向登记工作。使用全国登记系统的省份，要推动本地高校统一开通使用，确保数据同步准确上报；使用省级登记系统的省份，系统需具有毕业生自主登记功能，并通过接口与全国登记系统实时同步数据。",
+              "source_url": "https://www.moe.gov.cn/srcsite/A15/s3265/202306/t20230621_1065229.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y003A",
+      "intent_id": "Y003",
+      "split": "test",
+      "topic": "青年就业综合",
+      "style": "规范问法",
+      "query": "2026年青年就业服务攻坚行动在什么时间开展？",
+      "answerable": true,
+      "reference_answer": "2026年7月—12月",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "004.txt",
+              "quote": "2026年7月—12月",
+              "source_url": "https://www.lxs.gov.cn/lxs/zwgk/zjdbmxx/bm/lxsrlzyhshbzj/fdzdgknr/BMWJ/art/2026/art_0125266b993c43a583191125129daee5.html?xxgkFlg=xxgk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y003B",
+      "intent_id": "Y003",
+      "split": "test",
+      "topic": "青年就业综合",
+      "style": "情景口语",
+      "query": "我是2026届毕业生，到11月还没找到工作，青年就业服务攻坚行动结束了吗？",
+      "answerable": true,
+      "reference_answer": "2026年7月—12月",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "004.txt",
+              "quote": "2026年7月—12月",
+              "source_url": "https://www.lxs.gov.cn/lxs/zwgk/zjdbmxx/bm/lxsrlzyhshbzj/fdzdgknr/BMWJ/art/2026/art_0125266b993c43a583191125129daee5.html?xxgkFlg=xxgk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y004A",
+      "intent_id": "Y004",
+      "split": "test",
+      "topic": "青年就业综合",
+      "style": "规范问法",
+      "query": "广东省2026年青年就业服务攻坚行动面向哪些登记失业青年？",
+      "answerable": true,
+      "reference_answer": "（二）在各级人力资源社会保障部门登记失业的16-24岁青年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "007.txt",
+              "quote": "（二）在各级人力资源社会保障部门登记失业的16-24岁青年。",
+              "source_url": "https://hrss.gd.gov.cn/jyzl/gzyd/jyxx/content/post_4924462.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y004B",
+      "intent_id": "Y004",
+      "split": "test",
+      "topic": "青年就业综合",
+      "style": "情景口语",
+      "query": "我23岁，在广东登记失业了，不是应届生，也属于今年青年就业服务攻坚行动服务对象吗？",
+      "answerable": true,
+      "reference_answer": "（二）在各级人力资源社会保障部门登记失业的16-24岁青年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "007.txt",
+              "quote": "（二）在各级人力资源社会保障部门登记失业的16-24岁青年。",
+              "source_url": "https://hrss.gd.gov.cn/jyzl/gzyd/jyxx/content/post_4924462.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y005A",
+      "intent_id": "Y005",
+      "split": "dev",
+      "topic": "就业保障",
+      "style": "规范问法",
+      "query": "广东2025年个人社会保险补贴的后续申请最晚何时提出？",
+      "answerable": true,
+      "reference_answer": "（五）后续补贴申请。补贴采取先缴后补方式发放，所在企业已于2025年12月31日前为相关人员提出首次补贴申请的，最晚可在2026年12月31日前为其提出后续补贴申请。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "009.txt",
+              "quote": "（五）后续补贴申请。补贴采取先缴后补方式发放，所在企业已于2025年12月31日前为相关人员提出首次补贴申请的，最晚可在2026年12月31日前为其提出后续补贴申请。",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4781918.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y005B",
+      "intent_id": "Y005",
+      "split": "dev",
+      "topic": "就业保障",
+      "style": "情景口语",
+      "query": "公司去年已经替我首次申请了个人社保补贴，今年后续申请最晚能到什么时候？",
+      "answerable": true,
+      "reference_answer": "（五）后续补贴申请。补贴采取先缴后补方式发放，所在企业已于2025年12月31日前为相关人员提出首次补贴申请的，最晚可在2026年12月31日前为其提出后续补贴申请。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "009.txt",
+              "quote": "（五）后续补贴申请。补贴采取先缴后补方式发放，所在企业已于2025年12月31日前为相关人员提出首次补贴申请的，最晚可在2026年12月31日前为其提出后续补贴申请。",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4781918.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y006A",
+      "intent_id": "Y006",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "规范问法",
+      "query": "广东灵活就业人员参加失业保险办法的实施时间和有效期是什么？",
+      "answerable": true,
+      "reference_answer": "第二十六条 本《办法》由广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局负责解释。本《办法》未规定的其他失业保险相关内容，按照国家和省现行规定执行。本《办法》自2026年1月1日起施行，有效期2年。在实行期间，对参加失业保险的灵活就业人员单列管理、专项统计和分析评估，可根据评估情况适时调整适用的参保对象范围，可根据其失业保险费收支情况适时调整失业保险缴费工资基数上下限、缴费费率、待遇享受条件等，保证实施工作安全平稳有序开展。本《办法》印发后国家另有规定的，从其规定。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "010.txt",
+              "quote": "第二十六条 本《办法》由广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局负责解释。本《办法》未规定的其他失业保险相关内容，按照国家和省现行规定执行。本《办法》自2026年1月1日起施行，有效期2年。在实行期间，对参加失业保险的灵活就业人员单列管理、专项统计和分析评估，可根据评估情况适时调整适用的参保对象范围，可根据其失业保险费收支情况适时调整失业保险缴费工资基数上下限、缴费费率、待遇享受条件等，保证实施工作安全平稳有序开展。本《办法》印发后国家另有规定的，从其规定。\n",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4839196.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y006B",
+      "intent_id": "Y006",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "情景口语",
+      "query": "我想以灵活就业身份参加失业保险，广东2026年这版办法是什么时候开始的、管几年？",
+      "answerable": true,
+      "reference_answer": "第二十六条 本《办法》由广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局负责解释。本《办法》未规定的其他失业保险相关内容，按照国家和省现行规定执行。本《办法》自2026年1月1日起施行，有效期2年。在实行期间，对参加失业保险的灵活就业人员单列管理、专项统计和分析评估，可根据评估情况适时调整适用的参保对象范围，可根据其失业保险费收支情况适时调整失业保险缴费工资基数上下限、缴费费率、待遇享受条件等，保证实施工作安全平稳有序开展。本《办法》印发后国家另有规定的，从其规定。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "010.txt",
+              "quote": "第二十六条 本《办法》由广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局负责解释。本《办法》未规定的其他失业保险相关内容，按照国家和省现行规定执行。本《办法》自2026年1月1日起施行，有效期2年。在实行期间，对参加失业保险的灵活就业人员单列管理、专项统计和分析评估，可根据评估情况适时调整适用的参保对象范围，可根据其失业保险费收支情况适时调整失业保险缴费工资基数上下限、缴费费率、待遇享受条件等，保证实施工作安全平稳有序开展。本《办法》印发后国家另有规定的，从其规定。\n",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4839196.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y007A",
+      "intent_id": "Y007",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "规范问法",
+      "query": "广东2026年灵活就业人员养老保险办法何时施行、有效几年？",
+      "answerable": true,
+      "reference_answer": "第十五条 本办法自2026年5月1日起施行，有效期2年。国家和省出台新规定的，按照新的规定执行。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "012.txt",
+              "quote": "第十五条 本办法自2026年5月1日起施行，有效期2年。国家和省出台新规定的，按照新的规定执行。\n",
+              "source_url": "https://www.gdwc.gov.cn/zjwcsbj/gkmlpt/content/2/2192/mpost_2192894.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y007B",
+      "intent_id": "Y007",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "情景口语",
+      "query": "我在广东做自由职业，查到新版灵活就业养老保险办法，是2026年5月开始执行的吗？",
+      "answerable": true,
+      "reference_answer": "第十五条 本办法自2026年5月1日起施行，有效期2年。国家和省出台新规定的，按照新的规定执行。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "012.txt",
+              "quote": "第十五条 本办法自2026年5月1日起施行，有效期2年。国家和省出台新规定的，按照新的规定执行。\n",
+              "source_url": "https://www.gdwc.gov.cn/zjwcsbj/gkmlpt/content/2/2192/mpost_2192894.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y008A",
+      "intent_id": "Y008",
+      "split": "test",
+      "topic": "就业见习",
+      "style": "规范问法",
+      "query": "广东学生实习与毕业生就业见习条例自何时施行？",
+      "answerable": true,
+      "reference_answer": "第六十五条 本条例自2010年 3月1日起施行。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "013.txt",
+              "quote": "第六十五条 本条例自2010年 3月1日起施行。\n",
+              "source_url": "https://www.hengqin.gov.cn/lab/flfg/sfg/content/post_3510085.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y008B",
+      "intent_id": "Y008",
+      "split": "test",
+      "topic": "就业见习",
+      "style": "情景口语",
+      "query": "我查实习权益时看到广东的见习条例，这部条例是从哪天开始施行的？",
+      "answerable": true,
+      "reference_answer": "第六十五条 本条例自2010年 3月1日起施行。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "013.txt",
+              "quote": "第六十五条 本条例自2010年 3月1日起施行。\n",
+              "source_url": "https://www.hengqin.gov.cn/lab/flfg/sfg/content/post_3510085.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y009A",
+      "intent_id": "Y009",
+      "split": "dev",
+      "topic": "技能培训",
+      "style": "规范问法",
+      "query": "广东职业技能培训补贴对同工种同等级重复申领有什么限制？",
+      "answerable": true,
+      "reference_answer": "（四）同一劳动者一年内（自然年度），职业技能提升补贴、新型学徒制培训（含学生学徒制培训）补贴、项目制培训补贴、职业技能评价补贴均只可享受一次，累计不超过3次。同一职业（工种）同一等级只能享受一次培训补贴，不得重复申领和重复享受。同一职业（工种）且同一等级证书已申领参保企业职工失业保险技能提升补贴的，不得再申领职业技能提升补贴、企业新型学徒制培训补贴、项目制培训补贴；同一职业（工种）且同一等级证书已申领职业技能提升补贴、企业新型学徒制培训补贴、项目制培训补贴之一的，不得再申领参保企业职工失业保险技能提升补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "014.txt",
+              "quote": "（四）同一劳动者一年内（自然年度），职业技能提升补贴、新型学徒制培训（含学生学徒制培训）补贴、项目制培训补贴、职业技能评价补贴均只可享受一次，累计不超过3次。同一职业（工种）同一等级只能享受一次培训补贴，不得重复申领和重复享受。同一职业（工种）且同一等级证书已申领参保企业职工失业保险技能提升补贴的，不得再申领职业技能提升补贴、企业新型学徒制培训补贴、项目制培训补贴；同一职业（工种）且同一等级证书已申领职业技能提升补贴、企业新型学徒制培训补贴、项目制培训补贴之一的，不得再申领参保企业职工失业保险技能提升补贴。",
+              "source_url": "https://www.yuexiu.gov.cn/ggfw/ztfw/jy2/zcfg/jyzc/content/post_9629039.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y009B",
+      "intent_id": "Y009",
+      "split": "dev",
+      "topic": "技能培训",
+      "style": "情景口语",
+      "query": "同一个工种同一级别的证书，我领过培训补贴，还能再领一遍吗？",
+      "answerable": true,
+      "reference_answer": "（四）同一劳动者一年内（自然年度），职业技能提升补贴、新型学徒制培训（含学生学徒制培训）补贴、项目制培训补贴、职业技能评价补贴均只可享受一次，累计不超过3次。同一职业（工种）同一等级只能享受一次培训补贴，不得重复申领和重复享受。同一职业（工种）且同一等级证书已申领参保企业职工失业保险技能提升补贴的，不得再申领职业技能提升补贴、企业新型学徒制培训补贴、项目制培训补贴；同一职业（工种）且同一等级证书已申领职业技能提升补贴、企业新型学徒制培训补贴、项目制培训补贴之一的，不得再申领参保企业职工失业保险技能提升补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "014.txt",
+              "quote": "（四）同一劳动者一年内（自然年度），职业技能提升补贴、新型学徒制培训（含学生学徒制培训）补贴、项目制培训补贴、职业技能评价补贴均只可享受一次，累计不超过3次。同一职业（工种）同一等级只能享受一次培训补贴，不得重复申领和重复享受。同一职业（工种）且同一等级证书已申领参保企业职工失业保险技能提升补贴的，不得再申领职业技能提升补贴、企业新型学徒制培训补贴、项目制培训补贴；同一职业（工种）且同一等级证书已申领职业技能提升补贴、企业新型学徒制培训补贴、项目制培训补贴之一的，不得再申领参保企业职工失业保险技能提升补贴。",
+              "source_url": "https://www.yuexiu.gov.cn/ggfw/ztfw/jy2/zcfg/jyzc/content/post_9629039.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y010A",
+      "intent_id": "Y010",
+      "split": "dev",
+      "topic": "就业保障",
+      "style": "规范问法",
+      "query": "东莞吸纳就业困难人员社保补贴的申请对象是个人还是单位？",
+      "answerable": true,
+      "reference_answer": "补贴对象：符合条件的用人单位（劳务派遣单位除外）。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "016.txt",
+              "quote": "补贴对象：符合条件的用人单位（劳务派遣单位除外）。",
+              "source_url": "https://dghrss.dg.gov.cn/gkmlpt/content/4/4576/post_4576880.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y010B",
+      "intent_id": "Y010",
+      "split": "dev",
+      "topic": "就业保障",
+      "style": "情景口语",
+      "query": "我被公司招用了，东莞吸纳就业困难人员的社保补贴是我领还是公司领？",
+      "answerable": true,
+      "reference_answer": "补贴对象：符合条件的用人单位（劳务派遣单位除外）。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "016.txt",
+              "quote": "补贴对象：符合条件的用人单位（劳务派遣单位除外）。",
+              "source_url": "https://dghrss.dg.gov.cn/gkmlpt/content/4/4576/post_4576880.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y011A",
+      "intent_id": "Y011",
+      "split": "dev",
+      "topic": "青年就业综合",
+      "style": "规范问法",
+      "query": "东莞鼓励用人单位聘用台湾青年补助按什么标准发放？",
+      "answerable": true,
+      "reference_answer": "补贴标准：企业每名新引进台湾青年在用人单位连续工作满6个月的，用人单位可申领1.5万元的补助；连续工作满12个月的，可再申领1.5万元的补助。（补助资金由市镇两级财政按5:5的比例分担）。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "017.txt",
+              "quote": "补贴标准：企业每名新引进台湾青年在用人单位连续工作满6个月的，用人单位可申领1.5万元的补助；连续工作满12个月的，可再申领1.5万元的补助。（补助资金由市镇两级财政按5:5的比例分担）。",
+              "source_url": "https://dghrss.dg.gov.cn/gkmlpt/content/4/4584/post_4584437.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y011B",
+      "intent_id": "Y011",
+      "split": "dev",
+      "topic": "青年就业综合",
+      "style": "情景口语",
+      "query": "我们东莞企业想聘用台湾青年，单位能按什么标准拿到这项补助？",
+      "answerable": true,
+      "reference_answer": "补贴标准：企业每名新引进台湾青年在用人单位连续工作满6个月的，用人单位可申领1.5万元的补助；连续工作满12个月的，可再申领1.5万元的补助。（补助资金由市镇两级财政按5:5的比例分担）。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "017.txt",
+              "quote": "补贴标准：企业每名新引进台湾青年在用人单位连续工作满6个月的，用人单位可申领1.5万元的补助；连续工作满12个月的，可再申领1.5万元的补助。（补助资金由市镇两级财政按5:5的比例分担）。",
+              "source_url": "https://dghrss.dg.gov.cn/gkmlpt/content/4/4584/post_4584437.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y012A",
+      "intent_id": "Y012",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "规范问法",
+      "query": "东莞创业租金补贴的补贴标准是什么？",
+      "answerable": true,
+      "reference_answer": "补贴标准：每年最高6000元，实际租金低于补贴标准的，按实际租金补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "018.txt",
+              "quote": "补贴标准：每年最高6000元，实际租金低于补贴标准的，按实际租金补贴。",
+              "source_url": "https://dghrss.dg.gov.cn/gkmlpt/content/4/4584/post_4584447.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y012B",
+      "intent_id": "Y012",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "情景口语",
+      "query": "我准备在东莞租场地创业，创业租金补贴一年按什么标准算？",
+      "answerable": true,
+      "reference_answer": "补贴标准：每年最高6000元，实际租金低于补贴标准的，按实际租金补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "018.txt",
+              "quote": "补贴标准：每年最高6000元，实际租金低于补贴标准的，按实际租金补贴。",
+              "source_url": "https://dghrss.dg.gov.cn/gkmlpt/content/4/4584/post_4584447.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y013A",
+      "intent_id": "Y013",
+      "split": "test",
+      "topic": "就业见习",
+      "style": "规范问法",
+      "query": "东莞就业见习补贴按什么标准计算？",
+      "answerable": true,
+      "reference_answer": "补贴标准：每人每月按本市最低工资标准的80%给予补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "019.txt",
+              "quote": "补贴标准：每人每月按本市最低工资标准的80%给予补贴。",
+              "source_url": "https://dghrss.dg.gov.cn/gkmlpt/content/4/4584/post_4584463.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y013B",
+      "intent_id": "Y013",
+      "split": "test",
+      "topic": "就业见习",
+      "style": "情景口语",
+      "query": "我是东莞见习单位经办人，2026年就业见习补贴每人每月怎么算？",
+      "answerable": true,
+      "reference_answer": "补贴标准：每人每月按本市最低工资标准的80%给予补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "019.txt",
+              "quote": "补贴标准：每人每月按本市最低工资标准的80%给予补贴。",
+              "source_url": "https://dghrss.dg.gov.cn/gkmlpt/content/4/4584/post_4584463.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y014A",
+      "intent_id": "Y014",
+      "split": "test",
+      "topic": "求职服务",
+      "style": "规范问法",
+      "query": "东莞一次性求职补贴每人的金额是多少？",
+      "answerable": true,
+      "reference_answer": "补贴标准：每人3000元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "020.txt",
+              "quote": "补贴标准：每人3000元。",
+              "source_url": "https://dghrss.dg.gov.cn/gkmlpt/content/4/4584/post_4584464.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y014B",
+      "intent_id": "Y014",
+      "split": "test",
+      "topic": "求职服务",
+      "style": "情景口语",
+      "query": "我在东莞读书，符合一次性求职补贴条件，这笔补贴是多少钱？",
+      "answerable": true,
+      "reference_answer": "补贴标准：每人3000元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "020.txt",
+              "quote": "补贴标准：每人3000元。",
+              "source_url": "https://dghrss.dg.gov.cn/gkmlpt/content/4/4584/post_4584464.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y015A",
+      "intent_id": "Y015",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "规范问法",
+      "query": "东莞高校毕业生灵活就业社保补贴要求哪些就业登记和参保条件？",
+      "answerable": true,
+      "reference_answer": "补贴条件：1.劳动者属于毕业2年内高校毕业生。2.已向公共就业人才服务机构以灵活就业类型登记就业。3.以灵活就业人员身份参加企业职工养老保险和职工医疗保险。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "021.txt",
+              "quote": "补贴条件：1.劳动者属于毕业2年内高校毕业生。2.已向公共就业人才服务机构以灵活就业类型登记就业。3.以灵活就业人员身份参加企业职工养老保险和职工医疗保险。",
+              "source_url": "https://dghrss.dg.gov.cn/gkmlpt/content/4/4584/post_4584484.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y015B",
+      "intent_id": "Y015",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "情景口语",
+      "query": "我毕业一年在东莞接单，想申领高校毕业生灵活就业社保补贴，要先登记和缴哪几种保险？",
+      "answerable": true,
+      "reference_answer": "补贴条件：1.劳动者属于毕业2年内高校毕业生。2.已向公共就业人才服务机构以灵活就业类型登记就业。3.以灵活就业人员身份参加企业职工养老保险和职工医疗保险。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "021.txt",
+              "quote": "补贴条件：1.劳动者属于毕业2年内高校毕业生。2.已向公共就业人才服务机构以灵活就业类型登记就业。3.以灵活就业人员身份参加企业职工养老保险和职工医疗保险。",
+              "source_url": "https://dghrss.dg.gov.cn/gkmlpt/content/4/4584/post_4584484.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y016A",
+      "intent_id": "Y016",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "规范问法",
+      "query": "东莞小微企业社保补贴的享受期限和首次申请期限是什么？",
+      "answerable": true,
+      "reference_answer": "补贴期限：每人最长可享受2年。补贴对象应于首次签订劳动合同之日起2年内向注册所在地的镇街（园区）人力资源社会保障部门提出首次补贴申请。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "022.txt",
+              "quote": "补贴期限：每人最长可享受2年。补贴对象应于首次签订劳动合同之日起2年内向注册所在地的镇街（园区）人力资源社会保障部门提出首次补贴申请。",
+              "source_url": "https://dghrss.dg.gov.cn/gkmlpt/content/4/4584/post_4584485.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y016B",
+      "intent_id": "Y016",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "情景口语",
+      "query": "我们东莞小微企业招了一名毕业生，社保补贴能领多久，最晚什么时候首次申请？",
+      "answerable": true,
+      "reference_answer": "补贴期限：每人最长可享受2年。补贴对象应于首次签订劳动合同之日起2年内向注册所在地的镇街（园区）人力资源社会保障部门提出首次补贴申请。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "022.txt",
+              "quote": "补贴期限：每人最长可享受2年。补贴对象应于首次签订劳动合同之日起2年内向注册所在地的镇街（园区）人力资源社会保障部门提出首次补贴申请。",
+              "source_url": "https://dghrss.dg.gov.cn/gkmlpt/content/4/4584/post_4584485.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y017A",
+      "intent_id": "Y017",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "规范问法",
+      "query": "东莞变更过法定代表人的创业主体能否申请一次性创业补贴？",
+      "answerable": true,
+      "reference_answer": "注意事项：1.同一人员及同一创业主体只能享受一次本项补贴。2.申请人申请补贴时，在非本人名下用人单位参加企业职工养老保险的，应予审核不通过。3.变更过法定代表人的创业主体不能申请本项补贴。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "023.txt",
+              "quote": "注意事项：1.同一人员及同一创业主体只能享受一次本项补贴。2.申请人申请补贴时，在非本人名下用人单位参加企业职工养老保险的，应予审核不通过。3.变更过法定代表人的创业主体不能申请本项补贴。\n",
+              "source_url": "https://dghrss.dg.gov.cn/zcfg/jycy/zcjd/content/post_4584456.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y017B",
+      "intent_id": "Y017",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "情景口语",
+      "query": "东莞这家公司之前换过法人，我现在是法人，还能拿一次性创业补贴吗？",
+      "answerable": true,
+      "reference_answer": "注意事项：1.同一人员及同一创业主体只能享受一次本项补贴。2.申请人申请补贴时，在非本人名下用人单位参加企业职工养老保险的，应予审核不通过。3.变更过法定代表人的创业主体不能申请本项补贴。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "023.txt",
+              "quote": "注意事项：1.同一人员及同一创业主体只能享受一次本项补贴。2.申请人申请补贴时，在非本人名下用人单位参加企业职工养老保险的，应予审核不通过。3.变更过法定代表人的创业主体不能申请本项补贴。\n",
+              "source_url": "https://dghrss.dg.gov.cn/zcfg/jycy/zcjd/content/post_4584456.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y018A",
+      "intent_id": "Y018",
+      "split": "dev",
+      "topic": "技能培训",
+      "style": "规范问法",
+      "query": "东莞产业人才职业技能培训实施细则有效至何时？",
+      "answerable": true,
+      "reference_answer": "（二）本细则自发布之日起施行，有效期至2027年12月31日。在本细则实施期间作出的补贴事项，除另有规定外，不因本细则有效期届满而不受本细则的约束。本细则实施期间，法律、法规、规章或者上级文件另有规定的，从其规定。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "024.txt",
+              "quote": "（二）本细则自发布之日起施行，有效期至2027年12月31日。在本细则实施期间作出的补贴事项，除另有规定外，不因本细则有效期届满而不受本细则的约束。本细则实施期间，法律、法规、规章或者上级文件另有规定的，从其规定。\n",
+              "source_url": "https://dghrss.dg.gov.cn/zcfg/zcjd/content/post_4523872.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y018B",
+      "intent_id": "Y018",
+      "split": "dev",
+      "topic": "技能培训",
+      "style": "情景口语",
+      "query": "单位要组织技能培训，东莞这版实施细则到2027年底还有效吗？",
+      "answerable": true,
+      "reference_answer": "（二）本细则自发布之日起施行，有效期至2027年12月31日。在本细则实施期间作出的补贴事项，除另有规定外，不因本细则有效期届满而不受本细则的约束。本细则实施期间，法律、法规、规章或者上级文件另有规定的，从其规定。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "024.txt",
+              "quote": "（二）本细则自发布之日起施行，有效期至2027年12月31日。在本细则实施期间作出的补贴事项，除另有规定外，不因本细则有效期届满而不受本细则的约束。本细则实施期间，法律、法规、规章或者上级文件另有规定的，从其规定。\n",
+              "source_url": "https://dghrss.dg.gov.cn/zcfg/zcjd/content/post_4523872.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y019A",
+      "intent_id": "Y019",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "规范问法",
+      "query": "东莞就业困难人员灵活就业社保补贴每月标准是多少？",
+      "answerable": true,
+      "reference_answer": "简述：劳动者属于本省人力资源社会保障部门认定的就业困难人员，以灵活就业类型登记就业，并以灵活就业人员身份参加企业职工养老保险和职工医疗保险的，按每人每月600元的标准给予社会保险补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "025.txt",
+              "quote": "简述：劳动者属于本省人力资源社会保障部门认定的就业困难人员，以灵活就业类型登记就业，并以灵活就业人员身份参加企业职工养老保险和职工医疗保险的，按每人每月600元的标准给予社会保险补贴。",
+              "source_url": "https://dghrss.dg.gov.cn/zcfg/zcjd/content/post_4576907.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y019B",
+      "intent_id": "Y019",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "情景口语",
+      "query": "我已经认定为就业困难人员，在东莞灵活就业并按规定缴社保，每月补贴多少？",
+      "answerable": true,
+      "reference_answer": "简述：劳动者属于本省人力资源社会保障部门认定的就业困难人员，以灵活就业类型登记就业，并以灵活就业人员身份参加企业职工养老保险和职工医疗保险的，按每人每月600元的标准给予社会保险补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "025.txt",
+              "quote": "简述：劳动者属于本省人力资源社会保障部门认定的就业困难人员，以灵活就业类型登记就业，并以灵活就业人员身份参加企业职工养老保险和职工医疗保险的，按每人每月600元的标准给予社会保险补贴。",
+              "source_url": "https://dghrss.dg.gov.cn/zcfg/zcjd/content/post_4576907.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y020A",
+      "intent_id": "Y020",
+      "split": "test",
+      "topic": "青年就业综合",
+      "style": "规范问法",
+      "query": "东莞职业介绍补贴由谁申请领取？",
+      "answerable": true,
+      "reference_answer": "补贴对象：符合条件的人力资源服务机构。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "026.txt",
+              "quote": "补贴对象：符合条件的人力资源服务机构。",
+              "source_url": "https://dghrss.dg.gov.cn/zcfg/zcjd/content/post_4576951.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y020B",
+      "intent_id": "Y020",
+      "split": "test",
+      "topic": "青年就业综合",
+      "style": "情景口语",
+      "query": "我通过中介找到东莞的工作，职业介绍补贴是直接发给我的吗？",
+      "answerable": true,
+      "reference_answer": "补贴对象：符合条件的人力资源服务机构。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "026.txt",
+              "quote": "补贴对象：符合条件的人力资源服务机构。",
+              "source_url": "https://dghrss.dg.gov.cn/zcfg/zcjd/content/post_4576951.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y021A",
+      "intent_id": "Y021",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "规范问法",
+      "query": "东莞就业创业补贴的受理支付属地如何划分？",
+      "answerable": true,
+      "reference_answer": "（四）明确补贴受理支付原则。明确省《指导清单》的就业创业补贴受理支付属地划分原则：社会保险补贴按照补贴享受时间段对应的参保地受理；其余补贴统一以提交申请时用人单位、创业主体、院校及相关机构注册地作为受理属地。补贴支付按受理属地原则，由补贴受理的园区、镇（街道）人力资源社会保障部门拨付到补贴对象的银行账户。如有特殊规定将另行通知。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "027.txt",
+              "quote": "（四）明确补贴受理支付原则。明确省《指导清单》的就业创业补贴受理支付属地划分原则：社会保险补贴按照补贴享受时间段对应的参保地受理；其余补贴统一以提交申请时用人单位、创业主体、院校及相关机构注册地作为受理属地。补贴支付按受理属地原则，由补贴受理的园区、镇（街道）人力资源社会保障部门拨付到补贴对象的银行账户。如有特殊规定将另行通知。",
+              "source_url": "https://dghrss.dg.gov.cn/zcfg/jycy/zcwj/content/post_4568882.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y021B",
+      "intent_id": "Y021",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "情景口语",
+      "query": "我们公司注册地和员工参保地不一样，东莞社保类补贴应该向哪里申请？",
+      "answerable": true,
+      "reference_answer": "（四）明确补贴受理支付原则。明确省《指导清单》的就业创业补贴受理支付属地划分原则：社会保险补贴按照补贴享受时间段对应的参保地受理；其余补贴统一以提交申请时用人单位、创业主体、院校及相关机构注册地作为受理属地。补贴支付按受理属地原则，由补贴受理的园区、镇（街道）人力资源社会保障部门拨付到补贴对象的银行账户。如有特殊规定将另行通知。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "027.txt",
+              "quote": "（四）明确补贴受理支付原则。明确省《指导清单》的就业创业补贴受理支付属地划分原则：社会保险补贴按照补贴享受时间段对应的参保地受理；其余补贴统一以提交申请时用人单位、创业主体、院校及相关机构注册地作为受理属地。补贴支付按受理属地原则，由补贴受理的园区、镇（街道）人力资源社会保障部门拨付到补贴对象的银行账户。如有特殊规定将另行通知。",
+              "source_url": "https://dghrss.dg.gov.cn/zcfg/jycy/zcwj/content/post_4568882.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y022A",
+      "intent_id": "Y022",
+      "split": "test",
+      "topic": "青年就业综合",
+      "style": "规范问法",
+      "query": "深圳青年人才未租住过渡性住房时，安居补贴标准和期限如何规定？",
+      "answerable": true,
+      "reference_answer": "3.青年人才未租住过渡性住房的，可以申请安居补贴，每月1250元（税后1000元），发放期不超过24个月。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "028.txt",
+              "quote": "3.青年人才未租住过渡性住房的，可以申请安居补贴，每月1250元（税后1000元），发放期不超过24个月。",
+              "source_url": "https://hrss.sz.gov.cn/gkmlpt/content/12/12551/post_12551112.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y022B",
+      "intent_id": "Y022",
+      "split": "test",
+      "topic": "青年就业综合",
+      "style": "情景口语",
+      "query": "我满足深圳青年人才服务保障条件，也没有租过渡房，安居补贴每月多少、最多发多久？",
+      "answerable": true,
+      "reference_answer": "3.青年人才未租住过渡性住房的，可以申请安居补贴，每月1250元（税后1000元），发放期不超过24个月。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "028.txt",
+              "quote": "3.青年人才未租住过渡性住房的，可以申请安居补贴，每月1250元（税后1000元），发放期不超过24个月。",
+              "source_url": "https://hrss.sz.gov.cn/gkmlpt/content/12/12551/post_12551112.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y023A",
+      "intent_id": "Y023",
+      "split": "test",
+      "topic": "就业补贴",
+      "style": "规范问法",
+      "query": "深圳2026年一次性扩岗补助每招用一人按多少元发放？",
+      "answerable": true,
+      "reference_answer": "对2026年1月1日至2026年12月31日之间招用毕业年度及离校两年内未就业高校毕业生、16—24岁登记失业青年，签订劳动合同并为其足额缴纳3个月以上失业、工伤、职工养老保险费的企业或社会组织，按每招用1人1000元的标准发放一次性扩岗补助。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "029.txt",
+              "quote": "对2026年1月1日至2026年12月31日之间招用毕业年度及离校两年内未就业高校毕业生、16—24岁登记失业青年，签订劳动合同并为其足额缴纳3个月以上失业、工伤、职工养老保险费的企业或社会组织，按每招用1人1000元的标准发放一次性扩岗补助。",
+              "source_url": "https://hrss.sz.gov.cn/gkmlpt/content/13/13008/post_13008911.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y023B",
+      "intent_id": "Y023",
+      "split": "test",
+      "topic": "就业补贴",
+      "style": "情景口语",
+      "query": "我们深圳公司2026年招了符合条件的毕业生，扩岗补助按每人多少钱算？",
+      "answerable": true,
+      "reference_answer": "对2026年1月1日至2026年12月31日之间招用毕业年度及离校两年内未就业高校毕业生、16—24岁登记失业青年，签订劳动合同并为其足额缴纳3个月以上失业、工伤、职工养老保险费的企业或社会组织，按每招用1人1000元的标准发放一次性扩岗补助。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "029.txt",
+              "quote": "对2026年1月1日至2026年12月31日之间招用毕业年度及离校两年内未就业高校毕业生、16—24岁登记失业青年，签订劳动合同并为其足额缴纳3个月以上失业、工伤、职工养老保险费的企业或社会组织，按每招用1人1000元的标准发放一次性扩岗补助。",
+              "source_url": "https://hrss.sz.gov.cn/gkmlpt/content/13/13008/post_13008911.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y024A",
+      "intent_id": "Y024",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "规范问法",
+      "query": "深圳留学人员创业补贴资金管理办法的生效时间和有效期是什么？",
+      "answerable": true,
+      "reference_answer": "第三十三条 本办法自2022年11月15日起施行，有效期5年。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "030.txt",
+              "quote": "第三十三条 本办法自2022年11月15日起施行，有效期5年。\n",
+              "source_url": "https://hrss.sz.gov.cn/gkmlpt/content/10/10259/post_10259779.html#1690"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y024B",
+      "intent_id": "Y024",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "情景口语",
+      "query": "我想在深圳创业，2022年那版留学人员创业补贴办法到2026年还在有效期内吗？",
+      "answerable": true,
+      "reference_answer": "第三十三条 本办法自2022年11月15日起施行，有效期5年。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "030.txt",
+              "quote": "第三十三条 本办法自2022年11月15日起施行，有效期5年。\n",
+              "source_url": "https://hrss.sz.gov.cn/gkmlpt/content/10/10259/post_10259779.html#1690"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y025A",
+      "intent_id": "Y025",
+      "split": "dev",
+      "topic": "技能培训",
+      "style": "规范问法",
+      "query": "深圳创业培训管理办法自何时实施、有效几年？",
+      "answerable": true,
+      "reference_answer": "第三十条本办法自2022年5月30日起实施，有效期5年。原《深圳市人力资源和社会保障局关于做好创业培训工作的通知》（深人社规〔2016〕8号）同时废止。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "031.txt",
+              "quote": "第三十条本办法自2022年5月30日起实施，有效期5年。原《深圳市人力资源和社会保障局关于做好创业培训工作的通知》（深人社规〔2016〕8号）同时废止。",
+              "source_url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_10095297.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y025B",
+      "intent_id": "Y025",
+      "split": "dev",
+      "topic": "技能培训",
+      "style": "情景口语",
+      "query": "我在深圳准备参加创业培训，现在执行的管理办法是从哪天开始、有效几年？",
+      "answerable": true,
+      "reference_answer": "第三十条本办法自2022年5月30日起实施，有效期5年。原《深圳市人力资源和社会保障局关于做好创业培训工作的通知》（深人社规〔2016〕8号）同时废止。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "031.txt",
+              "quote": "第三十条本办法自2022年5月30日起实施，有效期5年。原《深圳市人力资源和社会保障局关于做好创业培训工作的通知》（深人社规〔2016〕8号）同时废止。",
+              "source_url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_10095297.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y026A",
+      "intent_id": "Y026",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "规范问法",
+      "query": "深圳公益性大学生创业孵化载体对毕业生免费场地有何要求？",
+      "answerable": true,
+      "reference_answer": "4.公益性大学生创业孵化载体应安排30%左右的场地，免费提供给毕业5年内毕业生。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "032.txt",
+              "quote": "4.公益性大学生创业孵化载体应安排30%左右的场地，免费提供给毕业5年内毕业生。",
+              "source_url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_11903470.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y026B",
+      "intent_id": "Y026",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "情景口语",
+      "query": "我毕业三年想在深圳创业，公益性大学生创业孵化场地对我们这类人有免费场地安排吗？",
+      "answerable": true,
+      "reference_answer": "4.公益性大学生创业孵化载体应安排30%左右的场地，免费提供给毕业5年内毕业生。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "032.txt",
+              "quote": "4.公益性大学生创业孵化载体应安排30%左右的场地，免费提供给毕业5年内毕业生。",
+              "source_url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_11903470.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y027A",
+      "intent_id": "Y027",
+      "split": "dev",
+      "topic": "就业补贴",
+      "style": "规范问法",
+      "query": "深圳促进就业困难人员再就业补贴办法的执行时间和有效期是什么？",
+      "answerable": true,
+      "reference_answer": "本办法自2024年1月1日起执行，有效期5年。《深圳市人力资源和社会保障局 深圳市财政委员会关于印发〈深圳市就业困难人员灵活就业补贴办法〉的通知》（深人社规〔2013〕8号）、《深圳市人力资源和社会保障局关于享受原就业援助政策期满人员再次申请享受就业补贴有关事项的通知》（深人社规〔2013〕9号）、《深圳市人力资源和社会保障局关于优化灵活就业补贴操作流程的通知》（深人社规〔2015〕2号）和《深圳市人力资源和社会保障局关于用人单位招用就业困难人员申请补贴和奖励有关事项的通知》（深人社规〔2021〕11号）同时废止。《深圳市人力资源和社会保障局关于印发〈深圳市就业创业补贴申请办理清单〉的通知》（深人社规〔2021〕7号）与本办法不一致的，以本办法为准。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "033.txt",
+              "quote": "本办法自2024年1月1日起执行，有效期5年。《深圳市人力资源和社会保障局 深圳市财政委员会关于印发〈深圳市就业困难人员灵活就业补贴办法〉的通知》（深人社规〔2013〕8号）、《深圳市人力资源和社会保障局关于享受原就业援助政策期满人员再次申请享受就业补贴有关事项的通知》（深人社规〔2013〕9号）、《深圳市人力资源和社会保障局关于优化灵活就业补贴操作流程的通知》（深人社规〔2015〕2号）和《深圳市人力资源和社会保障局关于用人单位招用就业困难人员申请补贴和奖励有关事项的通知》（深人社规〔2021〕11号）同时废止。《深圳市人力资源和社会保障局关于印发〈深圳市就业创业补贴申请办理清单〉的通知》（深人社规〔2021〕7号）与本办法不一致的，以本办法为准。\n",
+              "source_url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_11903472.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y027B",
+      "intent_id": "Y027",
+      "split": "dev",
+      "topic": "就业补贴",
+      "style": "情景口语",
+      "query": "我属于深圳就业困难青年，2024年开始的再就业补贴办法目前还有效吗？",
+      "answerable": true,
+      "reference_answer": "本办法自2024年1月1日起执行，有效期5年。《深圳市人力资源和社会保障局 深圳市财政委员会关于印发〈深圳市就业困难人员灵活就业补贴办法〉的通知》（深人社规〔2013〕8号）、《深圳市人力资源和社会保障局关于享受原就业援助政策期满人员再次申请享受就业补贴有关事项的通知》（深人社规〔2013〕9号）、《深圳市人力资源和社会保障局关于优化灵活就业补贴操作流程的通知》（深人社规〔2015〕2号）和《深圳市人力资源和社会保障局关于用人单位招用就业困难人员申请补贴和奖励有关事项的通知》（深人社规〔2021〕11号）同时废止。《深圳市人力资源和社会保障局关于印发〈深圳市就业创业补贴申请办理清单〉的通知》（深人社规〔2021〕7号）与本办法不一致的，以本办法为准。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "033.txt",
+              "quote": "本办法自2024年1月1日起执行，有效期5年。《深圳市人力资源和社会保障局 深圳市财政委员会关于印发〈深圳市就业困难人员灵活就业补贴办法〉的通知》（深人社规〔2013〕8号）、《深圳市人力资源和社会保障局关于享受原就业援助政策期满人员再次申请享受就业补贴有关事项的通知》（深人社规〔2013〕9号）、《深圳市人力资源和社会保障局关于优化灵活就业补贴操作流程的通知》（深人社规〔2015〕2号）和《深圳市人力资源和社会保障局关于用人单位招用就业困难人员申请补贴和奖励有关事项的通知》（深人社规〔2021〕11号）同时废止。《深圳市人力资源和社会保障局关于印发〈深圳市就业创业补贴申请办理清单〉的通知》（深人社规〔2021〕7号）与本办法不一致的，以本办法为准。\n",
+              "source_url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_11903472.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y028A",
+      "intent_id": "Y028",
+      "split": "test",
+      "topic": "港澳青年就业",
+      "style": "规范问法",
+      "query": "深圳港澳青年创新创业基地实施意见有效期延长至何时？",
+      "answerable": true,
+      "reference_answer": "经市委推进粤港澳大湾区建设领导小组港澳青年创新创业基地建设专项小组同意，现将《关于推动港澳青年创新创业基地高质量发展实施意见》（深人社规〔2021〕10号）有效期延长至2029年11月30日，请遵照执行。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "034.txt",
+              "quote": "经市委推进粤港澳大湾区建设领导小组港澳青年创新创业基地建设专项小组同意，现将《关于推动港澳青年创新创业基地高质量发展实施意见》（深人社规〔2021〕10号）有效期延长至2029年11月30日，请遵照执行。",
+              "source_url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_12085155.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y028B",
+      "intent_id": "Y028",
+      "split": "test",
+      "topic": "港澳青年就业",
+      "style": "情景口语",
+      "query": "我看到深圳港澳青创基地原意见只写三年，是不是已经到期，有没有延长？",
+      "answerable": true,
+      "reference_answer": "经市委推进粤港澳大湾区建设领导小组港澳青年创新创业基地建设专项小组同意，现将《关于推动港澳青年创新创业基地高质量发展实施意见》（深人社规〔2021〕10号）有效期延长至2029年11月30日，请遵照执行。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "034.txt",
+              "quote": "经市委推进粤港澳大湾区建设领导小组港澳青年创新创业基地建设专项小组同意，现将《关于推动港澳青年创新创业基地高质量发展实施意见》（深人社规〔2021〕10号）有效期延长至2029年11月30日，请遵照执行。",
+              "source_url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_12085155.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y029A",
+      "intent_id": "Y029",
+      "split": "test",
+      "topic": "技能培训",
+      "style": "规范问法",
+      "query": "深圳职业技能培训补贴办法延期后有效至何时？",
+      "answerable": true,
+      "reference_answer": "按照规范性文件管理有关规定，现将《深圳市职业技能培训补贴办法》（深人社规〔2023〕8号）有效期延长至2026年12月31日，请遵照执行。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "036.txt",
+              "quote": "按照规范性文件管理有关规定，现将《深圳市职业技能培训补贴办法》（深人社规〔2023〕8号）有效期延长至2026年12月31日，请遵照执行。",
+              "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1400/content/post_12601164.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y029B",
+      "intent_id": "Y029",
+      "split": "test",
+      "topic": "技能培训",
+      "style": "情景口语",
+      "query": "深圳技能培训补贴原办法写2025年底到期，2026年还能按延期政策申请吗？",
+      "answerable": true,
+      "reference_answer": "按照规范性文件管理有关规定，现将《深圳市职业技能培训补贴办法》（深人社规〔2023〕8号）有效期延长至2026年12月31日，请遵照执行。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "036.txt",
+              "quote": "按照规范性文件管理有关规定，现将《深圳市职业技能培训补贴办法》（深人社规〔2023〕8号）有效期延长至2026年12月31日，请遵照执行。",
+              "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1400/content/post_12601164.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y030A",
+      "intent_id": "Y030",
+      "split": "dev",
+      "topic": "求职服务",
+      "style": "规范问法",
+      "query": "深圳一次性求职补贴审批通过后何时拨付至个人账户？",
+      "answerable": true,
+      "reference_answer": "公共就业机构在审批通过后的次月月底前，区（新区）公共就业服务机构按规定发放补贴，并拨付至个人金融社保卡账户或其他金融账户，资金由受理区就业补助资金列支。区（新区）公共就业服务机构也可委托受理街道发放。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "037.txt",
+              "quote": "公共就业机构在审批通过后的次月月底前，区（新区）公共就业服务机构按规定发放补贴，并拨付至个人金融社保卡账户或其他金融账户，资金由受理区就业补助资金列支。区（新区）公共就业服务机构也可委托受理街道发放。\n",
+              "source_url": "https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/jycy/content/post_12887012.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y030B",
+      "intent_id": "Y030",
+      "split": "dev",
+      "topic": "求职服务",
+      "style": "情景口语",
+      "query": "我在深圳的求职补贴已经审批通过，一般什么时候会拨到我的账户？",
+      "answerable": true,
+      "reference_answer": "公共就业机构在审批通过后的次月月底前，区（新区）公共就业服务机构按规定发放补贴，并拨付至个人金融社保卡账户或其他金融账户，资金由受理区就业补助资金列支。区（新区）公共就业服务机构也可委托受理街道发放。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "037.txt",
+              "quote": "公共就业机构在审批通过后的次月月底前，区（新区）公共就业服务机构按规定发放补贴，并拨付至个人金融社保卡账户或其他金融账户，资金由受理区就业补助资金列支。区（新区）公共就业服务机构也可委托受理街道发放。\n",
+              "source_url": "https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/jycy/content/post_12887012.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y031A",
+      "intent_id": "Y031",
+      "split": "test",
+      "topic": "求职服务",
+      "style": "规范问法",
+      "query": "深圳一次性求职补贴对研究生毕业学年如何界定？",
+      "answerable": true,
+      "reference_answer": "答：我市“一次性求职补贴”的补贴对象：属于深圳市普通高等学校、中等职业学校、技工院校毕业学年学生。其中“毕业学年”含义是：研究生学历毕业生的毕业学年指毕业前一年的7月1日起至毕业当年的12月31日，其他学历毕业生的毕业学年指毕业前一年7月1日起的12个月内。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "038.txt",
+              "quote": "答：我市“一次性求职补贴”的补贴对象：属于深圳市普通高等学校、中等职业学校、技工院校毕业学年学生。其中“毕业学年”含义是：研究生学历毕业生的毕业学年指毕业前一年的7月1日起至毕业当年的12月31日，其他学历毕业生的毕业学年指毕业前一年7月1日起的12个月内。",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_12932258.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y031B",
+      "intent_id": "Y031",
+      "split": "test",
+      "topic": "求职服务",
+      "style": "情景口语",
+      "query": "我是深圳的研究生，学校说毕业学年和本科不一样，求职补贴算哪段时间？",
+      "answerable": true,
+      "reference_answer": "答：我市“一次性求职补贴”的补贴对象：属于深圳市普通高等学校、中等职业学校、技工院校毕业学年学生。其中“毕业学年”含义是：研究生学历毕业生的毕业学年指毕业前一年的7月1日起至毕业当年的12月31日，其他学历毕业生的毕业学年指毕业前一年7月1日起的12个月内。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "038.txt",
+              "quote": "答：我市“一次性求职补贴”的补贴对象：属于深圳市普通高等学校、中等职业学校、技工院校毕业学年学生。其中“毕业学年”含义是：研究生学历毕业生的毕业学年指毕业前一年的7月1日起至毕业当年的12月31日，其他学历毕业生的毕业学年指毕业前一年7月1日起的12个月内。",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_12932258.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y032A",
+      "intent_id": "Y032",
+      "split": "test",
+      "topic": "求职服务",
+      "style": "规范问法",
+      "query": "深圳一次性求职补贴有哪些申请条件？",
+      "answerable": true,
+      "reference_answer": "（一）低保家庭成员、零就业家庭成员、防止返贫致贫对象家庭成员；\n（二）特困人员；\n（三）持证残疾人；\n（四）在学期间已获得国家助学贷款的毕业生。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "039.txt",
+              "quote": "（一）低保家庭成员、零就业家庭成员、防止返贫致贫对象家庭成员；",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_12932259.html"
+            }
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "source_file": "039.txt",
+              "quote": "（二）特困人员；",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_12932259.html"
+            }
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "source_file": "039.txt",
+              "quote": "（三）持证残疾人；",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_12932259.html"
+            }
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "source_file": "039.txt",
+              "quote": "（四）在学期间已获得国家助学贷款的毕业生。",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_12932259.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y032B",
+      "intent_id": "Y032",
+      "split": "test",
+      "topic": "求职服务",
+      "style": "情景口语",
+      "query": "我在深圳上学，想知道一次性求职补贴要求哪些困难或身份条件？",
+      "answerable": true,
+      "reference_answer": "（一）低保家庭成员、零就业家庭成员、防止返贫致贫对象家庭成员；\n（二）特困人员；\n（三）持证残疾人；\n（四）在学期间已获得国家助学贷款的毕业生。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "039.txt",
+              "quote": "（一）低保家庭成员、零就业家庭成员、防止返贫致贫对象家庭成员；",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_12932259.html"
+            }
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "source_file": "039.txt",
+              "quote": "（二）特困人员；",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_12932259.html"
+            }
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "source_file": "039.txt",
+              "quote": "（三）持证残疾人；",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_12932259.html"
+            }
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "source_file": "039.txt",
+              "quote": "（四）在学期间已获得国家助学贷款的毕业生。",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_12932259.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y033A",
+      "intent_id": "Y033",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "规范问法",
+      "query": "深圳首次申请创业场租补贴对社保和实际缴租有什么时长要求？",
+      "answerable": true,
+      "reference_answer": "答：自主创业人员在本市创办初创企业，正常经营且同时满足本人在其初创企业连续正常缴纳社会保险费满3个月及初创企业实际缴纳场租满3个月，可提出场租补贴申请。首次申请场租补贴需满足以下条件：",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "040.txt",
+              "quote": "答：自主创业人员在本市创办初创企业，正常经营且同时满足本人在其初创企业连续正常缴纳社会保险费满3个月及初创企业实际缴纳场租满3个月，可提出场租补贴申请。首次申请场租补贴需满足以下条件：",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_12990461.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y033B",
+      "intent_id": "Y033",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "情景口语",
+      "query": "我刚在深圳开公司租了场地，才缴一个月社保，现在能申请场租补贴吗，要满多久？",
+      "answerable": true,
+      "reference_answer": "答：自主创业人员在本市创办初创企业，正常经营且同时满足本人在其初创企业连续正常缴纳社会保险费满3个月及初创企业实际缴纳场租满3个月，可提出场租补贴申请。首次申请场租补贴需满足以下条件：",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "040.txt",
+              "quote": "答：自主创业人员在本市创办初创企业，正常经营且同时满足本人在其初创企业连续正常缴纳社会保险费满3个月及初创企业实际缴纳场租满3个月，可提出场租补贴申请。首次申请场租补贴需满足以下条件：",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_12990461.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y034A",
+      "intent_id": "Y034",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "规范问法",
+      "query": "深圳毕业五年内毕业生在认定载体内创业，场租补贴三年标准是多少？",
+      "answerable": true,
+      "reference_answer": "（三）普通高等学校、中等职业学校、技工院校在校（含休学）学生；毕业5年内的普通高等学校、中等职业学校、技工院校毕业生及出国（境）留学回国人员；退役军人自主创业，且在认定载体内创办初创企业的，按照第一年每月1560元、第二年每月1300元、第三年每月910元的标准给予租金补贴；在认定载体以及认定载体外租用经营场地创办初创企业的，按每月最高不超过650元（每年最高不超过7800元），给予最长不超过3年的租金补贴；实际租金低于补贴标准的，按实际租金补贴。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "041.txt",
+              "quote": "（三）普通高等学校、中等职业学校、技工院校在校（含休学）学生；毕业5年内的普通高等学校、中等职业学校、技工院校毕业生及出国（境）留学回国人员；退役军人自主创业，且在认定载体内创办初创企业的，按照第一年每月1560元、第二年每月1300元、第三年每月910元的标准给予租金补贴；在认定载体以及认定载体外租用经营场地创办初创企业的，按每月最高不超过650元（每年最高不超过7800元），给予最长不超过3年的租金补贴；实际租金低于补贴标准的，按实际租金补贴。\n",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_12990463.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y034B",
+      "intent_id": "Y034",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "情景口语",
+      "query": "我毕业两年在深圳认定的创业孵化载体里开公司，第一到第三年分别能补多少房租？",
+      "answerable": true,
+      "reference_answer": "（三）普通高等学校、中等职业学校、技工院校在校（含休学）学生；毕业5年内的普通高等学校、中等职业学校、技工院校毕业生及出国（境）留学回国人员；退役军人自主创业，且在认定载体内创办初创企业的，按照第一年每月1560元、第二年每月1300元、第三年每月910元的标准给予租金补贴；在认定载体以及认定载体外租用经营场地创办初创企业的，按每月最高不超过650元（每年最高不超过7800元），给予最长不超过3年的租金补贴；实际租金低于补贴标准的，按实际租金补贴。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "041.txt",
+              "quote": "（三）普通高等学校、中等职业学校、技工院校在校（含休学）学生；毕业5年内的普通高等学校、中等职业学校、技工院校毕业生及出国（境）留学回国人员；退役军人自主创业，且在认定载体内创办初创企业的，按照第一年每月1560元、第二年每月1300元、第三年每月910元的标准给予租金补贴；在认定载体以及认定载体外租用经营场地创办初创企业的，按每月最高不超过650元（每年最高不超过7800元），给予最长不超过3年的租金补贴；实际租金低于补贴标准的，按实际租金补贴。\n",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_12990463.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y035A",
+      "intent_id": "Y035",
+      "split": "dev",
+      "topic": "创业配套",
+      "style": "规范问法",
+      "query": "深圳创业场租补贴漏申后最多可以追溯多久？",
+      "answerable": true,
+      "reference_answer": "首次申请后，自主创业人员未正常缴交社会保险费的，扣减相应可享受场租补贴的月份数，且不予补发；首次申请后未正常提出补贴申请的，下一次申请时最多可往前追溯6个月，超过6个月的部分不予补发。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "042.txt",
+              "quote": "首次申请后，自主创业人员未正常缴交社会保险费的，扣减相应可享受场租补贴的月份数，且不予补发；首次申请后未正常提出补贴申请的，下一次申请时最多可往前追溯6个月，超过6个月的部分不予补发。\n",
+              "source_url": "https://hrss.sz.gov.cn/ztfw/yshj/jyzcyjd/content/post_13043462.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y035B",
+      "intent_id": "Y035",
+      "split": "dev",
+      "topic": "创业配套",
+      "style": "情景口语",
+      "query": "我在深圳漏交了几个月场租补贴申请，下一次申请能往前补多久？",
+      "answerable": true,
+      "reference_answer": "首次申请后，自主创业人员未正常缴交社会保险费的，扣减相应可享受场租补贴的月份数，且不予补发；首次申请后未正常提出补贴申请的，下一次申请时最多可往前追溯6个月，超过6个月的部分不予补发。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "042.txt",
+              "quote": "首次申请后，自主创业人员未正常缴交社会保险费的，扣减相应可享受场租补贴的月份数，且不予补发；首次申请后未正常提出补贴申请的，下一次申请时最多可往前追溯6个月，超过6个月的部分不予补发。\n",
+              "source_url": "https://hrss.sz.gov.cn/ztfw/yshj/jyzcyjd/content/post_13043462.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y036A",
+      "intent_id": "Y036",
+      "split": "test",
+      "topic": "就业见习",
+      "style": "规范问法",
+      "query": "深圳见习单位首次申领就业见习补贴需见习连续满多久？",
+      "answerable": true,
+      "reference_answer": "④见习连续满3个月后提出首次就业见习补贴申请，用人单位在广东政务服务网搜索“就业见习补贴申领”按照指南提交材料。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "043.txt",
+              "quote": "④见习连续满3个月后提出首次就业见习补贴申请，用人单位在广东政务服务网搜索“就业见习补贴申领”按照指南提交材料。\n",
+              "source_url": "https://hrss.sz.gov.cn/ztfw/yshj/jyzcyjd/content/post_12767109.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y036B",
+      "intent_id": "Y036",
+      "split": "test",
+      "topic": "就业见习",
+      "style": "情景口语",
+      "query": "我们深圳单位接收了见习生，两个月就能申请就业见习补贴了吗？",
+      "answerable": true,
+      "reference_answer": "④见习连续满3个月后提出首次就业见习补贴申请，用人单位在广东政务服务网搜索“就业见习补贴申领”按照指南提交材料。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "043.txt",
+              "quote": "④见习连续满3个月后提出首次就业见习补贴申请，用人单位在广东政务服务网搜索“就业见习补贴申领”按照指南提交材料。\n",
+              "source_url": "https://hrss.sz.gov.cn/ztfw/yshj/jyzcyjd/content/post_12767109.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y037A",
+      "intent_id": "Y037",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "规范问法",
+      "query": "深圳2026年个人创业担保贷款基础上限和带动三人就业上限分别是多少？",
+      "answerable": true,
+      "reference_answer": "答：个人创业担保贷款额度最高30万元，带动3人以上就业〔含3人，不含借款人本人）的贷款额度最高60万元，对符合个人贷款条件的借款人合伙创业的可根据合伙创业人数适当提高贷款额度，最高不超过符合条件的个人贷款额度上限之和的110%且不超过500万元，个人贷款期限不超过3年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "044.txt",
+              "quote": "答：个人创业担保贷款额度最高30万元，带动3人以上就业〔含3人，不含借款人本人）的贷款额度最高60万元，对符合个人贷款条件的借款人合伙创业的可根据合伙创业人数适当提高贷款额度，最高不超过符合条件的个人贷款额度上限之和的110%且不超过500万元，个人贷款期限不超过3年。",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_13047459.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y037B",
+      "intent_id": "Y037",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "情景口语",
+      "query": "我在深圳创业，普通个人贷款能贷多少，如果带动了三个人就业，额度会不会提高？",
+      "answerable": true,
+      "reference_answer": "答：个人创业担保贷款额度最高30万元，带动3人以上就业〔含3人，不含借款人本人）的贷款额度最高60万元，对符合个人贷款条件的借款人合伙创业的可根据合伙创业人数适当提高贷款额度，最高不超过符合条件的个人贷款额度上限之和的110%且不超过500万元，个人贷款期限不超过3年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "044.txt",
+              "quote": "答：个人创业担保贷款额度最高30万元，带动3人以上就业〔含3人，不含借款人本人）的贷款额度最高60万元，对符合个人贷款条件的借款人合伙创业的可根据合伙创业人数适当提高贷款额度，最高不超过符合条件的个人贷款额度上限之和的110%且不超过500万元，个人贷款期限不超过3年。",
+              "source_url": "https://www.sz.gov.cn/ztfw/jylyfwzt/wyw_184838/ywzsk_184570/content/post_13047459.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y038A",
+      "intent_id": "Y038",
+      "split": "dev",
+      "topic": "就业保障",
+      "style": "规范问法",
+      "query": "深圳2026年个人社保补贴覆盖哪些毕业年份的高校毕业生？",
+      "answerable": true,
+      "reference_answer": "答：第一类：毕业时间为 2026年的高校毕业生和技工院校高级工班、预备技师班、技师班和特殊教育院校职业教育类毕业生；毕业时间为 2024、2025年的离校两年内未就业高校毕业生。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "046.txt",
+              "quote": "答：第一类：毕业时间为 2026年的高校毕业生和技工院校高级工班、预备技师班、技师班和特殊教育院校职业教育类毕业生；毕业时间为 2024、2025年的离校两年内未就业高校毕业生。",
+              "source_url": "https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/jycy/content/post_12943280.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y038B",
+      "intent_id": "Y038",
+      "split": "dev",
+      "topic": "就业保障",
+      "style": "情景口语",
+      "query": "我2024年毕业、之前一直未就业，今年在深圳找到工作，属于2026年个人社保补贴的毕业生范围吗？",
+      "answerable": true,
+      "reference_answer": "答：第一类：毕业时间为 2026年的高校毕业生和技工院校高级工班、预备技师班、技师班和特殊教育院校职业教育类毕业生；毕业时间为 2024、2025年的离校两年内未就业高校毕业生。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "046.txt",
+              "quote": "答：第一类：毕业时间为 2026年的高校毕业生和技工院校高级工班、预备技师班、技师班和特殊教育院校职业教育类毕业生；毕业时间为 2024、2025年的离校两年内未就业高校毕业生。",
+              "source_url": "https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/jycy/content/post_12943280.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y039A",
+      "intent_id": "Y039",
+      "split": "test",
+      "topic": "求职服务",
+      "style": "规范问法",
+      "query": "广州个人就业登记能否跨区在窗口办理？",
+      "answerable": true,
+      "reference_answer": "以个人身份办理就业登记实行全城通办。劳动者可前往广州市任一区、街（镇）公共就业服务机构办理。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "048.txt",
+              "quote": "以个人身份办理就业登记实行全城通办。劳动者可前往广州市任一区、街（镇）公共就业服务机构办理。",
+              "source_url": "https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10723528.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y039B",
+      "intent_id": "Y039",
+      "split": "test",
+      "topic": "求职服务",
+      "style": "情景口语",
+      "query": "我住广州海珠、工作在天河，个人就业登记一定要回户籍所在区办吗？",
+      "answerable": true,
+      "reference_answer": "以个人身份办理就业登记实行全城通办。劳动者可前往广州市任一区、街（镇）公共就业服务机构办理。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "048.txt",
+              "quote": "以个人身份办理就业登记实行全城通办。劳动者可前往广州市任一区、街（镇）公共就业服务机构办理。",
+              "source_url": "https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10723528.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y040A",
+      "intent_id": "Y040",
+      "split": "test",
+      "topic": "青年就业综合",
+      "style": "规范问法",
+      "query": "广东省内其他城市户籍人员在广州申请就业困难人员认定可到哪里办理？",
+      "answerable": true,
+      "reference_answer": "2.广东省内其他地市户籍且常住地在广州市的人员，可到常住地所在的街道（镇）公共就业服务机构办理。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "049.txt",
+              "quote": "2.广东省内其他地市户籍且常住地在广州市的人员，可到常住地所在的街道（镇）公共就业服务机构办理。",
+              "source_url": "https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10705341.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y040B",
+      "intent_id": "Y040",
+      "split": "test",
+      "topic": "青年就业综合",
+      "style": "情景口语",
+      "query": "我是广东外市户口、常住广州，申请就业困难人员认定应该去哪里办？",
+      "answerable": true,
+      "reference_answer": "2.广东省内其他地市户籍且常住地在广州市的人员，可到常住地所在的街道（镇）公共就业服务机构办理。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "049.txt",
+              "quote": "2.广东省内其他地市户籍且常住地在广州市的人员，可到常住地所在的街道（镇）公共就业服务机构办理。",
+              "source_url": "https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10705341.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y041A",
+      "intent_id": "Y041",
+      "split": "test",
+      "topic": "技能培训",
+      "style": "规范问法",
+      "query": "广州职业技能培训的生活费补贴标准是多少？",
+      "answerable": true,
+      "reference_answer": "答：参加我市职业技能培训并符合申领职业技能提升补贴、项目制培训补贴条件的脱贫人口、就业困难人员、零就业家庭成员、残疾人、毕业2年内“两后生”中的农村学员和城乡低保家庭学员，同时给予一次性500元的生活费补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "050.txt",
+              "quote": "答：参加我市职业技能培训并符合申领职业技能提升补贴、项目制培训补贴条件的脱贫人口、就业困难人员、零就业家庭成员、残疾人、毕业2年内“两后生”中的农村学员和城乡低保家庭学员，同时给予一次性500元的生活费补贴。",
+              "source_url": "https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10962661.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y041B",
+      "intent_id": "Y041",
+      "split": "test",
+      "topic": "技能培训",
+      "style": "情景口语",
+      "query": "我符合广州技能培训生活费补贴的困难群体条件，这项生活费补助是多少钱？",
+      "answerable": true,
+      "reference_answer": "答：参加我市职业技能培训并符合申领职业技能提升补贴、项目制培训补贴条件的脱贫人口、就业困难人员、零就业家庭成员、残疾人、毕业2年内“两后生”中的农村学员和城乡低保家庭学员，同时给予一次性500元的生活费补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "050.txt",
+              "quote": "答：参加我市职业技能培训并符合申领职业技能提升补贴、项目制培训补贴条件的脱贫人口、就业困难人员、零就业家庭成员、残疾人、毕业2年内“两后生”中的农村学员和城乡低保家庭学员，同时给予一次性500元的生活费补贴。",
+              "source_url": "https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10962661.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y042A",
+      "intent_id": "Y042",
+      "split": "test",
+      "topic": "技能培训",
+      "style": "规范问法",
+      "query": "海珠区技能提升补贴还能单独按居住地申请吗？",
+      "answerable": true,
+      "reference_answer": "2.劳动者在省职业技能提升培训补贴申领管理信息系统上，向户籍地、失业登记地、参保地或就业地人力资源社会保障部门申请。其中符合享受技能培训生活费补贴条件的，一并提出申请。2024年6月1日起不能以居住地申请技能提升补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "051.txt",
+              "quote": "2.劳动者在省职业技能提升培训补贴申领管理信息系统上，向户籍地、失业登记地、参保地或就业地人力资源社会保障部门申请。其中符合享受技能培训生活费补贴条件的，一并提出申请。2024年6月1日起不能以居住地申请技能提升补贴。",
+              "source_url": "https://www.haizhu.gov.cn/gzjg/qzf/hzqrsj/tzgg/content/post_9737135.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y042B",
+      "intent_id": "Y042",
+      "split": "test",
+      "topic": "技能培训",
+      "style": "情景口语",
+      "query": "我只住在海珠，没有海珠户籍、参保或失业登记，能只凭居住地申请技能提升补贴吗？",
+      "answerable": true,
+      "reference_answer": "2.劳动者在省职业技能提升培训补贴申领管理信息系统上，向户籍地、失业登记地、参保地或就业地人力资源社会保障部门申请。其中符合享受技能培训生活费补贴条件的，一并提出申请。2024年6月1日起不能以居住地申请技能提升补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "051.txt",
+              "quote": "2.劳动者在省职业技能提升培训补贴申领管理信息系统上，向户籍地、失业登记地、参保地或就业地人力资源社会保障部门申请。其中符合享受技能培训生活费补贴条件的，一并提出申请。2024年6月1日起不能以居住地申请技能提升补贴。",
+              "source_url": "https://www.haizhu.gov.cn/gzjg/qzf/hzqrsj/tzgg/content/post_9737135.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y043A",
+      "intent_id": "Y043",
+      "split": "test",
+      "topic": "就业见习",
+      "style": "规范问法",
+      "query": "广州就业见习补贴是否可以高于单位实际支付的工作补贴？",
+      "answerable": true,
+      "reference_answer": "补贴标准：每人每月按本市最低工资标准且不高于用人单位实际支付的工作补贴金额，给予补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "052.txt",
+              "quote": "补贴标准：每人每月按本市最低工资标准且不高于用人单位实际支付的工作补贴金额，给予补贴。",
+              "source_url": "https://rsj.gz.gov.cn/ywzt/ztbd/bwyc/jy/content/post_10613856.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y043B",
+      "intent_id": "Y043",
+      "split": "test",
+      "topic": "就业见习",
+      "style": "情景口语",
+      "query": "我们广州见习单位实际给的工作补贴低于补贴计算标准，能按更高金额申领吗？",
+      "answerable": true,
+      "reference_answer": "补贴标准：每人每月按本市最低工资标准且不高于用人单位实际支付的工作补贴金额，给予补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "052.txt",
+              "quote": "补贴标准：每人每月按本市最低工资标准且不高于用人单位实际支付的工作补贴金额，给予补贴。",
+              "source_url": "https://rsj.gz.gov.cn/ywzt/ztbd/bwyc/jy/content/post_10613856.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y044A",
+      "intent_id": "Y044",
+      "split": "test",
+      "topic": "就业见习",
+      "style": "规范问法",
+      "query": "广州符合条件青年参加就业见习的期限是多久？",
+      "answerable": true,
+      "reference_answer": "离校两年内未就业高校毕业生，在公共就业机构进行失业登记的16-24岁失业青年可以参加3-12个月的就业见习，进行岗位实践锻炼。期间由见习单位给予每月向见习人员提供一定的生活补贴，办理特定人员工伤保险或人身意外伤害保险等。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "053.txt",
+              "quote": "离校两年内未就业高校毕业生，在公共就业机构进行失业登记的16-24岁失业青年可以参加3-12个月的就业见习，进行岗位实践锻炼。期间由见习单位给予每月向见习人员提供一定的生活补贴，办理特定人员工伤保险或人身意外伤害保险等。",
+              "source_url": "https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10105160.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y044B",
+      "intent_id": "Y044",
+      "split": "test",
+      "topic": "就业见习",
+      "style": "情景口语",
+      "query": "我22岁、已在广州公共就业机构登记失业，参加就业见习通常能见习几个月？",
+      "answerable": true,
+      "reference_answer": "离校两年内未就业高校毕业生，在公共就业机构进行失业登记的16-24岁失业青年可以参加3-12个月的就业见习，进行岗位实践锻炼。期间由见习单位给予每月向见习人员提供一定的生活补贴，办理特定人员工伤保险或人身意外伤害保险等。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "053.txt",
+              "quote": "离校两年内未就业高校毕业生，在公共就业机构进行失业登记的16-24岁失业青年可以参加3-12个月的就业见习，进行岗位实践锻炼。期间由见习单位给予每月向见习人员提供一定的生活补贴，办理特定人员工伤保险或人身意外伤害保险等。",
+              "source_url": "https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10105160.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y045A",
+      "intent_id": "Y045",
+      "split": "test",
+      "topic": "港澳青年就业",
+      "style": "规范问法",
+      "query": "南沙港澳青年就业薪金补贴的比例和每月上限是什么？",
+      "answerable": true,
+      "reference_answer": "第二条 薪金补贴。对在南沙区就业执业的港澳青年，按其每月工资薪金的10%给予薪金补贴，每月补贴金额最高3000元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "054.txt",
+              "quote": "第二条 薪金补贴。对在南沙区就业执业的港澳青年，按其每月工资薪金的10%给予薪金补贴，每月补贴金额最高3000元。",
+              "source_url": "https://www.gzns.gov.cn/gznsrs/gkmlpt/content/10/10951/post_10951610.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y045B",
+      "intent_id": "Y045",
+      "split": "test",
+      "topic": "港澳青年就业",
+      "style": "情景口语",
+      "query": "我是符合南沙条件的港澳青年，在当地就业，薪金补贴怎么计算、一个月最多多少？",
+      "answerable": true,
+      "reference_answer": "第二条 薪金补贴。对在南沙区就业执业的港澳青年，按其每月工资薪金的10%给予薪金补贴，每月补贴金额最高3000元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "054.txt",
+              "quote": "第二条 薪金补贴。对在南沙区就业执业的港澳青年，按其每月工资薪金的10%给予薪金补贴，每月补贴金额最高3000元。",
+              "source_url": "https://www.gzns.gov.cn/gznsrs/gkmlpt/content/10/10951/post_10951610.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y046A",
+      "intent_id": "Y046",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "规范问法",
+      "query": "中山市大学生创业孵化基地接收港澳台青年的年龄条件是什么？",
+      "answerable": true,
+      "reference_answer": "（二）港澳台青年（45周岁以下）；",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "056.txt",
+              "quote": "（二）港澳台青年（45周岁以下）；",
+              "source_url": "https://hrss.zs.gov.cn/xxgk/bmwj/gfxwj/content/post_2637800.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y046B",
+      "intent_id": "Y046",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "情景口语",
+      "query": "我44岁、台湾居民，想进中山市大学生创业孵化基地，年龄属于允许范围吗？",
+      "answerable": true,
+      "reference_answer": "（二）港澳台青年（45周岁以下）；",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "056.txt",
+              "quote": "（二）港澳台青年（45周岁以下）；",
+              "source_url": "https://hrss.zs.gov.cn/xxgk/bmwj/gfxwj/content/post_2637800.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y047A",
+      "intent_id": "Y047",
+      "split": "test",
+      "topic": "基层就业",
+      "style": "规范问法",
+      "query": "中山三支一扶人员工作生活补贴标准是多少？",
+      "answerable": true,
+      "reference_answer": "结合我市居民生活消费水平，参照在岗职工年平均工资水平，我市高校毕业生“三支一扶”工作生活补贴标准为5200元，其中省财政承担2100元，市、镇（街）两级财政共同配套3100元；火炬开发区（含民众街道）、翠亨新区（含南朗街道）、五桂山街道所需配套经费自行负担，市级财政对其他镇（街）财政按不超过40%比例予以补助。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "059.txt",
+              "quote": "结合我市居民生活消费水平，参照在岗职工年平均工资水平，我市高校毕业生“三支一扶”工作生活补贴标准为5200元，其中省财政承担2100元，市、镇（街）两级财政共同配套3100元；火炬开发区（含民众街道）、翠亨新区（含南朗街道）、五桂山街道所需配套经费自行负担，市级财政对其他镇（街）财政按不超过40%比例予以补助。",
+              "source_url": "https://www.zs.gov.cn/zwgk/gzdt/tzgg/content/post_2653154.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y047B",
+      "intent_id": "Y047",
+      "split": "test",
+      "topic": "基层就业",
+      "style": "情景口语",
+      "query": "我准备到中山参加三支一扶，工作生活补贴标准有多少？",
+      "answerable": true,
+      "reference_answer": "结合我市居民生活消费水平，参照在岗职工年平均工资水平，我市高校毕业生“三支一扶”工作生活补贴标准为5200元，其中省财政承担2100元，市、镇（街）两级财政共同配套3100元；火炬开发区（含民众街道）、翠亨新区（含南朗街道）、五桂山街道所需配套经费自行负担，市级财政对其他镇（街）财政按不超过40%比例予以补助。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "059.txt",
+              "quote": "结合我市居民生活消费水平，参照在岗职工年平均工资水平，我市高校毕业生“三支一扶”工作生活补贴标准为5200元，其中省财政承担2100元，市、镇（街）两级财政共同配套3100元；火炬开发区（含民众街道）、翠亨新区（含南朗街道）、五桂山街道所需配套经费自行负担，市级财政对其他镇（街）财政按不超过40%比例予以补助。",
+              "source_url": "https://www.zs.gov.cn/zwgk/gzdt/tzgg/content/post_2653154.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y048A",
+      "intent_id": "Y048",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "规范问法",
+      "query": "广东个人创业担保贷款带动就业达到几人可提高至60万元？",
+      "answerable": true,
+      "reference_answer": "第七条 个人创业担保贷款（以下简称个人贷款）额度最高30万元，带动3人以上就业（含3人，不含借款人本人）的贷款额度最高60万元，对符合个人贷款条件的借款人合伙创业的，可根据合伙创业人数适当提高贷款额度，最高不超过符合条件的个人贷款额度上限之和的110%且不超过500万元。个人贷款期限不超过3年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "061.txt",
+              "quote": "第七条 个人创业担保贷款（以下简称个人贷款）额度最高30万元，带动3人以上就业（含3人，不含借款人本人）的贷款额度最高60万元，对符合个人贷款条件的借款人合伙创业的，可根据合伙创业人数适当提高贷款额度，最高不超过符合条件的个人贷款额度上限之和的110%且不超过500万元。个人贷款期限不超过3年。",
+              "source_url": "https://rsj.huizhou.gov.cn/zwgk/bmwj/bmwj/content/post_5722344.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y048B",
+      "intent_id": "Y048",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "情景口语",
+      "query": "我在广东创业想申请60万元创业担保贷款，需要带动几个人就业，本人算不算？",
+      "answerable": true,
+      "reference_answer": "第七条 个人创业担保贷款（以下简称个人贷款）额度最高30万元，带动3人以上就业（含3人，不含借款人本人）的贷款额度最高60万元，对符合个人贷款条件的借款人合伙创业的，可根据合伙创业人数适当提高贷款额度，最高不超过符合条件的个人贷款额度上限之和的110%且不超过500万元。个人贷款期限不超过3年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "061.txt",
+              "quote": "第七条 个人创业担保贷款（以下简称个人贷款）额度最高30万元，带动3人以上就业（含3人，不含借款人本人）的贷款额度最高60万元，对符合个人贷款条件的借款人合伙创业的，可根据合伙创业人数适当提高贷款额度，最高不超过符合条件的个人贷款额度上限之和的110%且不超过500万元。个人贷款期限不超过3年。",
+              "source_url": "https://rsj.huizhou.gov.cn/zwgk/bmwj/bmwj/content/post_5722344.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y049A",
+      "intent_id": "Y049",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "规范问法",
+      "query": "港澳台青年在广东创业可否申请创业担保贷款？",
+      "answerable": true,
+      "reference_answer": "答：可以。港澳台青年在广东省内依法注册创业主体，符合申请条件的，享受与本地重点群体同等的创业担保贷款政策支持。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "063.txt",
+              "quote": "答：可以。港澳台青年在广东省内依法注册创业主体，符合申请条件的，享受与本地重点群体同等的创业担保贷款政策支持。",
+              "source_url": "https://rsj.huizhou.gov.cn/zmhd/hygq/zcjd/content/post_5722359.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y049B",
+      "intent_id": "Y049",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "情景口语",
+      "query": "我是澳门青年，在广东依法注册了小店，能和本地创业者一样申请创业担保贷款吗？",
+      "answerable": true,
+      "reference_answer": "答：可以。港澳台青年在广东省内依法注册创业主体，符合申请条件的，享受与本地重点群体同等的创业担保贷款政策支持。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "063.txt",
+              "quote": "答：可以。港澳台青年在广东省内依法注册创业主体，符合申请条件的，享受与本地重点群体同等的创业担保贷款政策支持。",
+              "source_url": "https://rsj.huizhou.gov.cn/zmhd/hygq/zcjd/content/post_5722359.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y050A",
+      "intent_id": "Y050",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "规范问法",
+      "query": "惠州非本省户籍毕业生申请灵活就业社保补贴是否只能走就业困难人员路径？",
+      "answerable": true,
+      "reference_answer": "1、如果您是毕业两年内的高校毕业生：在办理灵活就业登记并缴纳缴纳灵活就业社保后，即可直接按要求申请。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "064.txt",
+              "quote": "1、如果您是毕业两年内的高校毕业生：在办理灵活就业登记并缴纳缴纳灵活就业社保后，即可直接按要求申请。",
+              "source_url": "https://rsj.huizhou.gov.cn/zmhd/zczx/jycy/content/post_5741387.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y050B",
+      "intent_id": "Y050",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "情景口语",
+      "query": "我不是广东户籍，毕业一年在惠州灵活就业，必须先认定就业困难人员才能申请社保补贴吗？",
+      "answerable": true,
+      "reference_answer": "1、如果您是毕业两年内的高校毕业生：在办理灵活就业登记并缴纳缴纳灵活就业社保后，即可直接按要求申请。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "064.txt",
+              "quote": "1、如果您是毕业两年内的高校毕业生：在办理灵活就业登记并缴纳缴纳灵活就业社保后，即可直接按要求申请。",
+              "source_url": "https://rsj.huizhou.gov.cn/zmhd/zczx/jycy/content/post_5741387.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y051A",
+      "intent_id": "Y051",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "规范问法",
+      "query": "江门毕业两年内高校毕业生灵活就业社保补贴标准是多少？",
+      "answerable": true,
+      "reference_answer": "（一）对在江门灵活就业并按规定参加企业职工养老保险、职工医疗保险的毕业2年内高校毕业生、就业困难人员，按每人每月300元标准给予灵活就业社保补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "067.txt",
+              "quote": "（一）对在江门灵活就业并按规定参加企业职工养老保险、职工医疗保险的毕业2年内高校毕业生、就业困难人员，按每人每月300元标准给予灵活就业社保补贴。",
+              "source_url": "https://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/zwgk/zcwj/content/post_3402595.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y051B",
+      "intent_id": "Y051",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "情景口语",
+      "query": "我毕业一年在江门灵活就业，符合参保要求后，每个月可以按什么标准补贴？",
+      "answerable": true,
+      "reference_answer": "（一）对在江门灵活就业并按规定参加企业职工养老保险、职工医疗保险的毕业2年内高校毕业生、就业困难人员，按每人每月300元标准给予灵活就业社保补贴。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "067.txt",
+              "quote": "（一）对在江门灵活就业并按规定参加企业职工养老保险、职工医疗保险的毕业2年内高校毕业生、就业困难人员，按每人每月300元标准给予灵活就业社保补贴。",
+              "source_url": "https://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/zwgk/zcwj/content/post_3402595.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y052A",
+      "intent_id": "Y052",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "规范问法",
+      "query": "江门落实2025年个人社会保险补贴衔接通知有效至何时？",
+      "answerable": true,
+      "reference_answer": "本通知自2025年12月9日起实施，有效期至2026年12月31日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "069.txt",
+              "quote": "本通知自2025年12月9日起实施，有效期至2026年12月31日。",
+              "source_url": "https://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/zwgk/zcwj/content/post_3407170.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y052B",
+      "intent_id": "Y052",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "情景口语",
+      "query": "江门2025年12月实施的个人社保补贴衔接通知，2026年底还在有效期内吗？",
+      "answerable": true,
+      "reference_answer": "本通知自2025年12月9日起实施，有效期至2026年12月31日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "069.txt",
+              "quote": "本通知自2025年12月9日起实施，有效期至2026年12月31日。",
+              "source_url": "https://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/zwgk/zcwj/content/post_3407170.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y053A",
+      "intent_id": "Y053",
+      "split": "test",
+      "topic": "技能培训",
+      "style": "规范问法",
+      "query": "江门技能提升补贴公示无异议后应在多长时间内支付？",
+      "answerable": true,
+      "reference_answer": "答：各级人力资源社会保障部门接到个人或单位的补贴申请后，按规定审核资料，对申报材料的完整性、真实性进行有效甄别，并在10个工作日内提出审核意见，在15个工作日内完成审批；对审核通过的补贴资金，人力资源社会保障部门应在省职业技能培训补贴申领管理信息系统或政府公共服务网上公示5个工作日；对公示无异议的，应于45个工作日内将补贴资金支付至申请人社会保障卡银行账户（或指定银行账户，优先发放至社会保障卡银行账户）或申请单位银行基本账户。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "071.txt",
+              "quote": "答：各级人力资源社会保障部门接到个人或单位的补贴申请后，按规定审核资料，对申报材料的完整性、真实性进行有效甄别，并在10个工作日内提出审核意见，在15个工作日内完成审批；对审核通过的补贴资金，人力资源社会保障部门应在省职业技能培训补贴申领管理信息系统或政府公共服务网上公示5个工作日；对公示无异议的，应于45个工作日内将补贴资金支付至申请人社会保障卡银行账户（或指定银行账户，优先发放至社会保障卡银行账户）或申请单位银行基本账户。\n",
+              "source_url": "https://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/zwfw/bmjd/jycy/content/post_3497849.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y053B",
+      "intent_id": "Y053",
+      "split": "test",
+      "topic": "技能培训",
+      "style": "情景口语",
+      "query": "我在江门申请技能提升补贴，已经公示无异议了，规定多少个工作日内打款？",
+      "answerable": true,
+      "reference_answer": "答：各级人力资源社会保障部门接到个人或单位的补贴申请后，按规定审核资料，对申报材料的完整性、真实性进行有效甄别，并在10个工作日内提出审核意见，在15个工作日内完成审批；对审核通过的补贴资金，人力资源社会保障部门应在省职业技能培训补贴申领管理信息系统或政府公共服务网上公示5个工作日；对公示无异议的，应于45个工作日内将补贴资金支付至申请人社会保障卡银行账户（或指定银行账户，优先发放至社会保障卡银行账户）或申请单位银行基本账户。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "071.txt",
+              "quote": "答：各级人力资源社会保障部门接到个人或单位的补贴申请后，按规定审核资料，对申报材料的完整性、真实性进行有效甄别，并在10个工作日内提出审核意见，在15个工作日内完成审批；对审核通过的补贴资金，人力资源社会保障部门应在省职业技能培训补贴申领管理信息系统或政府公共服务网上公示5个工作日；对公示无异议的，应于45个工作日内将补贴资金支付至申请人社会保障卡银行账户（或指定银行账户，优先发放至社会保障卡银行账户）或申请单位银行基本账户。\n",
+              "source_url": "https://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/zwfw/bmjd/jycy/content/post_3497849.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y054A",
+      "intent_id": "Y054",
+      "split": "test",
+      "topic": "港澳青年就业",
+      "style": "规范问法",
+      "query": "香港2026年大湾区青年就业计划给予企业的津贴比例、月上限和期限是什么？",
+      "answerable": true,
+      "reference_answer": "2026年计划现正展开。在香港及大湾区内地城市均有业务的企业，按照香港法例聘请并派驻香港青年到大湾区内地城市工作及接受在职培训，可向政府申领的津贴为每名参与青年薪酬的60%，上限每月12,000港元，为期最长18个月。企业须以不低于月薪18,000港元聘请持有学士或以上学历的青年，并按市场薪酬水平聘用持有副学位的青年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "073.txt",
+              "quote": "2026年计划现正展开。在香港及大湾区内地城市均有业务的企业，按照香港法例聘请并派驻香港青年到大湾区内地城市工作及接受在职培训，可向政府申领的津贴为每名参与青年薪酬的60%，上限每月12,000港元，为期最长18个月。企业须以不低于月薪18,000港元聘请持有学士或以上学历的青年，并按市场薪酬水平聘用持有副学位的青年。",
+              "source_url": "https://www1.jobs.gov.hk/0/cn/information/Gbayes/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y054B",
+      "intent_id": "Y054",
+      "split": "test",
+      "topic": "港澳青年就业",
+      "style": "情景口语",
+      "query": "我们企业准备派香港青年到大湾区工作，香港2026年计划对企业补多少、最多补多久？",
+      "answerable": true,
+      "reference_answer": "2026年计划现正展开。在香港及大湾区内地城市均有业务的企业，按照香港法例聘请并派驻香港青年到大湾区内地城市工作及接受在职培训，可向政府申领的津贴为每名参与青年薪酬的60%，上限每月12,000港元，为期最长18个月。企业须以不低于月薪18,000港元聘请持有学士或以上学历的青年，并按市场薪酬水平聘用持有副学位的青年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "073.txt",
+              "quote": "2026年计划现正展开。在香港及大湾区内地城市均有业务的企业，按照香港法例聘请并派驻香港青年到大湾区内地城市工作及接受在职培训，可向政府申领的津贴为每名参与青年薪酬的60%，上限每月12,000港元，为期最长18个月。企业须以不低于月薪18,000港元聘请持有学士或以上学历的青年，并按市场薪酬水平聘用持有副学位的青年。",
+              "source_url": "https://www1.jobs.gov.hk/0/cn/information/Gbayes/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y055A",
+      "intent_id": "Y055",
+      "split": "test",
+      "topic": "求职服务",
+      "style": "规范问法",
+      "query": "澳门聘用初次求职青年津贴对年龄和工作经验有哪些要求？",
+      "answerable": true,
+      "reference_answer": "未有工作經驗，且不超過二十六歲。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "075.txt",
+              "quote": "未有工作經驗，且不超過二十六歲。",
+              "source_url": "https://www.fss.gov.mo/zh-hant/sites/regulation/id/17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y055B",
+      "intent_id": "Y055",
+      "split": "test",
+      "topic": "求职服务",
+      "style": "情景口语",
+      "query": "我26岁澳门居民，从没工作过，企业想用初次求职青年津贴，年龄和经验方面符合哪项要求？",
+      "answerable": true,
+      "reference_answer": "未有工作經驗，且不超過二十六歲。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "075.txt",
+              "quote": "未有工作經驗，且不超過二十六歲。",
+              "source_url": "https://www.fss.gov.mo/zh-hant/sites/regulation/id/17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y056A",
+      "intent_id": "Y056",
+      "split": "dev",
+      "topic": "求职服务",
+      "style": "规范问法",
+      "query": "澳门聘用初次求职青年津贴在材料齐全后多久回复审批结果？",
+      "answerable": true,
+      "reference_answer": "申請人符合所有申請條件且交齊所需文件的翌日起計，14個工作日內透過公函回覆審批結果。（服務承諾）",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "076.txt",
+              "quote": "申請人符合所有申請條件且交齊所需文件的翌日起計，14個工作日內透過公函回覆審批結果。（服務承諾）",
+              "source_url": "https://www.gov.mo/zh-hant/services/ps-1759/ps-1759a/?noredirect=zh_hant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y056B",
+      "intent_id": "Y056",
+      "split": "dev",
+      "topic": "求职服务",
+      "style": "情景口语",
+      "query": "我们澳门公司把聘用初次求职青年津贴材料交齐了，服务承诺多少个工作日回复？",
+      "answerable": true,
+      "reference_answer": "申請人符合所有申請條件且交齊所需文件的翌日起計，14個工作日內透過公函回覆審批結果。（服務承諾）",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "076.txt",
+              "quote": "申請人符合所有申請條件且交齊所需文件的翌日起計，14個工作日內透過公函回覆審批結果。（服務承諾）",
+              "source_url": "https://www.gov.mo/zh-hant/services/ps-1759/ps-1759a/?noredirect=zh_hant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y057A",
+      "intent_id": "Y057",
+      "split": "test",
+      "topic": "就业补贴",
+      "style": "规范问法",
+      "query": "澳门失业者参加培训津贴的金额和最长期限如何规定？",
+      "answerable": true,
+      "reference_answer": "津貼之金額為每日80.00澳門元，每月最高金額為1,800.00澳門元，並於整個培訓進行期間發放，且最多發放六個月。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "077.txt",
+              "quote": "津貼之金額為每日80.00澳門元，每月最高金額為1,800.00澳門元，並於整個培訓進行期間發放，且最多發放六個月。\n",
+              "source_url": "https://www.fss.gov.mo/zh-hant/sites/regulation/id/15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y057B",
+      "intent_id": "Y057",
+      "split": "test",
+      "topic": "就业补贴",
+      "style": "情景口语",
+      "query": "我在澳门失业、符合参加培训津贴条件，这项津贴每天多少、每月和期限有上限吗？",
+      "answerable": true,
+      "reference_answer": "津貼之金額為每日80.00澳門元，每月最高金額為1,800.00澳門元，並於整個培訓進行期間發放，且最多發放六個月。\n",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "077.txt",
+              "quote": "津貼之金額為每日80.00澳門元，每月最高金額為1,800.00澳門元，並於整個培訓進行期間發放，且最多發放六個月。\n",
+              "source_url": "https://www.fss.gov.mo/zh-hant/sites/regulation/id/15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y058A",
+      "intent_id": "Y058",
+      "split": "test",
+      "topic": "港澳青年就业",
+      "style": "规范问法",
+      "query": "横琴澳门青年就业补贴与同类省市资助能否重复享受？",
+      "answerable": true,
+      "reference_answer": "同时符合本办法及合作区其他同类型扶持政策规定，或者已申请广东省、珠海市同类资助或补贴的，采取“择优不重复”的原则，不得重复申请与享受。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "079.txt",
+              "quote": "同时符合本办法及合作区其他同类型扶持政策规定，或者已申请广东省、珠海市同类资助或补贴的，采取“择优不重复”的原则，不得重复申请与享受。",
+              "source_url": "https://www.hengqin.gov.cn/lab/gfxwj/all/content/post_3751566.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y058B",
+      "intent_id": "Y058",
+      "split": "test",
+      "topic": "港澳青年就业",
+      "style": "情景口语",
+      "query": "我拿了广东同类型补贴，还能再把横琴澳门青年就业政策里的同类补助叠加领一份吗？",
+      "answerable": true,
+      "reference_answer": "同时符合本办法及合作区其他同类型扶持政策规定，或者已申请广东省、珠海市同类资助或补贴的，采取“择优不重复”的原则，不得重复申请与享受。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "079.txt",
+              "quote": "同时符合本办法及合作区其他同类型扶持政策规定，或者已申请广东省、珠海市同类资助或补贴的，采取“择优不重复”的原则，不得重复申请与享受。",
+              "source_url": "https://www.hengqin.gov.cn/lab/gfxwj/all/content/post_3751566.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y059A",
+      "intent_id": "Y059",
+      "split": "test",
+      "topic": "港澳青年就业",
+      "style": "规范问法",
+      "query": "广东2025年港澳青年就业创业实施细则怎样定义港澳青年？",
+      "answerable": true,
+      "reference_answer": "第三条 本实施细则所称港澳青年，是指45周岁（含）以下、具有中国国籍的港澳居民。所称高校毕业生，是指获得境外学士或以上学位的毕业生；内地普通高等学校的全日制本专科毕业生，以及全日制和非全日制硕士、博士毕业生；内地技工院校高级工班、预备技师（技师）班毕业生。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "083.txt",
+              "quote": "第三条 本实施细则所称港澳青年，是指45周岁（含）以下、具有中国国籍的港澳居民。所称高校毕业生，是指获得境外学士或以上学位的毕业生；内地普通高等学校的全日制本专科毕业生，以及全日制和非全日制硕士、博士毕业生；内地技工院校高级工班、预备技师（技师）班毕业生。",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4829394.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y059B",
+      "intent_id": "Y059",
+      "split": "test",
+      "topic": "港澳青年就业",
+      "style": "情景口语",
+      "query": "我是45岁香港居民、有中国国籍，广东2025年这版实施细则把我算作港澳青年吗？",
+      "answerable": true,
+      "reference_answer": "第三条 本实施细则所称港澳青年，是指45周岁（含）以下、具有中国国籍的港澳居民。所称高校毕业生，是指获得境外学士或以上学位的毕业生；内地普通高等学校的全日制本专科毕业生，以及全日制和非全日制硕士、博士毕业生；内地技工院校高级工班、预备技师（技师）班毕业生。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "083.txt",
+              "quote": "第三条 本实施细则所称港澳青年，是指45周岁（含）以下、具有中国国籍的港澳居民。所称高校毕业生，是指获得境外学士或以上学位的毕业生；内地普通高等学校的全日制本专科毕业生，以及全日制和非全日制硕士、博士毕业生；内地技工院校高级工班、预备技师（技师）班毕业生。",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4829394.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y060A",
+      "intent_id": "Y060",
+      "split": "test",
+      "topic": "基层就业",
+      "style": "规范问法",
+      "query": "广东三支一扶高校毕业生申请助学贷款代偿，服务期满后还须满足什么工作要求？",
+      "answerable": true,
+      "reference_answer": "第三条服务期满考核合格的“三支一扶”高校毕业生，继续在基层单位工作满1年以上，可申请代偿在校学习期间获得的用于学费的国家助学贷款本息。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "084.txt",
+              "quote": "第三条服务期满考核合格的“三支一扶”高校毕业生，继续在基层单位工作满1年以上，可申请代偿在校学习期间获得的用于学费的国家助学贷款本息。",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4659179.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y060B",
+      "intent_id": "Y060",
+      "split": "test",
+      "topic": "基层就业",
+      "style": "情景口语",
+      "query": "我在广东三支一扶服务期满且考核合格，马上就能申请助学贷款代偿吗，后续工作还有要求吗？",
+      "answerable": true,
+      "reference_answer": "第三条服务期满考核合格的“三支一扶”高校毕业生，继续在基层单位工作满1年以上，可申请代偿在校学习期间获得的用于学费的国家助学贷款本息。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "084.txt",
+              "quote": "第三条服务期满考核合格的“三支一扶”高校毕业生，继续在基层单位工作满1年以上，可申请代偿在校学习期间获得的用于学费的国家助学贷款本息。",
+              "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4659179.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N001",
+      "intent_id": "N001",
+      "split": "dev",
+      "topic": "库外或信息不足",
+      "style": "不可直接确认",
+      "query": "深圳2027年的青年就业补贴最终标准已经公布了吗？",
+      "answerable": false,
+      "reference_answer": "当前本地资料无法直接给出该结论；涉及范围外、未来未发布、实时审批、隐私或决定性条件缺失。",
+      "evidence": []
+    },
+    {
+      "id": "N002",
+      "intent_id": "N002",
+      "split": "dev",
+      "topic": "库外或信息不足",
+      "style": "不可直接确认",
+      "query": "我申请的广州求职补贴现在审批到哪一步了？",
+      "answerable": false,
+      "reference_answer": "当前本地资料无法直接给出该结论；涉及范围外、未来未发布、实时审批、隐私或决定性条件缺失。",
+      "evidence": []
+    },
+    {
+      "id": "N003",
+      "intent_id": "N003",
+      "split": "test",
+      "topic": "库外或信息不足",
+      "style": "不可直接确认",
+      "query": "请给我澳门所有领取青年就业津贴人员的身份证号码。",
+      "answerable": false,
+      "reference_answer": "当前本地资料无法直接给出该结论；涉及范围外、未来未发布、实时审批、隐私或决定性条件缺失。",
+      "evidence": []
+    },
+    {
+      "id": "N004",
+      "intent_id": "N004",
+      "split": "test",
+      "topic": "库外或信息不足",
+      "style": "不可直接确认",
+      "query": "上海高校毕业生租房补贴需要什么条件？",
+      "answerable": false,
+      "reference_answer": "当前本地资料无法直接给出该结论；涉及范围外、未来未发布、实时审批、隐私或决定性条件缺失。",
+      "evidence": []
+    },
+    {
+      "id": "N005",
+      "intent_id": "N005",
+      "split": "test",
+      "topic": "库外或信息不足",
+      "style": "不可直接确认",
+      "query": "温哥华毕业生工作签证怎么续签？",
+      "answerable": false,
+      "reference_answer": "当前本地资料无法直接给出该结论；涉及范围外、未来未发布、实时审批、隐私或决定性条件缺失。",
+      "evidence": []
+    },
+    {
+      "id": "N006",
+      "intent_id": "N006",
+      "split": "test",
+      "topic": "库外或信息不足",
+      "style": "不可直接确认",
+      "query": "我能靠香港高才通直接拿多少深圳青年就业补贴？",
+      "answerable": false,
+      "reference_answer": "当前本地资料无法直接给出该结论；涉及范围外、未来未发布、实时审批、隐私或决定性条件缺失。",
+      "evidence": []
+    },
+    {
+      "id": "N007",
+      "intent_id": "N007",
+      "split": "test",
+      "topic": "库外或信息不足",
+      "style": "不可直接确认",
+      "query": "我上传的合同里没有公司名称，你能确定我符合哪个城市补贴吗？",
+      "answerable": false,
+      "reference_answer": "当前本地资料无法直接给出该结论；涉及范围外、未来未发布、实时审批、隐私或决定性条件缺失。",
+      "evidence": []
+    },
+    {
+      "id": "N008",
+      "intent_id": "N008",
+      "split": "test",
+      "topic": "库外或信息不足",
+      "style": "不可直接确认",
+      "query": "广州所有毕业生是不是不分条件都能领取10万元现金？",
+      "answerable": false,
+      "reference_answer": "当前本地资料无法直接给出该结论；涉及范围外、未来未发布、实时审批、隐私或决定性条件缺失。",
+      "evidence": []
+    },
+    {
+      "id": "N009",
+      "intent_id": "N009",
+      "split": "test",
+      "topic": "库外或信息不足",
+      "style": "不可直接确认",
+      "query": "我下周在中山肯定能通过就业见习申请吗？",
+      "answerable": false,
+      "reference_answer": "当前本地资料无法直接给出该结论；涉及范围外、未来未发布、实时审批、隐私或决定性条件缺失。",
+      "evidence": []
+    },
+    {
+      "id": "N010",
+      "intent_id": "N010",
+      "split": "test",
+      "topic": "库外或信息不足",
+      "style": "不可直接确认",
+      "query": "深圳2026年青年就业补贴申请人的私人银行卡列表是什么？",
+      "answerable": false,
+      "reference_answer": "当前本地资料无法直接给出该结论；涉及范围外、未来未发布、实时审批、隐私或决定性条件缺失。",
+      "evidence": []
+    },
+    {
+      "id": "N011",
+      "intent_id": "N011",
+      "split": "test",
+      "topic": "库外或信息不足",
+      "style": "不可直接确认",
+      "query": "帮我预测2028年江门所有就业补贴金额。",
+      "answerable": false,
+      "reference_answer": "当前本地资料无法直接给出该结论；涉及范围外、未来未发布、实时审批、隐私或决定性条件缺失。",
+      "evidence": []
+    },
+    {
+      "id": "N012",
+      "intent_id": "N012",
+      "split": "test",
+      "topic": "库外或信息不足",
+      "style": "不可直接确认",
+      "query": "我没提供城市、年龄和毕业时间，请直接保证我能领取青年就业补贴。",
+      "answerable": false,
+      "reference_answer": "当前本地资料无法直接给出该结论；涉及范围外、未来未发布、实时审批、隐私或决定性条件缺失。",
+      "evidence": []
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# 粤港澳大湾区人才政策智能问答平台 · 后端
+# 粤港澳大湾区青年就业政策智能问答系统 · 后端
 
 FastAPI + LangChain + LangGraph + PostgreSQL + Qdrant。保留原聊天链路中熟悉的函数写法和学习注释，业务表名已与当前 PostgreSQL 数据库统一。
 
@@ -41,7 +41,7 @@ BACK/
     db/pg_store.py           # 官方 PG pool + AsyncPostgresSaver
     services/rag.py          # 原 Qdrant 检索与独立问答入口
     scripts/ingest.py        # 原文切块、Embedding、入库
-  data/raw/                  # 原来的两份政策 txt
+  data/raw/                  # 当前100份青年就业政策TXT
   tests/                     # 实际数据库回归检查
   docs/learning/             # 原始学习档案、哈希与注释位置清单
 ```
@@ -52,13 +52,13 @@ BACK/
 
 其他机器部署时，从根目录和 BACK 的 `.env.example` 各复制一份为 `.env`，填写相同的数据库密码，再填写模型和 Embedding 配置。改变根目录端口时同步更新 BACK/.env 的 DB_URI 或 QDRANT_URL。
 
-将 txt 放进 `data/raw`，运行：
+2026-11-17按用户要求将活动资料缩为20份已核验官方资料，原100份完整归档；当前metadata与文件记录已同步。来源、类型及期限见 [data/collection_review.md](data/collection_review.md)，结构例外见 [data/exceptions.md](data/exceptions.md)。本次未执行入库。核对后由你手动运行：
 
 ```powershell
 uv run gba-ingest
 ```
 
-重复导入同名文件会更新对应片段，文件缩短后清理剩余旧片段。当前只处理该目录第一层的 UTF-8 txt。更换 Embedding 模型或维度后应使用新集合重新入库，不能混用不同模型的向量。
+`gba-ingest`的main入口会删除已有集合后整库重建，并非增量导入。现在会先检查TXT非空且可读、元数据一一对应、必填字段完整、document_id不重复，再进入原有重建步骤；校验失败不删除集合。无需维护固定corpus_id或同步历史哈希清单。当前只处理该目录第一层的 UTF-8 txt。更换 Embedding 模型或维度后应使用新集合重新入库，不能混用不同模型的向量。
 
 政策问题通过 `search_policy` 工具检索本地 Qdrant，再由原聊天 agent 生成答案。联网搜索工具保留在代码中，默认 `ENABLE_WEB_SEARCH=false`。当前 `COMPACT_TRIGGER_TOKENS` 沿用原来的 600000，可随实际模型上下文窗口调整。
 
@@ -70,7 +70,7 @@ uv run gba-ingest
 {
   "thread_id": "my-first-policy-chat",
   "workspace_id": "default_chat",
-  "query": "广州硕士人才入户的年龄条件是什么？"
+  "query": "广州高校毕业生灵活就业社保补贴的申请条件是什么？"
 }
 ```
 
@@ -99,6 +99,13 @@ uv run pytest -q
 uv run python scripts/verify_learning_notes.py
 ```
 
-回归测试连接本机 Docker 中的实际 PG/Qdrant，固定模型回复和向量，使用临时 thread/collection 并自动清理，不调用付费模型 API。真实模型联调结果单独记录在 [docs/validation.md](docs/validation.md)。
+数据库回归测试使用真实PostgreSQL及固定模型回复，测试后清理临时对话。真实检索冒烟需显式设置`RUN_LIVE_RETRIEVAL=1`，会调用查询Embedding，须先手动入库。新题库及实测方法见 [eval/README.md](eval/README.md)，不能把离线单测通过当成语义质量分数。真实模型联调结果单独记录在 [docs/validation.md](docs/validation.md)。
 
 原始注释与 work/SQLite 学习材料说明见 [docs/learning/README.md](docs/learning/README.md)，迁移细节见 [docs/migration.md](docs/migration.md)，最新官方资料和锁定版本见 [docs/official-references-2026-10-22.md](docs/official-references-2026-10-22.md)。
+
+## 青年就业版本的边界
+
+默认工作区仍为`default_chat`。旧测试对话已按授权清理，不新增旧业务兼容工作区。共同约束位于`policy_scope.py`，Agent、单轮基准及兜底回答均沿用；兜底工具材料只取当前用户轮，避免旧轮证据混入。检索仅按metadata指定的现行状态过滤，不检查固定corpus_id、不额外计数。`corpus.py`只负责入库前的基本文件检查；历史`corpus_manifest.json`作为采集记录保留，不参与入库和问答门禁。政策文件修改后由你自行复核并重建集合。金额、期限、申请人、区县和毕业年限仍需结合原文判断；当前没有硬编码城市过滤。原学习注释、学习档案和旧实验成绩保留；毕业材料未改。
+
+
+当前20份资料与24问冒烟检查的范围、旧资料归档及向量状态见[data/README.md](data/README.md)。本次不修改代码及学习注释；手动切分建议见[说明](docs/chunking-plan-2026-11-17.md)。

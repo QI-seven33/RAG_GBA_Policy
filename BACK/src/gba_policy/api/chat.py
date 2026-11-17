@@ -2,6 +2,7 @@
 import json
 import asyncio
 import logging
+from contextlib import aclosing
 from typing import Literal
 
 from fastapi import APIRouter, Request
@@ -67,6 +68,13 @@ async def chat_sse(req: ChatRequest, request: Request):
     # 在开始流式响应前检查工作区，让无效请求得到真实 HTTP 错误码。
     await get_workspace(req.workspace_id)
 
+    # 在 SSE 开始前校验附件，错误会作为 HTTP 状态码返回。
+    if req.attachment_ids:
+        from gba_policy.attachments.store import validate_refs
+        import re
+        main_thread = re.split(r"_b\d+_", req.thread_id)[0]
+        await validate_refs(req.attachment_ids, req.workspace_id, main_thread, req.draft_id)
+
     # 解析真正的执行 thread：如果传的是主 thread，用 active leaf 覆盖
     # 寻找活跃会话
     async def resolve_leaf():
@@ -76,7 +84,7 @@ async def chat_sse(req: ChatRequest, request: Request):
         try:
             leaf = await resolve_leaf()
             # 调用 chat_stream 函数，生成流式事件
-            async for evt in chat_stream(
+            stream = chat_stream(
                 req.query,
                 leaf,
                 workspace_id=req.workspace_id,
@@ -84,18 +92,23 @@ async def chat_sse(req: ChatRequest, request: Request):
                 human_version_num=req.human_version_num,
                 assistant_version_group_id=req.assistant_version_group_id,
                 assistant_version_num=req.assistant_version_num,
-            ):
-                if await request.is_disconnected():
-                    logger.info(f"客户端断开，停止生成: thread_id={leaf}")
-                    break
-                # 把前面拿到的事件字典序列化成 JSON 字符串，准备发给客户端（通常是 SSE 帧）
-                payload = json.dumps(evt, ensure_ascii=False)
-                event_name = {
-                    "text": "message",
-                    "tool_call": "tool_call",
-                    "tool_result": "tool_result",
-                }[evt["type"]]
-                yield f"event: {event_name}\ndata: {payload}\n\n"
+                attachment_ids=req.attachment_ids,
+                draft_id=req.draft_id,
+            )
+            async with aclosing(stream):
+                async for evt in stream:
+                    if await request.is_disconnected():
+                        logger.info(f"客户端断开，停止生成: thread_id={leaf}")
+                        break
+                    # 把前面拿到的事件字典序列化成 JSON 字符串，准备发给客户端（通常是 SSE 帧）
+                    payload = json.dumps(evt, ensure_ascii=False)
+                    event_name = {
+                        "text": "message",
+                        "tool_call": "tool_call",
+                        "tool_result": "tool_result",
+                        "runtime": "runtime",
+                    }[evt["type"]]
+                    yield f"event: {event_name}\ndata: {payload}\n\n"
             yield "event: done\ndata: [DONE]\n\n"
         except asyncio.CancelledError:
             raise
@@ -210,6 +223,7 @@ async def edit_resend(req: EditResendRequest):
     return ResponseModel(
         data={
             "query": result["query"],
+            "attachments": result.get("attachments", []),
             "exec_thread_id": result["thread_id"],
             "branch_num": result["branch_num"],
             "version_group_id": result["version_group_id"],
@@ -234,6 +248,7 @@ async def regenerate(req: RegenerateRequest):
     return ResponseModel(
         data={
             "query": result["query"],
+            "attachments": result.get("attachments", []),
             "exec_thread_id": result["thread_id"],
             "branch_num": result["branch_num"],
             "version_group_id": result["version_group_id"],

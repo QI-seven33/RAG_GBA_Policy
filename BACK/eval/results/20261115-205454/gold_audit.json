@@ -1,0 +1,986 @@
+{
+  "F01-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2025_003_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F01-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2025_003_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F02-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2025_003_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F02-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2025_003_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F03-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2025_003_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F03-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2025_003_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F04-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2025_003_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F04-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2025_003_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F05-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2026_006_9"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F05-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2026_006_9"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F06-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2026_006_10"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F06-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2026_006_10"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F07-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2024_007_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F07-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2024_007_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F08-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2024_007_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F08-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2024_007_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F09-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_rencai_2016_009_8",
+        "sz_rencai_2026_002_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F09-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_rencai_2016_009_8",
+        "sz_rencai_2026_002_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F10-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_rencai_2016_009_17",
+        "sz_rencai_2026_002_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F10-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_rencai_2016_009_17",
+        "sz_rencai_2026_002_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F11-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_rencai_2026_002_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F11-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_rencai_2026_002_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F12-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gj_rencai_2023_017_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F12-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gj_rencai_2023_017_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F13-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2023_019_12"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F13-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2023_019_12"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F14-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_rencai_2024_020_30"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F14-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_rencai_2024_020_30"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F15-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_rencai_2024_020_16"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F15-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_rencai_2024_020_16"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F16-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "mo_rencai_2023_023_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F16-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "mo_rencai_2023_023_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F17-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "mo_rencai_2023_023_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F17-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "mo_rencai_2023_023_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F18-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "hk_rencai_2022_031_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F18-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "hk_rencai_2022_031_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F19-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "hk_rencai_2022_031_5",
+        "hk_rencai_2022_031_0",
+        "hk_rencai_2022_031_8",
+        "hk_rencai_2022_031_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F19-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "hk_rencai_2022_031_5",
+        "hk_rencai_2022_031_0",
+        "hk_rencai_2022_031_8",
+        "hk_rencai_2022_031_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F20-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2025_028_15"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F20-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2025_028_15"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F21-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2026_034_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F21-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2026_034_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F22-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2025_035_8"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F22-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2025_035_8"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F23-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2026_037_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F23-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2026_037_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F24-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2023_051_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F24-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2023_051_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F25-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2023_051_5",
+        "gz_rencai_2023_051_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F25-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2023_051_5",
+        "gz_rencai_2023_051_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F26-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2024_055_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F26-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2024_055_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F27-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2024_057_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F27-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2024_057_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F28-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2026_070_7"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F28-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2026_070_7"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F29-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2025_071_5"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F29-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2025_071_5"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F30-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2025_074_7"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F30-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2025_074_7"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F31-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2025_075_7"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F31-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2025_075_7"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F32-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2025_075_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F32-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2025_075_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F33-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2026_076_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F33-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2026_076_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F34-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2026_076_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F34-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2026_076_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F35-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2026_077_10"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F35-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2026_077_10"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F36-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2026_077_17"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F36-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_rencai_2026_077_17"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F37-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zh_rencai_2026_080_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F37-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zh_rencai_2026_080_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F38-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zh_rencai_2026_083_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F38-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zh_rencai_2026_083_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F39-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zh_rencai_2026_081_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F39-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zh_rencai_2026_081_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F40-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zh_rencai_2026_082_5"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F40-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zh_rencai_2026_082_5"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F41-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zs_rencai_2026_084_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F41-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zs_rencai_2026_084_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F42-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zs_rencai_2026_085_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F42-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zs_rencai_2026_085_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F43-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zs_rencai_2026_086_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F43-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zs_rencai_2026_086_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F44-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zs_rencai_2026_087_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F44-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zs_rencai_2026_087_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F45-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2022_088_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F45-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2022_088_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F46-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2022_088_17"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F46-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2022_088_17"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F47-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2024_089_5"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F47-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2024_089_5"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F48-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "jm_rencai_2025_090_19"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F48-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "jm_rencai_2025_090_19"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F49-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "jm_rencai_2023_092_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F49-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "jm_rencai_2023_092_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F50-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2026_097_7"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F50-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2026_097_7"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F51-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_rencai_2022_098_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F51-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_rencai_2022_098_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F52-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_rencai_2025_099_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F52-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_rencai_2025_099_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F53-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zh_rencai_2026_100_30"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F53-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zh_rencai_2026_100_30"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F54-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2026_036_12"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F54-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2026_036_12"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F55-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2025_042_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F55-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2025_042_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F56-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2025_042_5"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F56-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2025_042_5"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F57-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2026_070_9"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F57-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_rencai_2026_070_9"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F58-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "jm_rencai_2023_092_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F58-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "jm_rencai_2023_092_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F59-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2025_003_0"
+      ],
+      [
+        "gj_rencai_2023_017_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F59-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2025_003_0"
+      ],
+      [
+        "gj_rencai_2023_017_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F60-A": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2025_003_0"
+      ],
+      [
+        "sz_rencai_2022_098_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "F60-B": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gz_rencai_2025_003_0"
+      ],
+      [
+        "sz_rencai_2022_098_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  }
+}

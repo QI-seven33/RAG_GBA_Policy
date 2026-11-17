@@ -1,23 +1,25 @@
 # test_retrieval.py
 import time
-from gba_policy.services.rag import retrieve_policy
+import os
+import pytest
 
 # 定义测试用的 Query
 TEST_QUERIES = [
     # 1. 测精确文号匹配 (BM25 强项)
-    "广州市引进人才入户管理办法的文号是多少？",
+    "广东省就业创业补贴补助申请办理指导清单的文号是什么？",
     # 2. 测具体数字条件 (BM25 强项)
-    "博士研究生学历的人才，入户年龄限制是几岁？",
+    "东莞一次性求职补贴发给学生个人还是学校？",
     # 3. 测长句/口语化语义 (Dense 强项)
-    "我是在广州刚毕业的大学生，想留下来工作并落户，需要满足哪些条件？",
+    "我毕业一年，在广州灵活就业并交社保，能申请什么就业补贴？",
     # 4. 测特定政策术语
-    "深圳的鹏城工匠评选有什么要求？",
+    "深圳用人单位吸纳青年参加就业见习，补贴发给谁？",
     # 5. 测补贴类信息 (容易召回相似但不对应具体城市的政策)
-    "珠海市对高层次人才有什么具体的资金补贴？"
+    "澳门青年在横琴就业可以申请哪些补贴？"
 ]
 
 
 def run_comparison():
+    from gba_policy.services.rag import retrieve_policy
     print("=" * 80)
     print("🔍 开始 RAG 检索效果对比测试 (Dense vs Hybrid)")
     print("=" * 80)
@@ -58,6 +60,7 @@ def run_comparison():
         time.sleep(1)
 
 
+@pytest.mark.skipif(os.getenv("RUN_LIVE_RETRIEVAL") != "1", reason="手动入库后设置RUN_LIVE_RETRIEVAL=1才运行真实Embedding对比；正式成绩使用eval/run_hit3.py。")
 def test_retrieval():
     """为了兼容 pytest，把主逻辑包进一个 test_ 开头的函数里"""
     run_comparison()

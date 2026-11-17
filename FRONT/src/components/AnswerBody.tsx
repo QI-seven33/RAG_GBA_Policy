@@ -1,6 +1,7 @@
 import Markdown from 'react-markdown'
 import remarkBreaks from 'remark-breaks'
 import remarkGfm from 'remark-gfm'
+import { remarkAutolink } from '../lib/autolink'
 
 /**
  * 回答正文。模型输出的是 Markdown，直接当纯文本渲染会把 `**条件**` 和编号列表
@@ -10,12 +11,15 @@ import remarkGfm from 'remark-gfm'
  * 按 CommonMark 单个换行会被吞成空格，读起来就糊成一段。
  *
  * 不开启 rehype-raw：模型输出里的 HTML 一律当文本，避免注入。
+ *
+ * remarkAutolink 把句子里的裸网址转成链接：Markdown 本身不为裸网址生成 <a>，
+ * 而政策回答常常直接在正文里给出处。
  */
 export function AnswerBody({ text, streaming }: { text: string; streaming: boolean }) {
   return (
     <div className="md" data-streaming={streaming}>
       <Markdown
-        remarkPlugins={[remarkGfm, remarkBreaks]}
+        remarkPlugins={[remarkGfm, remarkBreaks, remarkAutolink]}
         components={{
           a: ({ href, children }) => (
             <a href={href} target="_blank" rel="noreferrer noopener">
