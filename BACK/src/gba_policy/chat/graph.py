@@ -12,24 +12,22 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-from gba_policy.chat.message_utils import content_to_text
-from langchain.agents.structured_output import ToolStrategy
 from gba_policy.chat.compact_middleware import compact_for_model_only
-from deepseek_tokenizer import ds_token
-from pydantic import BaseModel, Field
 from langgraph.graph import END, StateGraph, START
 import asyncio
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain.tools.tool_node import ToolCallRequest
-from langgraph.prebuilt.tool_node import ToolNode
 from gba_policy.chat.tools import deepseek_tools_web_search, search_policy
-from langgraph.types import TimeoutPolicy, RetryPolicy, Command
+from langgraph.types import Command
 from langgraph.errors import NodeError
 from datetime import datetime
 from langchain.agents.middleware import ToolRetryMiddleware, ModelRetryMiddleware
 from gba_policy.config import ENABLE_WEB_SEARCH
+from gba_policy.policy_scope import current_turn_messages
 
-tools = [search_policy]
+from gba_policy.attachments.context import read_attachment, attachments_for_model, model_messages
+
+tools = [search_policy, read_attachment]
 if ENABLE_WEB_SEARCH:
     tools.append(deepseek_tools_web_search)
 
@@ -71,8 +69,10 @@ def evaluate_node(state: OverAllState) -> OverAllState:
     for msg in reversed(messages):
         if isinstance(msg, HumanMessage):
             break
-        if isinstance(msg, AIMessage) and "Tool call limit reached" in str(msg.content):
-            return {"status": "limit_reached", "retry_count": state.get("retry_count", 0)}
+        if isinstance(msg, AIMessage):
+            content = str(msg.content)
+            if "Tool call limit reached" in content or "Model call limits exceeded" in content:
+                return {"status": "limit_reached", "retry_count": state.get("retry_count", 0)}
 
     recent_tools = []
     # 从后往前遍历 messages 列表，找到最近的 ToolMessage 消息，直到遇到 HumanMessage
@@ -80,7 +80,7 @@ def evaluate_node(state: OverAllState) -> OverAllState:
         if isinstance(msg, HumanMessage):
             break
         # "artifact" 在 LangChain 里，它指：工具执行时产生的、给程序看的结构化数据，和给模型看的 content 分开
-        if isinstance(msg, ToolMessage) and getattr(msg, "artifact", None):  # getattr( 对象, "属性名", 默认值 )
+        if isinstance(msg, ToolMessage) and getattr(msg, "artifact", None) and msg.name != "read_attachment":  # getattr( 对象, "属性名", 默认值 )
             recent_tools.append(msg)
     # 反转术式
     recent_tools.reverse()
@@ -128,7 +128,8 @@ async def force_answer_node(state: OverAllState) -> OverAllState:
 
     # 收集本轮所有成功的检索上下文（不 break，不 reversed）
     context_parts = []
-    for msg in messages:
+    # 2026-11-16：保留下方原学习注释，但实际只汇总本轮，避免引用旧课题或旧问题的资料。
+    for msg in current_turn_messages(messages):
         if isinstance(msg, ToolMessage) and getattr(msg, "artifact", None):
             if getattr(msg.artifact, "evidence_status", None) == "found":
                 context_parts.append(str(msg.content))
@@ -150,7 +151,11 @@ async def force_answer_node(state: OverAllState) -> OverAllState:
         """
 
     try:
-        response = await model.ainvoke(prompt)
+        if any(m.type == "human" and m.additional_kwargs.get("attachments") for m in messages):
+            response = await model.ainvoke([sys_msg, *await model_messages(messages),
+                HumanMessage(content="工具调用次数已达上限，请依据已经读取的附件和检索结果回答；没有读取的内容请如实说明。")])
+        else:
+            response = await model.ainvoke([sys_msg, HumanMessage(content=prompt)])
         answer_text = response.content if hasattr(response, "content") else str(response)
     except Exception as e:
         logger.error(f"force_answer_node 模型调用失败: {e}")
@@ -210,7 +215,7 @@ async def tool_timeout_middleware(request: ToolCallRequest, handler):
         # 如果完成，返回协程或 Future 的结果
         return await asyncio.wait_for(
             handler(request),
-            timeout=60.0
+            timeout=120.0 if request.tool_call["name"] == "read_attachment" else 60.0
         )
     except asyncio.TimeoutError:
         raise TimeoutError(
@@ -248,6 +253,7 @@ agent = create_agent(
             exit_behavior="end"
         ),
         compact_for_model_only,
+        attachments_for_model,
         inject_timestamp,
     ]
 )

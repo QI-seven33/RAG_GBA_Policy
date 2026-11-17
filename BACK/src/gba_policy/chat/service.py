@@ -1,13 +1,17 @@
 # service.py
 import re
 import asyncio
+import time
 import psycopg
 from uuid import uuid4
-from typing import List, Dict, Any
 from gba_policy.chat.graph import build_raw_graph
 from gba_policy.chat.tool_results import SearchArtifact
+from gba_policy.chat.presentation import (
+    new_runtime, tool_started, tool_finished, finish_runtime, snapshot,
+    runtime_sources, historical_runtime,
+)
 from gba_policy.db.pg_store import close_pg_store, get_postgres_checkpointer
-from langchain_core.messages import BaseMessage, AIMessage, HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage
 from gba_policy.chat.exceptions import CustomExceptionCode
 from datetime import datetime
 from api_exception import APIException
@@ -34,12 +38,14 @@ async def init_agent_service():
     global graph, db_connection, checkpointer
     # await 等待协程执行完，拿到返回值
     checkpointer, connection = await get_postgres_checkpointer()  # 调用 pg_store.py 获取检查点和业务连接池
-    db_connection = connection # 存到模块级变量 db_connection 中
+    db_connection = connection  # 存到模块级变量 db_connection 中
     # 把数据库连接从 service 层注入到 compact_middleware 层，方便中间件使用数据库
     # 启动时调一次，把数据库连接塞进全局变量
     set_db_connection(connection)  # 调用 compact_middleware.py 中的 set_db_connection 函数
+    from gba_policy.attachments.store import init_attachments
+    await init_attachments(connection)
     builder = build_raw_graph()
-    graph = builder.compile(checkpointer=checkpointer) # 给 LangGraph 用，编译执行图
+    graph = builder.compile(checkpointer=checkpointer)  # 给 LangGraph 用，编译执行图
     print("Agent服务初始化完成")
 
 
@@ -59,18 +65,17 @@ async def shutdown_agent_service():
     """服务关闭钩子：释放 PostgreSQL 连接。"""
     global graph, db_connection, checkpointer
     if db_connection is not None:
-        await close_pg_store() # 关闭 PostgreSQL 连接
+        await close_pg_store()  # 关闭 PostgreSQL 连接
         graph = None
         db_connection = None
         checkpointer = None
         set_db_connection(None)
         print("PostgreSQL连接已关闭")
 
+
 # ─────────────────────────────────────────────────────────────
 # 工作区
 # ─────────────────────────────────────────────────────────────
-
-
 
 
 async def get_workspace(workspace_id: str) -> dict:
@@ -85,10 +90,10 @@ async def get_workspace(workspace_id: str) -> dict:
                 FROM workspaces
                 WHERE workspace_id = %s
                 """,
-                (workspace_id,), # 加上逗号 表示 (workspace_id,) 是单元素元组
+                (workspace_id,),  # 加上逗号 表示 (workspace_id,) 是单元素元组
             )
             # 连接池使用 dict_row，查询结果可以按列名读取。
-            row = await cursor.fetchone() # cursor.fetchone()：取一行结果
+            row = await cursor.fetchone()  # cursor.fetchone()：取一行结果
         if not row:
             raise APIException(
                 error_code=CustomExceptionCode.WORKSPACE_NOT_FOUND,
@@ -110,19 +115,19 @@ async def list_workspaces(mode: str | None = None) -> list[dict]:
         # params = () 空元组  因为没有 ? 占位符，参数为空
         if mode is None:
             query = """
-                SELECT workspace_id, name, mode, created_at
-                FROM workspaces
-                ORDER BY created_at, name
-            """
+                    SELECT workspace_id, name, mode, created_at
+                    FROM workspaces
+                    ORDER BY created_at, name \
+                    """
             params = ()
         else:
             # 按 mode 过滤
             query = """
-                SELECT workspace_id, name, mode, created_at
-                FROM workspaces
-                WHERE mode = %s
-                ORDER BY created_at, name
-            """
+                    SELECT workspace_id, name, mode, created_at
+                    FROM workspaces
+                    WHERE mode = %s
+                    ORDER BY created_at, name \
+                    """
             params = (mode,)
         async with connection.cursor() as cursor:
             await cursor.execute(query, params)
@@ -130,9 +135,6 @@ async def list_workspaces(mode: str | None = None) -> list[dict]:
             # fetchall返回 所有行（列表，每个元素是 Row 对象）
             rows = await cursor.fetchall()
         return [dict(row) for row in rows]
-
-
-
 
 
 # ─────────────────────────────────────────────────────────────
@@ -150,11 +152,10 @@ async def _get_active_leaf_thread(main_thread_id: str) -> str:
                 "SELECT active_leaf_thread_id FROM threads WHERE thread_id = %s",
                 (main_thread_id,),
             )
-            row = await cursor.fetchone() # cursor.fetchone()：取一行结果
+            row = await cursor.fetchone()  # cursor.fetchone()：取一行结果
         if row and row["active_leaf_thread_id"]:
             return row["active_leaf_thread_id"]
         return main_thread_id
-
 
 
 async def _set_active_leaf_thread(main_thread_id: str, leaf_thread_id: str) -> None:
@@ -163,13 +164,13 @@ async def _set_active_leaf_thread(main_thread_id: str, leaf_thread_id: str) -> N
         await connection.execute(
             """
             UPDATE threads
-            SET active_leaf_thread_id = %s, updated_at = CURRENT_TIMESTAMP
+            SET active_leaf_thread_id = %s,
+                updated_at            = CURRENT_TIMESTAMP
             WHERE thread_id = %s
             """,
             (leaf_thread_id, main_thread_id),
         )
         await connection.commit()
-
 
 
 # ─────────────────────────────────────────────────────────────
@@ -293,35 +294,63 @@ def _flatten_messages(raw_messages: list) -> list[dict]:
     artifact 会挂到本轮最后一条 AI 上，否则刷新会话后政策依据就丢了。
     """
     all_messages: list[dict] = []
-    turn: list[dict] = []          # 当前这一问的消息
+    turn: list[dict] = []  # 当前这一问的消息
     turn_sources: list[dict] = []  # 本轮检索到的来源（按 chunk/url 去重）
     turn_evidence: str | None = None
     seen: set[tuple] = set()
+    turn_raw: list = []
+    presentation: dict = {}
 
     def flush_turn() -> None:
-        nonlocal turn, turn_sources, turn_evidence, seen
+        nonlocal turn, turn_sources, turn_evidence, seen, turn_raw, presentation
         if not turn:
             return
-        if turn_sources:
-            answers = [m for m in turn if m["role"] == "assistant"]
-            if answers:
-                answers[-1]["sources"] = turn_sources
-                answers[-1]["evidenceStatus"] = turn_evidence or "found"
+        runtime = presentation.get("runtime") or historical_runtime(turn_raw)
+        answers = [m for m in turn if m["role"] == "assistant"]
+        if runtime and not answers:
+            human = next((message for message in turn_raw if message.type == "human"), None)
+            answer = {"messageId": None,
+                      "versionGroupId": human.additional_kwargs.get("reply_version_group_id") if human else None,
+                      "versionNum": int(human.additional_kwargs.get("reply_version_num", 0)) if human else 0,
+                      "role": "assistant", "text": "", "createdAt": turn[0].get("createdAt")}
+            turn.append(answer)
+            answers.append(answer)
+        if answers:
+            answer = answers[-1]
+            if presentation:
+                # 以用户实际看到的正文为准，中止后不补出尚未显示的内容。
+                answer["text"] = presentation.get("text", answer["text"])
+                answer["phase"] = presentation.get("status", "done")
+                answer["sourcesVisible"] = presentation.get("sourcesVisible", True)
+                if answer["phase"] == "error":
+                    answer["error"] = "这一轮没有完成，请稍后再试"
+                turn_sources = runtime_sources(runtime) if runtime else turn_sources
+            if runtime:
+                answer["runtime"] = runtime
+            if turn_sources and answer.get("sourcesVisible", True):
+                answer["sources"] = turn_sources
+                answer["evidenceStatus"] = turn_evidence or "found"
+            elif turn_evidence and answer.get("sourcesVisible", True):
+                answer["evidenceStatus"] = turn_evidence
         all_messages.extend(turn)
-        turn, turn_sources, turn_evidence, seen = [], [], None, set()
+        turn, turn_sources, turn_evidence, seen, turn_raw, presentation = [], [], None, set(), [], {}
 
     for msg in raw_messages:
         if msg.type == "human":
             flush_turn()
+            turn_raw.append(msg)
+            presentation = msg.additional_kwargs.get("presentation") or {}
             turn.append({
                 "messageId": _msg_id(msg),
                 "versionGroupId": _version_group_id(msg),
                 "versionNum": _version_num(msg),
                 "role": "user",
-                "text": content_to_text(msg.content), #调用 message_utils.py 的 content_to_text 提取文本内容
+                "text": content_to_text(msg.content),
+                "attachments": msg.additional_kwargs.get("attachments", []),
                 "createdAt": _to_millis(msg.additional_kwargs.get("ts")),
             })
         elif msg.type == "tool":
+            turn_raw.append(msg)
             found, evidence = _artifact_evidence(getattr(msg, "artifact", None))
             for source in found:
                 key = _source_key(source)
@@ -331,8 +360,9 @@ def _flatten_messages(raw_messages: list) -> list[dict]:
                 turn_sources.append(source)
             if evidence == "found" or (evidence and turn_evidence is None):
                 turn_evidence = evidence
-        elif msg.type == "ai" and msg.content:
-            text = content_to_text(msg.content) #调用 message_utils.py 的 content_to_text 提取文本内容
+        elif msg.type == "ai":
+            turn_raw.append(msg)
+            text = content_to_text(msg.content)  # 调用 message_utils.py 的 content_to_text 提取文本内容
             if not text:
                 continue
             # 一轮里模型可能先说一句「我去检索」，再给出正式回答。前端把流式片段
@@ -434,7 +464,6 @@ async def _next_branch_num(thread_id: str, version_group_id: str) -> int:
         return (row["mx"] if row and row["mx"] else 0) + 1
 
 
-
 async def _ensure_base_version(
         thread_id: str,
         version_group_id: str,
@@ -446,13 +475,11 @@ async def _ensure_base_version(
             """
             INSERT INTO message_versions
                 (thread_id, version_group_id, branch_num, hidden_thread_id, kind)
-            VALUES (%s, %s, 0, %s, 'root')
-            ON CONFLICT (thread_id, version_group_id, branch_num) DO NOTHING
+            VALUES (%s, %s, 0, %s, 'root') ON CONFLICT (thread_id, version_group_id, branch_num) DO NOTHING
             """,
             (thread_id, version_group_id, source_leaf_thread_id),
         )
         await connection.commit()
-
 
 
 async def _allocate_branch_num_with_retry(
@@ -488,7 +515,6 @@ async def _allocate_branch_num_with_retry(
             f"branch_num 分配失败，重试 {max_retries} 次仍冲突: "
             f"thread={thread_id}, group={version_group_id}"
         )
-
 
 
 async def create_version_branch(
@@ -542,15 +568,15 @@ async def create_version_branch(
                     error_code=CustomExceptionCode.INVALID_ARGUMENT,
                     http_status_code=400,
                 )
-            human_index = anchor_index # 这是上面找到的下标索引
+            human_index = anchor_index  # 这是上面找到的下标索引
             # 如果新内容为空或仅包含空格，抛出 APIException
-            if not new_content or not new_content.strip():
+            if not (new_content or "").strip() and not messages[anchor_index].additional_kwargs.get("attachments"):
                 raise APIException(
                     error_code=CustomExceptionCode.INVALID_ARGUMENT,
                     http_status_code=400,
                 )
             # 对新内容进行去空格处理
-            query = new_content.strip()
+            query = (new_content or "").strip()
         else:
             # regenerate: anchor 是 AI；fork 到它对应的 human 之前
             # 如果目标消息不是 ai 类型，抛出 APIException
@@ -567,11 +593,11 @@ async def create_version_branch(
                     error_code=CustomExceptionCode.INVALID_ARGUMENT,
                     http_status_code=400,
                 )
-            query = content_to_text(messages[human_index].content) #调用 message_utils.py 的 content_to_text 提取文本内容
+            query = content_to_text(messages[human_index].content)  # 调用 message_utils.py 的 content_to_text 提取文本内容
         # 从 messages 中提取版本组 ID
         # 取跨 调用 _version_group_id() 函数 获取 anchor 稳定的版本组 ID，兼容尚无元数据的旧消息
-        anchor_group_id = _version_group_id(messages[anchor_index]) # 锚点消息的组 ID
-        human_group_id = _version_group_id(messages[human_index]) # human 消息的组
+        anchor_group_id = _version_group_id(messages[anchor_index])  # 锚点消息的组 ID
+        human_group_id = _version_group_id(messages[human_index])  # human 消息的组
         if not anchor_group_id or not human_group_id:
             raise APIException(
                 error_code=CustomExceptionCode.INVALID_ARGUMENT,
@@ -589,10 +615,10 @@ async def create_version_branch(
         branch_num = await _next_branch_num(thread_id, anchor_group_id)
 
         if kind == "edit":
-            replay_human_group_id = anchor_group_id # edit 改的是 human，anchor 就是那条 human，所以沿用它的组名
-            replay_human_version_num = branch_num # 这条 human 的新版本号 = 刚抢到的 branch_num
-            replay_assistant_group_id = str(uuid4()) # AI 回答要重新生成，是全新的一组，生成新组名
-            replay_assistant_version_num = 0 # 新组的第一个版本，从 0 开始
+            replay_human_group_id = anchor_group_id  # edit 改的是 human，anchor 就是那条 human，所以沿用它的组名
+            replay_human_version_num = branch_num  # 这条 human 的新版本号 = 刚抢到的 branch_num
+            replay_assistant_group_id = str(uuid4())  # AI 回答要重新生成，是全新的一组，生成新组名
+            replay_assistant_version_num = 0  # 新组的第一个版本，从 0 开始
         else:
             replay_human_group_id = human_group_id
             replay_human_version_num = _version_num(messages[human_index])
@@ -649,14 +675,14 @@ async def create_version_branch(
         return {
             "thread_id": hidden_thread_id,  # 新分支的 thread_id
             "branch_num": branch_num,  # 新分支的版本号
-            "query": query,  # 这轮发给模型的输入
+            "query": query,
+            "attachments": messages[human_index].additional_kwargs.get("attachments", []),
             "version_group_id": anchor_group_id,  # 锚点版本组名
             "human_version_group_id": replay_human_group_id,  # human 侧版本组名
             "human_version_num": replay_human_version_num,  # human 侧版本号
             "assistant_version_group_id": replay_assistant_group_id,  # assistant 侧版本组名
             "assistant_version_num": replay_assistant_version_num,  # assistant 侧版本号
         }
-
 
 
 async def get_message_versions(thread_id: str) -> dict[str, list[dict]]:
@@ -688,7 +714,6 @@ async def get_message_versions(thread_id: str) -> dict[str, list[dict]]:
                 "kind": r["kind"],
             })
         return result
-
 
 
 async def switch_active_version(
@@ -725,7 +750,6 @@ async def switch_active_version(
         return hidden
 
 
-
 # ─────────────────────────────────────────────────────────────
 # 分页历史
 # ─────────────────────────────────────────────────────────────
@@ -756,7 +780,7 @@ async def get_conversation_messages_paginated(
     if before is None:
         end = total
     else:
-        #if before <= 0: end = 0 else: end = min(before, total)
+        # if before <= 0: end = 0 else: end = min(before, total)
         end = 0 if before <= 0 else min(before, total)
 
     start = max(0, end - limit)
@@ -784,11 +808,41 @@ async def _read_last_ai_text(graph_instance, config) -> str:
         return ""
 
     for message in reversed(messages):
+        if isinstance(message, HumanMessage):
+            break
         if isinstance(message, AIMessage):
             text = content_to_text(message.content)
             if text.strip():
                 return text
     return ""
+
+
+async def _save_turn_presentation(graph_instance, config, human_input, runtime, text):
+    """写入当前提问的展示元数据，不新增表，也不改原始检索结果。"""
+    try:
+        state = await graph_instance.aget_state(config)
+        messages = (state.values or {}).get("messages", [])
+        human = next((m for m in messages if m.id == human_input.id), human_input)
+        saved = human.model_copy(deep=True)
+        saved.additional_kwargs["presentation"] = {
+            "runtime": snapshot(runtime), "text": text, "status": runtime["status"],
+            "sourcesVisible": runtime["status"] == "done",
+        }
+        updates = [saved]
+        if runtime["status"] == "stopped" and text:
+            start = next((i + 1 for i, m in enumerate(messages) if m.id == human_input.id), len(messages))
+            committed = "".join(content_to_text(m.content) for m in messages[start:] if m.type == "ai")
+            # 前导语可能已经入库，只追加尚未落盘的尾段，避免中止后重复前导语。
+            tail = text[len(committed):] if text.startswith(committed) else ""
+            if tail:
+                updates.append(AIMessage(content=tail, additional_kwargs={
+                    "ts": datetime.now().isoformat(),
+                    "version_group_id": human_input.additional_kwargs["reply_version_group_id"],
+                    "version_num": human_input.additional_kwargs["reply_version_num"],
+                }))
+        await graph_instance.aupdate_state(config, {"messages": updates})
+    except Exception:
+        logger.exception("保存运行链路与展示状态失败")
 
 
 async def chat_stream(
@@ -799,6 +853,8 @@ async def chat_stream(
         human_version_num: int = 0,
         assistant_version_group_id: str | None = None,
         assistant_version_num: int = 0,
+        attachment_ids: list[str] | None = None,
+        draft_id: str | None = None,
 ):
     """
     流式对话。
@@ -826,6 +882,12 @@ async def chat_stream(
         main_thread_id = thread_id
     # 调用 get_workspace 函数获取工作区信息 以 ID 作为条件，查该工作区的完整信息
     workspace = await get_workspace(workspace_id)
+    attachments = []
+    attachment_title = "附件对话"
+    if attachment_ids:
+        from gba_policy.attachments.store import validate_refs
+        pending = await validate_refs(attachment_ids, workspace_id, main_thread_id, draft_id)
+        attachment_title = pending[0]['name']
 
     async with db_connection.connection() as connection:
         async with connection.cursor() as cursor:
@@ -833,7 +895,7 @@ async def chat_stream(
                 "SELECT workspace_id FROM threads WHERE thread_id = %s",
                 (main_thread_id,),
             )
-            existing_thread = await cursor.fetchone() # 异步数据库查询取一行
+            existing_thread = await cursor.fetchone()  # 异步数据库查询取一行
         if existing_thread and existing_thread["workspace_id"] != workspace_id:
             raise APIException(
                 error_code=CustomExceptionCode.WORKSPACE_INVALID,
@@ -860,10 +922,10 @@ async def chat_stream(
                 """
                 INSERT INTO threads
                     (thread_id, workspace_id, title, updated_at)
-                VALUES (%s, %s, %s, CURRENT_TIMESTAMP)
-                ON CONFLICT (thread_id) DO UPDATE SET updated_at = CURRENT_TIMESTAMP
+                VALUES (%s, %s, %s, CURRENT_TIMESTAMP) ON CONFLICT (thread_id) DO
+                UPDATE SET updated_at = CURRENT_TIMESTAMP
                 """,
-                (thread_id, workspace_id, user_query[:30]),
+                (thread_id, workspace_id, (user_query.strip() or attachment_title)[:30]),
             )
         else:
             await connection.execute(
@@ -872,6 +934,12 @@ async def chat_stream(
             )
         # 提交数据库事务
         await connection.commit()
+
+    # 如果这条消息带了附件 ID，就把这些附件真正绑定到当前会话（thread_id）上，
+    # 并把绑定后返回的附件完整记录赋给 attachments，随后随消息一起存进 checkpoint
+    if attachment_ids:
+        from gba_policy.attachments.store import bind_refs
+        attachments = await bind_refs(attachment_ids, workspace_id, main_thread_id, draft_id)
 
     # 确保 graph 已初始化
     graph_instance = await _ensure_graph()
@@ -885,11 +953,14 @@ async def chat_stream(
     # 这行是给 assistant_group_id 赋值：优先用传入的 assistant_version_group_id，没有就新生成一个 UUID4 字符串
     assistant_group_id = assistant_version_group_id or str(uuid4())
     # 构建输入数据：包含用户查询、版本组 ID、版本号、时间戳等
+    # 只保存用户原文和附件引用；模型输入由 attachments_for_model 临时组装。
     input_data = {
         "messages": [
             HumanMessage(
                 content=user_query,
+                id=str(uuid4()),
                 additional_kwargs={
+                    "attachments": attachments,
                     "version_group_id": human_group_id,
                     "version_num": human_version_num,
                     "reply_version_group_id": assistant_group_id,
@@ -898,15 +969,18 @@ async def chat_stream(
                 },
             )
         ],
-        "retry_count": 0,  # 每个新请求重置
+        "retry_count": 0,
     }
 
-    accumulated_text = "" # 累积已生成的文本
-    current_task = asyncio.current_task() # 拿到当前 asyncio 任务
+    started = time.monotonic()
+    runtime = new_runtime(int(time.time() * 1000))
+    accumulated_text = ""  # 累积已生成的文本
+    current_task = asyncio.current_task()  # 拿到当前 asyncio 任务
     if current_task:
-        _active_tasks[thread_id] = current_task # 注册到全局表（用于外部取消） 代码在最上面
+        _active_tasks[thread_id] = current_task  # 注册到全局表（用于外部取消） 代码在最上面
 
     try:
+        yield {"type": "runtime", "runtime": snapshot(runtime)}
         async for event in graph_instance.astream_events(
                 input_data, config=config, version="v2"
         ):
@@ -914,11 +988,16 @@ async def chat_stream(
             kind = event["event"]
             if kind == "on_chat_model_stream" and "internal_summary" not in event.get("tags", []):
                 chunk = event["data"]["chunk"]
-                if chunk.content: # chunk.content 是这片的文本。有内容才处理
-                    accumulated_text += content_to_text(chunk.content) # 累加，供中断时写回 checkpoint
+                if chunk.content:  # chunk.content 是这片的文本。有内容才处理
+                    if runtime["phase"] != "answering":
+                        runtime["phase"] = "answering"
+                        yield {"type": "runtime", "runtime": snapshot(runtime)}
+                    accumulated_text += content_to_text(chunk.content)  # 累加，供中断时写回 checkpoint
                     yield {"type": "text", "content": content_to_text(chunk.content)}
             elif kind == "on_tool_start":
+                tool_started(runtime, event["run_id"], event["name"], event["data"].get("input"))
                 yield {"type": "tool_call", "name": event["name"], "status": "running"}
+                yield {"type": "runtime", "runtime": snapshot(runtime)}
             elif kind == "on_tool_end":
                 event_data = {"type": "tool_result", "name": event["name"], "status": "done"}
 
@@ -929,7 +1008,9 @@ async def chat_stream(
                     event_data["sources"] = [src.model_dump(mode="json") for src in artifact.sources]
                     event_data["evidence_status"] = artifact.evidence_status
 
+                tool_finished(runtime, event["run_id"], event["name"], tool_output)
                 yield event_data
+                yield {"type": "runtime", "runtime": snapshot(runtime)}
 
         # 收尾补偿：本轮一个字都没流出来，但图里其实有一条写好的人话。
         # 两种情况会走到这里——agent 触发 recursion limit 后由 finalize 补了提示，
@@ -940,35 +1021,24 @@ async def chat_stream(
             if fallback:
                 accumulated_text = fallback
                 yield {"type": "text", "content": fallback}
-    except asyncio.CancelledError:
-        if accumulated_text:
-            try:
-                # asyncio.shield，作用是"给一个 await 操作套一层保护罩"，让它在外层被取消时依然继续执行
-                await asyncio.shield(
-                    # 兜底里用它把中断前生成的部分文本写回 checkpoint，避免内容丢失
-                    graph_instance.aupdate_state(
-                        config,
-                        {"messages": [AIMessage(
-                            content=accumulated_text,
-                            additional_kwargs={
-                                "ts": datetime.now().isoformat(),
-                                "version_group_id": assistant_group_id,
-                                "version_num": assistant_version_num,
-                            },
-                        )]},
-                    )
-                )
-            except Exception:
-                logger.exception("中断内容写回检查点失败")
+        finish_runtime(runtime, "done", int((time.monotonic() - started) * 1000))
+        await _save_turn_presentation(graph_instance, config, input_data["messages"][0], runtime, accumulated_text)
+        yield {"type": "runtime", "runtime": snapshot(runtime)}
+    except (asyncio.CancelledError, GeneratorExit):
+        finish_runtime(runtime, "stopped", int((time.monotonic() - started) * 1000))
+        await asyncio.shield(_save_turn_presentation(
+            graph_instance, config, input_data["messages"][0], runtime, accumulated_text,
+        ))
         raise
     except Exception as e:
+        finish_runtime(runtime, "error", int((time.monotonic() - started) * 1000))
+        await _save_turn_presentation(graph_instance, config, input_data["messages"][0], runtime, accumulated_text)
         raise APIException(
             error_code=CustomExceptionCode.LLM_SERVICE_ERROR,
             http_status_code=503,
         ) from e
     finally:
         _active_tasks.pop(thread_id, None)
-
 
 
 async def chat_invoke(user_query: str, thread_id: str):
@@ -990,6 +1060,8 @@ async def delete_conversation_thread(thread_id: str):
     删除主会话：删主 thread、所有 hidden thread 的检查点、版本表记录、主会话元数据。
     """
     global checkpointer, db_connection
+    from gba_policy.attachments.store import thread_files, cleanup_folders
+    attachment_files = await thread_files(thread_id)
     async with db_connection.connection() as connection:
         try:
             # 没初始化就直接报错，避免后面 None.adelete_thread 崩
@@ -1003,7 +1075,7 @@ async def delete_conversation_thread(thread_id: str):
                     "SELECT hidden_thread_id FROM message_versions WHERE thread_id = %s",
                     (thread_id,),
                 )
-                hidden_rows = await cursor.fetchall() # 返回所有 hidden thread 的 ID.fetchall()返回所有剩余行
+                hidden_rows = await cursor.fetchall()  # 返回所有 hidden thread 的 ID.fetchall()返回所有剩余行
 
             for r in hidden_rows:
                 # adelete_thread 是 LangGraph Checkpointer（检查点保存器）的一个内置异步方法
@@ -1019,6 +1091,7 @@ async def delete_conversation_thread(thread_id: str):
             )
             # 提交事务，确保所有操作都生效
             await connection.commit()
+            await cleanup_folders(attachment_files)
         except Exception as e:
             if "not found" in str(e).lower():
                 return
@@ -1028,7 +1101,6 @@ async def delete_conversation_thread(thread_id: str):
             ) from e
 
 
-
 async def list_conversations(workspace_id: str) -> list[dict]:
     """查询指定工作区的会话，按最近活跃排序。"""
     async with db_connection.connection() as connection:
@@ -1036,8 +1108,13 @@ async def list_conversations(workspace_id: str) -> list[dict]:
         async with connection.cursor() as cursor:
             await cursor.execute(
                 """
-                SELECT thread_id, workspace_id, title, created_at, updated_at,
-                       pinned, active_leaf_thread_id
+                SELECT thread_id,
+                       workspace_id,
+                       title,
+                       created_at,
+                       updated_at,
+                       pinned,
+                       active_leaf_thread_id
                 FROM threads
                 WHERE workspace_id = %s
                 ORDER BY pinned DESC, updated_at DESC
@@ -1048,18 +1125,18 @@ async def list_conversations(workspace_id: str) -> list[dict]:
         return [dict(r) for r in rows]
 
 
-
 async def rename_conversation(thread_id: str, title: str) -> None:
     async with db_connection.connection() as connection:
         async with connection.cursor() as cursor:
             await cursor.execute(
                 """
                 UPDATE threads
-                SET title = %s, updated_at = CURRENT_TIMESTAMP
+                SET title      = %s,
+                    updated_at = CURRENT_TIMESTAMP
                 WHERE thread_id = %s
                 """,
                 (title, thread_id),
-            ) # cursor ≠ 结果本身，它是"能拿到结果 + 能读元信息 + 能继续操作"的对象
+            )  # cursor ≠ 结果本身，它是"能拿到结果 + 能读元信息 + 能继续操作"的对象
             # rowcount 必须在 async with 块内部取，因为退出块后 cursor 可能已关闭，rowcount 就取不到了（取决于驱动）
             # rowcount = 被更新的行数
             rowcount = cursor.rowcount
@@ -1069,7 +1146,6 @@ async def rename_conversation(thread_id: str, title: str) -> None:
                 error_code=CustomExceptionCode.THREAD_NOT_FOUND,
                 http_status_code=404,
             )
-
 
 
 async def set_conversation_pinned(thread_id: str, pinned: bool) -> None:
@@ -1086,7 +1162,6 @@ async def set_conversation_pinned(thread_id: str, pinned: bool) -> None:
                 error_code=CustomExceptionCode.THREAD_NOT_FOUND,
                 http_status_code=404,
             )
-
 
 
 async def get_conversation_message_count(thread_id: str) -> int:
@@ -1109,14 +1184,19 @@ async def search_conversations(workspace_id: str, keyword: str) -> list[dict]:
         async with connection.cursor() as cursor:
             await cursor.execute(
                 """
-                SELECT thread_id, workspace_id, title, created_at, updated_at,
-                       pinned, active_leaf_thread_id
+                SELECT thread_id,
+                       workspace_id,
+                       title,
+                       created_at,
+                       updated_at,
+                       pinned,
+                       active_leaf_thread_id
                 FROM threads
-                WHERE workspace_id = %s AND title LIKE %s
+                WHERE workspace_id = %s
+                  AND title LIKE %s
                 ORDER BY pinned DESC, updated_at DESC
                 """,
                 (workspace_id, f"%{keyword}%"),
             )
             rows = await cursor.fetchall()
         return [dict(r) for r in rows]
-

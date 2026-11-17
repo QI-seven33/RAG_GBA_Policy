@@ -2,7 +2,6 @@
 import os
 import re
 import json
-from pathlib import Path
 from uuid import uuid5, NAMESPACE_URL
 import jieba
 from qdrant_client.http import models
@@ -10,6 +9,7 @@ from qdrant_client import QdrantClient
 from gba_policy.config import BACK_DIR
 from fastembed import SparseTextEmbedding
 from openai import OpenAI
+from gba_policy.text_normalize import normalize_for_index
 from gba_policy.config import (
     QDRANT_URL, COLLECTION_NAME,
     EMBEDDING_BASE_URL, EMBEDDING_API_KEY, EMBEDDING_MODEL, EMBEDDING_DIM
@@ -79,8 +79,13 @@ def chunk_text(text, chunk_size=1200, overlap=150):
     if not 0 <= overlap < chunk_size:
         raise ValueError("要求 0 <= overlap < chunk_size")
 
+    # 【新增】尝试抓取整个文档的“第X章”作为全局前缀，保留章节大语境
+    chapter_match = re.search(r'(第[一二三四五六七八九十百]+章\s*[^\n]+)', text)
+    global_chapter_prefix = f"【{chapter_match.group(1)}】\n" if chapter_match else ""
+
     # ---------- 尝试 1：按“第X条”切 ----------
-    article_pattern = r'(?=第[一二三四五六七八九十百]+条)'
+    # \n* 匹配前面的换行符和可能的空格，保证只切真正的条款开头
+    article_pattern = r'(?=\n第[一二三四五六七八九十百]+条)|(?=^第[一二三四五六七八九十百]+条)'
     if re.search(article_pattern, text):
         segments = re.split(article_pattern, text)
         chunks = []
@@ -90,56 +95,64 @@ def chunk_text(text, chunk_size=1200, overlap=150):
                 continue
             # 单条超长时，在条内按段落再切，但保留条号前缀
             if len(seg) <= chunk_size:
-                chunks.append(seg)
+                # 【修改】在这里也要强行拼上全局章节前缀
+                chunks.append(global_chapter_prefix + seg)
             else:
                 # 提取条号作为前缀
                 title_match = re.match(r'(第[一二三四五六七八九十百]+条[^\n]*)', seg)
                 prefix = title_match.group(1) + "\n" if title_match else ""
                 body = seg[len(prefix):]
                 paragraphs = [p.strip() for p in re.split(r'\n+', body) if p.strip()]
-                current = prefix
+                # 【修改】初始块拼上全局前缀
+                current = global_chapter_prefix + prefix
                 for para in paragraphs:
                     if len(current) + len(para) <= chunk_size:
                         current += para + "\n"
                     else:
                         if current.strip():
                             chunks.append(current.strip())
-                        current = prefix + para + "\n"
+                        # 【修改】新开的块拼上全局前缀
+                        current = global_chapter_prefix + prefix + para + "\n"
                 if current.strip():
                     chunks.append(current.strip())
         if chunks:
             return chunks
 
-        # ---------- 尝试 2：按“一、”“（一）”编号切 ----------
-        numbered_pattern = r'(?=^[一二三四五六七八九十]+、)|(?=^（[一二三四五六七八九十]+）)'
-        if re.search(numbered_pattern, text, re.MULTILINE):
-            segments = re.split(numbered_pattern, text, flags=re.MULTILINE)
-            chunks = []
-            for seg in segments:
-                seg = seg.strip()
-                if not seg:
-                    continue
-                if len(seg) <= chunk_size:
-                    chunks.append(seg)
-                else:
-                    # 超长段落回退到段落合并（带重叠）
-                    paras = [p.strip() for p in re.split(r'\n+', seg) if p.strip()]
-                    current = ""
-                    for para in paras:
-                        if len(current) + len(para) <= chunk_size:
-                            current += para + "\n"
-                        else:
-                            if current.strip():
-                                chunks.append(current.strip())
-                            # 硬切超长单段
-                            while len(para) > chunk_size:
-                                chunks.append(para[:chunk_size])
-                                para = para[chunk_size - overlap:]
-                            current = para + "\n"
-                    if current.strip():
-                        chunks.append(current.strip())
-            if chunks:
-                return chunks
+    # ---------- 尝试 2：按“一、”“（一）”编号切 ----------
+    # 【修复】之前这段代码被错误地缩进到了 if chunks: 里面，导致永远无法执行。现在已经拉出来。
+    numbered_pattern = r'(?=^[一二三四五六七八九十]+、)|(?=^（[一二三四五六七八九十]+）)'
+    if re.search(numbered_pattern, text, re.MULTILINE):
+        segments = re.split(numbered_pattern, text, flags=re.MULTILINE)
+        chunks = []
+        for seg in segments:
+            seg = seg.strip()
+            if not seg:
+                continue
+            if len(seg) <= chunk_size:
+                # 【修改】拼上全局前缀
+                chunks.append(global_chapter_prefix + seg)
+            else:
+                # 超长段落回退到段落合并（带重叠）
+                paras = [p.strip() for p in re.split(r'\n+', seg) if p.strip()]
+                # 【修改】初始块拼上全局前缀
+                current = global_chapter_prefix
+                for para in paras:
+                    if len(current) + len(para) <= chunk_size:
+                        current += para + "\n"
+                    else:
+                        if current.strip():
+                            chunks.append(current.strip())
+                        # 硬切超长单段
+                        while len(para) > chunk_size:
+                            # 【修改】硬切也带上全局前缀
+                            chunks.append(current + para[:chunk_size])
+                            para = para[chunk_size - overlap:]
+                        # 【修改】新块拼上全局前缀
+                        current = global_chapter_prefix + para + "\n"
+                if current.strip():
+                    chunks.append(current.strip())
+        if chunks:
+            return chunks
 
     # 按连续换行符切分成段落，并去掉空白段落
     # re.split(r'\n+', text)：使用正则表达式 \n+（匹配一个或多个连续的换行符）把长文本切断
@@ -150,7 +163,7 @@ def chunk_text(text, chunk_size=1200, overlap=150):
     paragraphs = [p.strip() for p in re.split(r'\n+', text) if p.strip()]
 
     chunks = []
-    current_chunk = ""
+    current_chunk = global_chapter_prefix
 
     for para in paragraphs:
         # 如果当前块加上新段落不超过上限，就合并
@@ -158,15 +171,17 @@ def chunk_text(text, chunk_size=1200, overlap=150):
             current_chunk += para + "\n"
         else:
             # 超了就把当前的存起来，开始新块
-            if current_chunk:
+            # 【修改】确保不把只有前缀的空块存进去
+            if current_chunk.strip() and current_chunk.strip() != global_chapter_prefix.strip():
                 chunks.append(current_chunk.strip())
             # 如果单段就超过上限，只能硬切
             while len(para) > chunk_size:
-                chunks.append(para[:chunk_size])
+                # 【修改】硬切带上前缀
+                chunks.append(current_chunk + para[:chunk_size])
                 para = para[chunk_size - overlap:]
-            current_chunk = para + "\n"
+            current_chunk = global_chapter_prefix + para + "\n"
 
-    if current_chunk:
+    if current_chunk.strip() and current_chunk.strip() != global_chapter_prefix.strip():
         chunks.append(current_chunk.strip())
 
     return chunks
@@ -207,12 +222,21 @@ def extract_policy_info(filename, content, metadata_mapping):
             policy_no = match.group(0)
 
     return {
+        "topics": info.get("topics", []),
+        "audiences": info.get("audiences", []),
+        "document_type": info.get("document_type", "政策原文"),
+        "effective_from": info.get("effective_from"),
+        "effective_to": info.get("effective_to"),
+        "verified_at": info.get("verified_at"),
+        "scope_note": info.get("note", ""),
         "document_id": doc_id,
         "title": title,
         "source_url": source_url,
         "city": city,
         "policy_no": policy_no,
-        "status": "现行",  # 暂时默认为现行
+        # 2026-11-16：旧默认说明保留供学习；现改为读取核验结果，缺失时不认定有效。
+        # 暂时默认为现行
+        "status": info.get("status", "待核验"),
     }
 
 
@@ -222,7 +246,14 @@ def process_file(file_path, metadata_mapping):
     print(f" 正在处理: {filename}")
 
     with open(file_path, 'r', encoding='utf-8') as f:
-        content = f.read()
+        raw_content = f.read()
+
+    # 2026-11-17：入库前做检索文本归一化，只影响送进切分/Embedding 的文本，不改 data/raw 原文。
+    #   - 删掉独占一行的"来源：https://..."，URL 已在 metadata.source_url 里，进正文只会污染向量与 BM25 词表
+    #   - 繁体转简体，否则 020（澳门）这类繁体原文与简体提问在稀疏检索上完全对不上
+    # 原文文件字节保持不变，所以 eval/run_hit3.py 的 raw_file_sha256 校验仍然有效。
+    content = normalize_for_index(raw_content)
+    text_normalized = content != raw_content
 
     # 获取基础元数据
     # 输入filename：当前文件的文件名（如 "guangzhou_policy.txt"）
@@ -297,6 +328,13 @@ def process_file(file_path, metadata_mapping):
                     ),
                 },
                 payload={
+                    "topics": meta["topics"],
+                    "audiences": meta["audiences"],
+                    "document_type": meta["document_type"],
+                    "effective_from": meta["effective_from"],
+                    "effective_to": meta["effective_to"],
+                    "verified_at": meta["verified_at"],
+                    "scope_note": meta["scope_note"],
                     "text": chunk,
                     "source": filename,
                     "chunk_index": i,  # 块索引，删除旧块时要用到
@@ -308,7 +346,9 @@ def process_file(file_path, metadata_mapping):
                     "city": meta["city"],
                     "source_url": meta["source_url"],
                     "status": meta["status"],
-                    "section_title": section_title  # 章节名（例如“第五条”）
+                    "section_title": section_title,  # 章节名（例如“第五条”）
+                    # 该块文本是否经过繁简/溯源行归一化，便于回溯与排查
+                    "text_normalized": text_normalized
                 }
             )
         )
@@ -347,6 +387,9 @@ def process_file(file_path, metadata_mapping):
 
 
 def main():
+    # 先校验资料清单，校验失败时不得删除原有集合；本函数不会被改造脚本自动调用。
+    from gba_policy.corpus import validate_corpus_files
+    validate_corpus_files()
     # 1. 调试阶段：每次重新入库前，先删掉旧集合，保证数据干净
     # 强制重置：保证每次都是干净的环境
     if qdrant.collection_exists(COLLECTION_NAME):

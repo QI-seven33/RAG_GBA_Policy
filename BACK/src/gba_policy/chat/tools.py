@@ -3,7 +3,7 @@ import httpx
 import asyncio
 from langchain_core.tools import tool
 from gba_policy.chat.tool_results import SearchSource, SearchArtifact
-from gba_policy.config import DEEPSEEK_BASE_URL, DEEPSEEK_API_KEY, DEEPSEEK_MODEL
+from gba_policy.config import DEEPSEEK_BASE_URL, DEEPSEEK_API_KEY
 
 llm_base_url = DEEPSEEK_BASE_URL
 llm_api_key = DEEPSEEK_API_KEY or "not-configured"
@@ -88,7 +88,7 @@ async def deepseek_tools_web_search(query: str, count: int = 10) -> tuple[str, S
 
 @tool(response_format="content_and_artifact")
 async def search_policy(query: str) -> tuple[str, SearchArtifact]:
-    """检索粤港澳大湾区人才政策原文。query 应包含城市、人才类型及用户要查询的条件。"""
+    """检索粤港澳大湾区青年就业政策原文和官方办理指南。query 应包含城市或区县、毕业或就业阶段、补贴事项和申请主体；缺少决定性条件时向用户澄清。"""
     from gba_policy.services.rag import retrieve_policy
 
     start = time.monotonic()
