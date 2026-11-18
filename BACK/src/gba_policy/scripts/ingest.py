@@ -189,7 +189,6 @@ def chunk_text(text, chunk_size=1200, overlap=150):
     return chunks
 
 
-
 # 以下为【新版结构化切分 v2】代码，旧版 chunk_text 完整保留在上供学习对比
 # 核心能力：动态章节路径、递归语义打包、FAQ问答成组、短块合并、杜绝纯标题块
 
@@ -197,15 +196,14 @@ def chunk_text(text, chunk_size=1200, overlap=150):
 
 # 层级数字越小越"大"，只用于判断包含关系。
 _HEAD_PATTERNS = [
-    (1, re.compile(r"^第[一二三四五六七八九十百]+章[^\n]*$")),       # level=1  第X章
-    (2, re.compile(r"^第[一二三四五六七八九十百]+节[^\n]*$")),       # level=2  第X节
-    (3, re.compile(r"^第[一二三四五六七八九十百]+条[^\n]*$")),       # level=3  第X条
-    (4, re.compile(r"^[一二三四五六七八九十]+、[^\n]*$")),          # level=4  一、二、三、
-    (5, re.compile(r"^（[一二三四五六七八九十]+）[^\n]*$")),        # level=5  （一）（二）
-    (6, re.compile(r"^（\d+）[^\n]*$")),                         # level=6  （1）（2）
-    (7, re.compile(r"^\d+[.．、][^\n]*$")),                      # level=7  1. 2．3、
+    (1, re.compile(r"^第[一二三四五六七八九十百]+章[^\n]*$")),  # level=1  第X章
+    (2, re.compile(r"^第[一二三四五六七八九十百]+节[^\n]*$")),  # level=2  第X节
+    (3, re.compile(r"^第[一二三四五六七八九十百]+条[^\n]*$")),  # level=3  第X条
+    (4, re.compile(r"^[一二三四五六七八九十]+、[^\n]*$")),  # level=4  一、二、三、
+    (5, re.compile(r"^（[一二三四五六七八九十]+）[^\n]*$")),  # level=5  （一）（二）
+    (6, re.compile(r"^（\d+）[^\n]*$")),  # level=6  （1）（2）
+    (7, re.compile(r"^\d+[.．、][^\n]*$")),  # level=7  1. 2．3、
 ]
-
 
 # 无编号但独立成行的小标题，例如 002 的"名词解释"、020 的"申请条件"。
 # 无编号小标题，最多允许 15 个字符
@@ -255,7 +253,6 @@ def _is_standalone_heading(line: str) -> bool:
     return True
 
 
-
 def _marker_level(line: str) -> int | None:
     """
     检测一行文本是不是【带编号的大纲标题】（第X章 / 第X条 / 一、 / （一）这类）
@@ -271,7 +268,6 @@ def _marker_level(line: str) -> int | None:
             return level
     # 循环走完，所有正则都没匹配上 → 不是带编号的标题，返回 None
     return None
-
 
 
 @dataclass
@@ -299,6 +295,7 @@ class _Node:
         parts.extend(self.body)
         return "\n".join(p for p in parts if p and p.strip())
 
+
 # 一行一行遍历文档文本，用栈（stack）算法，自动把平铺的文本行，组装成一棵层级大纲树（_Node 树）
 def _build_tree(lines: list[str]) -> _Node:
     # 创建根节点 root，level=0，标题为空，是一个虚拟顶层节点，不代表文档里的内容
@@ -307,8 +304,8 @@ def _build_tree(lines: list[str]) -> _Node:
     stack: list[_Node] = [root]
     # 遍历文档文本的每一行
     for line in lines:
-        stripped = line.strip() # 去掉前后空格换行
-        if not stripped: # 空行直接跳过，不处理
+        stripped = line.strip()  # 去掉前后空格换行
+        if not stripped:  # 空行直接跳过，不处理
             continue
         # 第一步：调用_marker_level函数判断这一行是不是【带编号标题】，拿到level，不是返回None
         level = _marker_level(stripped)
@@ -346,6 +343,7 @@ class _Block:
 
 _PATH_SEGMENT_MAX = 26
 
+
 # 把层级标题列表用 `>` 拼接成路径，每一段标题太长就截断加省略号
 def _join_path(titles: list[str]) -> str:
     """把章/条/项目名拼成路径；过长的标题截断，避免前缀吃掉正文预算。"""
@@ -355,8 +353,9 @@ def _join_path(titles: list[str]) -> str:
         parts.append(t if len(t) <= _PATH_SEGMENT_MAX else t[:_PATH_SEGMENT_MAX] + "…")
     return " > ".join(parts)
 
+
 # 递归遍历一个树节点，把内容拆成 `_Block`，控制块大小，尽量把父标题 + 紧贴正文塞到第一个子块，防止单独只剩标题的空块，超长就拆分
-def _emit(node: _Node, ancestors: list[str], chunk_size: int, overlap: int) -> list[_Block]:
+def _emit(node: _Node, ancestors: list[str], chunk_size: int, overlap: int, soft_limit: int = 800) -> list[_Block]:
     """把一棵子树切成若干块；返回块的路径与正文（尚未加【】前缀）。
 
     注意：path 只放**祖先**路径，不含 node 自己的标题——标题已经是块正文的第一行，
@@ -372,7 +371,7 @@ def _emit(node: _Node, ancestors: list[str], chunk_size: int, overlap: int) -> l
 
     # 情况1：整棵子树全部内容很小，加上路径前缀长度还没超上限 → 直接打包成一个块返回
     # 公式：len(full) + len(path) + 4 = 正文长度 + 路径文字长度 + 包装符号 + 换行的固定开销
-    if len(full) + len(path) + 4 <= chunk_size:
+    if len(full) + len(path) + 4 <= soft_limit:
         return [_Block(path=path, parent=parent, text=full)]
 
     # 内容太长，不能一块装下：准备递归处理子节点
@@ -382,8 +381,10 @@ def _emit(node: _Node, ancestors: list[str], chunk_size: int, overlap: int) -> l
     head = node.head()
     parts: list[_Block] = []
     # 递归遍历所有子节点，把子节点产出的所有块收集进来
+    # soft_limit 必须继续往下传：漏传的话递归层永远吃默认 800，调用方传入的
+    # soft_limit（消融实验里要试 600/1200）会被静默忽略，实验数据不可信。
     for child in node.children:
-        parts.extend(_emit(child, child_ancestors, chunk_size, overlap))
+        parts.extend(_emit(child, child_ancestors, chunk_size, overlap, soft_limit))
 
     # head 不为空（本节点有标题/直属正文）
     if head:
@@ -399,11 +400,19 @@ def _emit(node: _Node, ancestors: list[str], chunk_size: int, overlap: int) -> l
         return _split_text(head or full, path, parent, chunk_size, overlap)
     return parts
 
+
 # 把超长文本按段落切分，预留前缀空间，段落内部超限时带重叠切割，返回由 _Block 组成的列表。
 def _split_text(text: str, path: str, parent: str, chunk_size: int, overlap: int) -> list[_Block]:
     """单个超长文本按段落拆分，仅在必须硬切时使用 overlap。"""
     prefix_len = len(path) + 4
     budget = max(chunk_size - prefix_len, 200)
+    # overlap 必须小于 budget：否则下面的 para[budget - overlap:] 会切到负索引，
+    # 这一轮只前进 (budget - overlap) 个字符甚至倒退，轻则丢字、重则死循环。
+    # 默认参数（chunk_size=1200、overlap=100、路径 ≤ 约 430 字 → budget ≥ 764）不会触发，
+    # 但把 chunk_size 调小做消融时（如 chunk_size=205 + overlap=204 + 长路径）会真的丢内容。
+    # 这里直接关掉重叠而不是夹到 budget-1：后者会让每轮只前进 1 个字符，块数爆炸。
+    if overlap >= budget:
+        overlap = 0
     blocks: list[_Block] = []
     current = ""
     for para in text.splitlines():
@@ -422,6 +431,7 @@ def _split_text(text: str, path: str, parent: str, chunk_size: int, overlap: int
     if current.strip():
         blocks.append(_Block(path=path, parent=parent, text=current.strip()))
     return blocks
+
 
 # **合并同路径、相邻、过短的碎片块，能装下就拼在一起，减少太短的小块，返回合并后的 _Block 列表**。
 def _merge_short(blocks: list[_Block], chunk_size: int, min_chars: int) -> list[_Block]:
@@ -465,7 +475,6 @@ def _merge_short(blocks: list[_Block], chunk_size: int, min_chars: int) -> list[
     return merged
 
 
-
 # ---------------------------------------------------------------- 职责：前缀
 
 def _wrap(block: _Block) -> str:
@@ -490,7 +499,8 @@ def _looks_like_faq(lines: list[str]) -> bool:
     # 规则：问句数量≥3条，并且不存在大纲条款标题 → 判断为FAQ
     return len(questions) >= 3 and not has_article
 
-#例子：
+
+# 例子：
 # 补贴多久到账？
 # 提交材料后10个工作日审核。
 # 审核通过后，财政统一拨付，一般需要20个工作日。
@@ -547,7 +557,6 @@ def _chunk_faq(lines: list[str], doc_title: str, chunk_size: int, overlap: int) 
     return chunks
 
 
-
 # ---------------------------------------------------------------- 主函数
 
 def chunk_policy_text(
@@ -555,6 +564,7 @@ def chunk_policy_text(
         chunk_size: int = 1200,
         min_chars: int = 120,
         overlap: int = 100,
+        soft_limit: int = 800,
 ) -> list[str]:
     """按"逻辑单元优先、长度受限"的方式切分政策正文。
 
@@ -565,6 +575,8 @@ def chunk_policy_text(
     """
     if not 0 <= overlap < chunk_size:
         raise ValueError("要求 0 <= overlap < chunk_size")
+    if not 0 < soft_limit <= chunk_size:
+        raise ValueError("要求 0 < soft_limit <= chunk_size")
 
     text = text.strip()
     if not text:
@@ -584,7 +596,7 @@ def chunk_policy_text(
 
     # 规则 2：结构化资料递归打包
     root = _build_tree(lines)
-    blocks = _emit(root, [], chunk_size, overlap)
+    blocks = _emit(root, [], chunk_size, overlap, soft_limit)
     blocks = _merge_short(blocks, chunk_size, min_chars)
     return [_wrap(b) for b in blocks]
 
@@ -702,7 +714,7 @@ def process_file(file_path, metadata_mapping):
 
     # 获取向量
     print(f" 正在请求 Embedding API 生成 {len(chunks)} 个向量...")
-    EMBEDDING_BATCH_SIZE = 10  # 保守值，适配 text-embedding-v4 的 10 条上限
+    EMBEDDING_BATCH_SIZE = 10  # 保守值：部分兼容 OpenAI 协议的 Embedding 服务对单次 input 条数有 10 条上限
     vectors = []
     for i in range(0, len(index_texts), EMBEDDING_BATCH_SIZE):
         batch_chunks = index_texts[i:i + EMBEDDING_BATCH_SIZE]
@@ -826,8 +838,13 @@ def main():
     # 先校验资料清单，校验失败时不得删除原有集合；本函数不会被改造脚本自动调用。
     from gba_policy.corpus import validate_corpus_files
     validate_corpus_files()
-    # 1. 调试阶段：每次重新入库前，先删掉旧集合，保证数据干净
-    # 强制重置：保证每次都是干净的环境
+    # 1. 消融实验模式（当前默认）：每次重建前先删集合，保证 220/273 块的对比是干净的。
+    #    注意：这一段会让 process_file 里的"按 chunk_index 删除本文件多余旧块"永远不生效
+    #    （集合已经空了，没有旧块可删）。
+    # 2. 增量更新模式：把下面 3 行注释掉，直接复用现有集合。此时 process_file 内部
+    #    会先 upsert 新块，再按 source + chunk_index >= 新块数 删掉该文件的尾部长出来的旧块。
+    #    前提是 document_id 不变——point id 是 uuid5(f"{document_id}_{i}")，一旦
+    #    document_id 改了，旧点 id 全部对不上，增量删除会漏掉它们。
     if qdrant.collection_exists(COLLECTION_NAME):
         qdrant.delete_collection(COLLECTION_NAME)
         print(f" 已删除旧集合: {COLLECTION_NAME}")
