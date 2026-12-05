@@ -2,6 +2,7 @@ import Markdown from 'react-markdown'
 import remarkBreaks from 'remark-breaks'
 import remarkGfm from 'remark-gfm'
 import { remarkAutolink } from '../lib/autolink'
+import { CodeBlock } from './CodeBlock'
 
 /**
  * 回答正文。模型输出的是 Markdown，直接当纯文本渲染会把 `**条件**` 和编号列表
@@ -19,8 +20,9 @@ export function AnswerBody({ text, streaming }: { text: string; streaming: boole
   return (
     <div className="md" data-streaming={streaming}>
       <Markdown
-        remarkPlugins={[remarkGfm, remarkBreaks, remarkAutolink]}
+        remarkPlugins={[[remarkGfm, { singleTilde: false }], remarkBreaks, remarkAutolink]}
         components={{
+          pre: CodeBlock,
           a: ({ href, children }) => (
             <a href={href} target="_blank" rel="noreferrer noopener">
               {children}

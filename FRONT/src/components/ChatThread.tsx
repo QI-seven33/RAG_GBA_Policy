@@ -5,7 +5,9 @@ import type { DraftAttachment } from '../lib/useAttachmentDraft'
 import { MessageItem } from './MessageItem'
 import { ConversationMap } from './ConversationMap'
 import type { Msg } from '../lib/messages'
-import type { VersionEntry } from '../lib/chat'
+import type { VersionEntry, ModelSettings, ContextUsage } from '../lib/chat'
+import { ComposerControls } from './ComposerControls'
+import { useUi } from '../lib/uiLanguage'
 
 export type LoadState = 'idle' | 'loading' | 'ready' | 'error'
 
@@ -17,7 +19,10 @@ export type LoadState = 'idle' | 'loading' | 'ready' | 'error'
  * 比把滚动条画粗更安静。
  */
 export function ChatThread({
+  needsApiKey,
+  onSignIn,
   title,
+  modelSettings, onModelSettings, contextUsage,
   draft,
   onDraftChange,
   messages,
@@ -42,7 +47,12 @@ export function ChatThread({
   onToggleSide,
   attachmentDrafts, attachmentsReady, onFiles, onRemoveAttachment, onReplaceAttachment, onAttachmentError,
 }: {
+  needsApiKey: boolean
+  onSignIn?: () => void
   title: string
+  modelSettings: ModelSettings
+  onModelSettings: (settings: ModelSettings) => void
+  contextUsage?: ContextUsage
   draft: string
   onDraftChange: (text: string) => void
   messages: Msg[]
@@ -74,6 +84,7 @@ export function ChatThread({
   onReplaceAttachment: (key: string, file: File) => void
   onAttachmentError: (message: string) => void
 }) {
+  const { tr } = useUi()
   const [away, setAway] = useState(false)
   const body = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLTextAreaElement>(null)
@@ -122,7 +133,6 @@ export function ChatThread({
   const send = () => {
     const text = draft.trim()
     if ((!text && !attachmentDrafts.length) || busy || !attachmentsReady) return
-    onDraftChange('')
     stick.current = true
     onSend(text)
   }
@@ -170,8 +180,8 @@ export function ChatThread({
           className="ws-icon ws-menu-btn"
           type="button"
           onClick={onOpenSidebar}
-          aria-label="打开会话列表"
-          title="打开会话列表"
+          aria-label={tr('打开会话列表', '開啟對話清單', 'Open chat list')}
+          title={tr('打开会话列表', '開啟對話清單', 'Open chat list')}
         >
           <IconPanel />
         </button>
@@ -202,12 +212,12 @@ export function ChatThread({
                 onClick={() => void loadMore()}
                 disabled={loadingMore}
               >
-                {loadingMore ? '正在读取…' : '载入更早的消息'}
+                {loadingMore ? tr('正在读取…', '正在載入…', 'Loading…') : tr('载入更早的消息', '載入較早的訊息', 'Load earlier messages')}
               </button>
             )}
 
             {historyState === 'loading' && (
-              <div className="ws-skeleton" aria-label="正在读取会话">
+              <div className="ws-skeleton" aria-label={tr('正在读取会话', '正在載入對話', 'Loading chat')}>
                 <i />
                 <i />
                 <i />
@@ -218,15 +228,15 @@ export function ChatThread({
               <div className="ws-history-error">
                 <p>{historyError || '这段会话没能读出来'}</p>
                 <button className="msg-act" type="button" onClick={onRetryHistory}>
-                  重试
+                  {tr('重试', '重試', 'Retry')}
                 </button>
               </div>
             )}
 
             {idle && (
               <div className="chat-empty ws-empty">
-                <h3>想了解哪项青年就业政策？</h3>
-                <p>说出城市、毕业时间和就业情况，一起核对适用条件、补贴对象与办理流程。</p>
+                <h3>{tr('想了解哪项青年就业政策？', '想了解哪項青年就業政策？', 'Which youth employment policy would you like to explore?')}</h3>
+                <p>{tr('说出城市、毕业时间和就业情况，一起核对适用条件、补贴对象与办理流程。', '說出城市、畢業時間和就業情況，一起核對適用條件、補貼對象與辦理流程。', 'Share your city, graduation date and employment status to check eligibility and application steps.')}</p>
                 <div className="chat-seeds">
                   {seeds.map(question => (
                     <button
@@ -269,13 +279,17 @@ export function ChatThread({
         </div>
 
         {away && (
-          <button className="ws-jump" type="button" onClick={toBottom} aria-label="回到底部">
+          <button className="ws-jump" type="button" onClick={toBottom} aria-label={tr('回到底部', '返回底部', 'Go to bottom')}>
             <IconDown />
           </button>
         )}
       </div>
 
       <div className="chat-foot ws-compose" ref={compose}>
+        {needsApiKey && <p className="chat-key-notice">
+          <a href="#/settings?section=deepseek">{tr('填写 DeepSeek API Key', '填寫 DeepSeek API Key', 'Add your DeepSeek API key')}</a>
+          {' '}{tr('后即可发送消息。', '後即可傳送訊息。', 'to send messages.')}
+        </p>}
         <form
           className="chat-form"
           onDragOver={event => { if (event.dataTransfer.types.includes('Files')) event.preventDefault() }}
@@ -294,7 +308,7 @@ export function ChatThread({
             onChange={event => { if (event.target.files) onFiles(Array.from(event.target.files)); event.target.value = '' }}/>
           <AttachmentCards drafts={attachmentDrafts} onRemove={onRemoveAttachment} onReplace={onReplaceAttachment} onError={onAttachmentError}/>
           <label className="sr-only" htmlFor="ws-input">
-            继续提问
+            {tr('继续提问', '繼續提問', 'Ask another question')}
           </label>
           <textarea
             className="chat-input"
@@ -307,7 +321,7 @@ export function ChatThread({
               const files = Array.from(event.clipboardData.files)
               if (files.length) { event.preventDefault(); if (!locked && !busy) onFiles(files); return }
               const text = event.clipboardData.getData('text/plain')
-              if (text.length > LONG_TEXT) {
+              if (!onSignIn && text.length > LONG_TEXT) {
                 event.preventDefault()
                 onFiles([textFile(text)])
                 onAttachmentError('长文本已转为附件，可点击卡片查看和编辑')
@@ -319,23 +333,24 @@ export function ChatThread({
                 if (!busy && !locked) send()
               }
             }}
-            placeholder={locked ? '正在准备新版本…' : busy ? '正在回答…' : '发消息或输入问题…'}
+            placeholder={locked ? tr('正在准备新版本…', '正在準備新版本…', 'Preparing a new version…') : busy ? tr('正在回答…', '正在回答…', 'Answering…') : tr('发消息或输入问题…', '傳送訊息或輸入問題…', 'Type your message…')}
             autoComplete="off"
           />
           <div className="chat-tools">
             <button
               className="chat-attach"
               type="button"
-              onClick={() => fileInput.current?.click()}
+              onClick={() => { if (onSignIn) onSignIn(); else fileInput.current?.click() }}
               disabled={busy || locked}
-              aria-label="添加附件"
-              title="添加附件"
+              aria-label={tr('添加附件', '新增附件', 'Attach files')}
+              title={tr('添加附件', '新增附件', 'Attach files')}
             >
               <IconPlus />
             </button>
 
+            <ComposerControls settings={modelSettings} onChange={onModelSettings} usage={contextUsage} disabled={busy || locked} />
             {busy ? (
-              <button className="chat-send" type="button" onClick={onStop} aria-label="停止生成">
+              <button className="chat-send" type="button" onClick={onStop} aria-label={tr('停止生成', '停止生成', 'Stop generating')}>
                 <span className="chat-send-stop" aria-hidden="true" />
               </button>
             ) : (
@@ -343,14 +358,14 @@ export function ChatThread({
                 className="chat-send"
                 type="submit"
                 disabled={(!draft.trim() && !attachmentDrafts.length) || !attachmentsReady || locked}
-                aria-label="发送"
+                aria-label={tr('发送', '傳送', 'Send')}
               >
                 <IconArrowUp />
               </button>
             )}
           </div>
         </form>
-        <p className="chat-disclaimer">回答仅供参考，请以主管部门发布的原文为准</p>
+        <p className="chat-disclaimer">{tr('回答仅供参考，请以主管部门发布的原文为准', '回答僅供參考，請以主管部門發佈的原文為準', 'Check the official documents for authoritative information.')}</p>
       </div>
     </section>
   )

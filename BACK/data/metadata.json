@@ -601,5 +601,1693 @@
         "included_in_text": false
       }
     ]
+  },
+  "021.txt": {
+    "title": "关于做好取消普通高等学校毕业生就业报到证有关衔接工作的通知",
+    "city": "国家",
+    "policy_no": "人社部发〔2023〕26号",
+    "topics": [
+      "毕业手续",
+      "人事档案"
+    ],
+    "audiences": [
+      "高校毕业生",
+      "用人单位"
+    ],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "national_graduate_registration_certificate_2023",
+    "source_url": "https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1779/202310/t20231020_1086568.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "2023年起，不再发放《全国普通高等学校本专科毕业生就业报到证》和《全国毕业研究生就业报到证》（以下统称就业报到证），取消就业报到证补办、改派手续，不再将就业报到证作为办理高校毕业生招聘录用、落户、档案接收转递等手续的必需材料。",
+    "note": "未载统一终止日期，effective_from/effective_to留空，不等于永久有效。蓬江区政府2026-03-26答复继续援引该文。既有档案内报到证应继续保存，不能据此删除旧档。",
+    "verification_urls": [
+      "https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1779/202310/t20231020_1086568.html",
+      "https://www.pjq.gov.cn/zmhd/dwzsk/ld/content/post_3463211.html"
+    ],
+    "attachments": []
+  },
+  "022.txt": {
+    "title": "教育部办公厅关于建立高校毕业生毕业去向登记制度的通知",
+    "city": "国家",
+    "policy_no": "教学厅〔2023〕5号",
+    "topics": [
+      "毕业手续",
+      "毕业去向登记"
+    ],
+    "audiences": [
+      "高校毕业生",
+      "高校"
+    ],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "national_graduate_destination_registration_2023",
+    "source_url": "https://www.moe.gov.cn/srcsite/A15/s3265/202306/t20230621_1065229.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "教育部门建立高校毕业生毕业去向登记制度，作为高校为毕业生办理离校手续的必要环节。",
+    "note": "未载明确终止日期；起止日期留空。广州医科大学2026-06-16官方通知仍援引教学厅〔2023〕5号，作为持续执行旁证；不收录高校自定流程作为全国规则。",
+    "verification_urls": [
+      "https://www.moe.gov.cn/srcsite/A15/s3265/202306/t20230621_1065229.html",
+      "https://yjs.gzhmu.edu.cn/info/1004/39192.htm"
+    ],
+    "attachments": []
+  },
+  "023.txt": {
+    "title": "人力资源社会保障部办公厅关于开展2026年高校毕业生等青年就业服务攻坚行动的通知",
+    "city": "国家",
+    "policy_no": "人社厅函〔2026〕79号",
+    "topics": [
+      "青年就业服务"
+    ],
+    "audiences": [
+      "离校未就业高校毕业生",
+      "登记失业青年"
+    ],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "national_youth_employment_service_campaign_2026",
+    "source_url": "https://www.lxs.gov.cn/lxs/zwgk/zjdbmxx/bm/lxsrlzyhshbzj/fdzdgknr/BMWJ/art/2026/art_0125266b993c43a583191125129daee5.html?xxgkFlg=xxgk",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "2026年7月—12月",
+    "note": "年度服务行动，正文仅写7月—12月，未猜测具体起止日。临近到期，2027年使用前须复核。人社部原站存在正文访问限制，本次正文取自临夏市政府人社部门完整转载，文号与人社部原站检索结果相符。",
+    "verification_urls": [
+      "https://www.lxs.gov.cn/lxs/zwgk/zjdbmxx/bm/lxsrlzyhshbzj/fdzdgknr/BMWJ/art/2026/art_0125266b993c43a583191125129daee5.html?xxgkFlg=xxgk",
+      "https://www.mohrss.gov.cn/wap/zc/zcwj/202607/t20260701_579344.html"
+    ],
+    "attachments": [],
+    "applicable_year": 2026
+  },
+  "024.txt": {
+    "title": "财政部 人力资源社会保障部关于印发《就业补助资金管理办法》的通知",
+    "city": "国家",
+    "policy_no": "财社〔2026〕1号",
+    "topics": [
+      "就业补助资金",
+      "就业补贴"
+    ],
+    "audiences": [
+      "重点就业群体",
+      "用人单位",
+      "经办部门"
+    ],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "national_employment_subsidy_fund_rules_2026",
+    "source_url": "https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第二十六条 本办法自发布之日起施行。《财政部 人力资源社会保障部关于印发〈就业补助资金管理办法〉的通知》（财社〔2023〕181号）同时废止。",
+    "note": "第二十五条明确中央财政就业补助资金相关支出实施期限至2030年底，并非全文所有地方政策统一到期。正文落款2026-01-09，官网发布时间2026-01-19；未将落款日猜作“发布之日”，起止日期留空。具体补贴标准由省级部门结合实际确定。",
+    "verification_urls": [
+      "https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm"
+    ],
+    "attachments": []
+  },
+  "025.txt": {
+    "title": "关于支持港澳青年在粤港澳大湾区就业创业的实施意见",
+    "city": "国家",
+    "policy_no": "人社部发〔2021〕75号",
+    "topics": [
+      "港澳青年就业",
+      "创业配套"
+    ],
+    "audiences": [
+      "港澳青年",
+      "用人单位"
+    ],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "national_hkmo_youth_employment_opinion_2021",
+    "source_url": "https://www.gov.cn/zhengce/zhengceku/2021-10/01/content_5640665.htm",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "广东省要按照本意见精神，结合实际制定配套实施细则，明确具体政策标准。",
+    "note": "未载统一施行日或有效期，日期留空。现有003（粤人社规〔2025〕47号）仍明确援引此意见；以该现行细则作为持续适用旁证。港澳青年定义与地方细则须结合阅读。",
+    "verification_urls": [
+      "https://www.gov.cn/zhengce/zhengceku/2021-10/01/content_5640665.htm",
+      "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4829394.html"
+    ],
+    "attachments": []
+  },
+  "026.txt": {
+    "title": "关于印发《广东省人力资源和社会保障厅等9部门关于健全创业支持体系提升创业质量的若干措施》的通知",
+    "city": "广东",
+    "policy_no": "粤人社规〔2025〕23号",
+    "topics": [
+      "创业支持",
+      "创业孵化",
+      "创业培训"
+    ],
+    "audiences": [
+      "创业者",
+      "创业服务机构"
+    ],
+    "document_type": "政策原文",
+    "effective_from": "2025-06-16",
+    "effective_to": "2030-06-15",
+    "document_id": "gd_entrepreneurship_support_measures_2025",
+    "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4743140.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "本通知自印发之日起施行，有效期至2030年6月15日。",
+    "note": "落款2025-06-16，与“印发之日起”对应；正文及通知完整保留，不把创业主体等同于所有个人都可直接领补贴。",
+    "verification_urls": [
+      "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4743140.html"
+    ],
+    "attachments": []
+  },
+  "027.txt": {
+    "title": "广州市人力资源和社会保障局关于转发《2026年广东省高校毕业生就业创业十大行动方案》的通知",
+    "city": "广州",
+    "policy_no": "穗人社发〔2026〕8号",
+    "topics": [
+      "青年就业综合",
+      "求职服务"
+    ],
+    "audiences": [
+      "高校毕业生",
+      "用人单位",
+      "经办部门"
+    ],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "guangzhou_graduate_employment_actions_2026",
+    "source_url": "https://rsj.gz.gov.cn/zwdt/tzgg/content/post_10956504.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "聚焦2026年应届毕业生、离校未就业高校毕业生等重点群体",
+    "note": "2026年度部署，非长期补贴办法。临近到期，2027年使用前须复核。仅收市级通知正文；附件省级方案和省市任务表记录链接，未并成一份汇编。正文落款2026-08-06，不与网页发布日期混用；无统一生效条款，起止日期留空。",
+    "verification_urls": [
+      "https://rsj.gz.gov.cn/zwdt/tzgg/content/post_10956504.html"
+    ],
+    "attachments": [
+      {
+        "name": "1.广东省就业促进和劳动保护工作领导小组关于印发《2026年广东省高校毕业生就业创业十大行动方案》的通知（粤就劳发〔2026〕1号）.pdf",
+        "url": "https://rsj.gz.gov.cn/attachment/8/8059/8059213/10956504.pdf",
+        "included_in_text": false
+      },
+      {
+        "name": "2.省市任务对照清单.xls",
+        "url": "https://rsj.gz.gov.cn/attachment/8/8059/8059214/10956504.xls",
+        "included_in_text": false
+      }
+    ],
+    "applicable_year": 2026
+  },
+  "028.txt": {
+    "title": "广州市2027届毕业生一次性求职补贴申领指南",
+    "city": "广州",
+    "policy_no": "",
+    "topics": [
+      "一次性求职补贴",
+      "办理材料"
+    ],
+    "audiences": [
+      "在穗院校2027届困难毕业生"
+    ],
+    "document_type": "办理指南",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "guangzhou_job_seeking_subsidy_graduates_2027",
+    "source_url": "https://rsj.gz.gov.cn/ywzt/ztbd/bwyc/jy/content/post_11064307.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "符合条件的毕业生应在2026年9月2日-2027年4月30日期间（且在毕业证落款日期前）向学校提交补贴申请。",
+    "note": "effective_from/effective_to留空：正文写的是本届申领窗口，不是政策整体有效期。申请窗口2026-09-02至2027-04-30，且须在毕业证落款日期前；仅限在穗院校毕业学年符合条件学生。官网所附正式通知DOCX本次提取仅含标题和原文二维码，未冒充完整政策原文，采用可核验的完整官方网页指南并保留其答疑。",
+    "verification_urls": [
+      "https://rsj.gz.gov.cn/ywzt/ztbd/bwyc/jy/content/post_11064307.html"
+    ],
+    "attachments": [
+      {
+        "name": "1.一次性求职补贴系统操作指引（学生端）.doc",
+        "url": "https://rsj.gz.gov.cn/attachment/8/8106/8106743/11064307.doc",
+        "included_in_text": false
+      },
+      {
+        "name": "2.广州市一次性求职补贴院校分区表.docx",
+        "url": "https://rsj.gz.gov.cn/attachment/8/8106/8106744/11064307.docx",
+        "included_in_text": false
+      },
+      {
+        "name": "3.广州市人力资源和社会保障局关于开展在穗院校2027届毕业生求职创业补贴申领工作的通知.docx",
+        "url": "https://rsj.gz.gov.cn/attachment/8/8106/8106745/11064307.docx",
+        "included_in_text": false
+      }
+    ],
+    "applicable_year": 2027
+  },
+  "029.txt": {
+    "title": "关于转发《广东省创业担保贷款实施办法》的通知（珠人社函〔2026〕31号）",
+    "city": "珠海",
+    "policy_no": "珠人社函〔2026〕31号",
+    "topics": [
+      "创业担保贷款",
+      "贷款贴息"
+    ],
+    "audiences": [
+      "创业者",
+      "小微企业",
+      "经办机构"
+    ],
+    "document_type": "政策原文",
+    "effective_from": "2026-08-14",
+    "effective_to": null,
+    "document_id": "zhuhai_startup_guaranteed_loan_implementation_2026",
+    "source_url": "https://zhrsj.zhuhai.gov.cn/zc/zxwj/content/post_3937279.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "本通知自印发之日起实施，国家、省有新规定的，按新规定执行。",
+    "note": "正文落款2026-08-14，未载统一终止日。旧协议、旧贷款合同按原约定执行，不能把新标准倒套存量合同。另核验珠人社规〔2026〕2号正式废止旧2024办法。",
+    "verification_urls": [
+      "https://zhrsj.zhuhai.gov.cn/zc/zxwj/content/post_3937279.html",
+      "https://zhrsj.zhuhai.gov.cn/zw/tzgg/shgs/content/post_3957013.html",
+      "https://www.zhuhai.gov.cn/zw/wgk/jggk/lsqkgk/content/post_3941099.html"
+    ],
+    "attachments": []
+  },
+  "030.txt": {
+    "title": "珠海市新来珠青年人才住房“一免两减”政策措施",
+    "city": "珠海",
+    "policy_no": "珠委人才办〔2025〕1号",
+    "topics": [
+      "青年人才安居"
+    ],
+    "audiences": [
+      "新来珠青年人才"
+    ],
+    "document_type": "政策原文",
+    "effective_from": "2025-01-08",
+    "effective_to": null,
+    "document_id": "zhuhai_youth_talent_housing_trial_2025",
+    "source_url": "https://zjj.zhuhai.gov.cn/zjj/zwgk/zcfg/zffg/content/post_3769136.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "（六）本政策措施自印发之日起实施，有效期3年。",
+    "note": "落款2025-01-08；原文仅写有效期3年，未写明确终止日期，effective_to留空并保留期限原句。租金优惠非无条件现金补贴，房产、既有保障及家庭申请限制均保留。",
+    "verification_urls": [
+      "https://zjj.zhuhai.gov.cn/zjj/zwgk/zcfg/zffg/content/post_3769136.html"
+    ],
+    "attachments": []
+  },
+  "031.txt": {
+    "title": "广东惠州大学生创业孵化基地管理办法",
+    "city": "惠州",
+    "policy_no": "惠市人社规〔2022〕2号",
+    "topics": [
+      "创业孵化",
+      "创业场地"
+    ],
+    "audiences": [
+      "在校生",
+      "毕业5年内毕业生",
+      "符合条件的创业青年"
+    ],
+    "document_type": "政策原文",
+    "effective_from": "2022-09-09",
+    "effective_to": null,
+    "document_id": "huizhou_graduate_startup_incubator_rules_2022",
+    "source_url": "https://rsj.huizhou.gov.cn/zwgk/bmwj/bmwj/content/post_4731149.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第三十一条 本办法自2022年9月9日起施行，有效期5年。",
+    "note": "明确施行日及5年期限，2026-11-18处于期限内；未以未载明的终止日填字段。仅适用文中广东惠州大学生创业孵化基地，不泛化为全市所有基地统一待遇。",
+    "verification_urls": [
+      "https://rsj.huizhou.gov.cn/zwgk/bmwj/bmwj/content/post_4731149.html"
+    ],
+    "attachments": [
+      {
+        "name": "关于印发《惠州市人力资源和社会保障局 财政局 惠州仲恺高新技术产业开发区管委会关于广东惠州大学生创业孵化基地管理办法》的通知 .pdf",
+        "url": "http://rsj.huizhou.gov.cn/attachment/0/166/166518/4731149.pdf",
+        "included_in_text": false
+      }
+    ]
+  },
+  "032.txt": {
+    "title": "江门市人力资源和社会保障局关于做好江门市就业创业补贴申办工作的通知",
+    "city": "江门",
+    "policy_no": "江人社发〔2025〕118号",
+    "topics": [
+      "就业补贴",
+      "创业补贴",
+      "灵活就业社保补贴"
+    ],
+    "audiences": [
+      "高校毕业生",
+      "就业困难人员",
+      "创业者",
+      "用人单位"
+    ],
+    "document_type": "政策原文",
+    "effective_from": "2025-12-01",
+    "effective_to": "2030-11-30",
+    "document_id": "jiangmen_employment_startup_subsidy_application_2025",
+    "source_url": "https://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/zwgk/zcwj/content/post_3402595.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "本通知自2025年12月1日起实施，有效期至2030年11月30日。",
+    "note": "通知明确国家和省新出台政策有调整的按新规定；002已为省2026清单，不将该文引用的2021清单视为当前完整申请条件。保留退出项目及存量衔接，300元等地方标准不得套到其他城市。",
+    "verification_urls": [
+      "https://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/zwgk/zcwj/content/post_3402595.html"
+    ],
+    "attachments": []
+  },
+  "033.txt": {
+    "title": "江门市人力资源和社会保障局关于落实个人社会保险补贴有关事项的通知",
+    "city": "江门",
+    "policy_no": "江人社发〔2025〕126号",
+    "topics": [
+      "个人社保补贴",
+      "存量待遇衔接"
+    ],
+    "audiences": [
+      "符合省通知条件且已领取相关补贴的人员"
+    ],
+    "document_type": "政策原文",
+    "effective_from": "2025-12-09",
+    "effective_to": "2026-12-31",
+    "document_id": "jiangmen_personal_social_insurance_subsidy_transition_2025",
+    "source_url": "https://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/zwgk/zcwj/content/post_3407170.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "本通知自2025年12月9日起实施，有效期至2026年12月31日。",
+    "note": "临近到期，2027年使用前须复核。该文未完整载明省通知的全部资格、金额及首申时限，不单凭此文判断2026新申请人资格。保留是为回答旧待遇未满12个月的续领衔接；不收旧省通知的媒体摘要。",
+    "verification_urls": [
+      "https://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/zwgk/zcwj/content/post_3407170.html"
+    ],
+    "attachments": []
+  },
+  "034.txt": {
+    "title": "关于印发《中山市大学生创业孵化基地管理办法》的通知",
+    "city": "中山",
+    "policy_no": "中人社规字〔2026〕2号、中人社发〔2026〕23号",
+    "topics": [
+      "创业孵化",
+      "创业场地"
+    ],
+    "audiences": [
+      "在校及毕业5年内毕业生",
+      "港澳台青年",
+      "符合条件创业者"
+    ],
+    "document_type": "政策原文",
+    "effective_from": "2026-07-21",
+    "effective_to": null,
+    "document_id": "zhongshan_graduate_startup_incubator_rules_2026",
+    "source_url": "https://hrss.zs.gov.cn/xxgk/bmwj/gfxwj/content/post_2637800.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "十、本办法自印发之日起施行，有效期5年，由中山市人力资源和社会保障局负责解释。",
+    "note": "正文落款2026-07-21，自印发之日起有效5年；未猜填未明载的终止日。自身文号取自官方页文号栏，不能错用正文援引的人社部发〔2025〕5号。页脚政策解读未收录。",
+    "verification_urls": [
+      "https://hrss.zs.gov.cn/xxgk/bmwj/gfxwj/content/post_2637800.html"
+    ],
+    "attachments": []
+  },
+  "035.txt": {
+    "title": "深圳市人力资源和社会保障局关于印发《深圳市留学人员创业补贴资金管理办法》的通知",
+    "city": "深圳",
+    "policy_no": "深人社规〔2022〕11号",
+    "topics": [
+      "留学人员创业",
+      "创业补贴"
+    ],
+    "audiences": [
+      "留学人员企业",
+      "留学人员创业园"
+    ],
+    "document_type": "政策原文",
+    "effective_from": "2022-11-15",
+    "effective_to": null,
+    "document_id": "shenzhen_returnee_startup_subsidy_rules_2022",
+    "source_url": "https://hrss.sz.gov.cn/gkmlpt/content/10/10259/post_10259779.html#1690",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第三十三条 本办法自2022年11月15日起施行，有效期5年。",
+    "note": "明确5年期限，2026-11-18处于期限内，原文未写明确终止日，effective_to留空。主管部门2026-03-20申报通知继续援引；该通知申报窗口已过，不把窗口视为当前开放。网页“已失效”字符串属于检索筛选选项，不是本文件失效标记。",
+    "verification_urls": [
+      "https://hrss.sz.gov.cn/gkmlpt/content/10/10259/post_10259779.html#1690",
+      "https://hrss.sz.gov.cn/tzgg/content/post_12691882.html"
+    ],
+    "attachments": []
+  },
+  "036.txt": {
+    "title": "深圳市人力资源和社会保障局关于印发《深圳市创业培训管理办法》的通知",
+    "city": "深圳",
+    "policy_no": "深人社规〔2022〕6号",
+    "topics": [
+      "创业培训"
+    ],
+    "audiences": [
+      "有创业意愿劳动者",
+      "在校生",
+      "培训机构"
+    ],
+    "document_type": "政策原文",
+    "effective_from": "2022-05-30",
+    "effective_to": null,
+    "document_id": "shenzhen_startup_training_rules_2022",
+    "source_url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_10095297.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第三十条本办法自2022年5月30日起实施，有效期5年。",
+    "note": "明确5年期限，2026-11-18处于期限内，未猜填终止日。保留三十条及附件名，不转录空白申请表；结合002省2026新清单核验可能调整的补贴事项。",
+    "verification_urls": [
+      "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_10095297.html"
+    ],
+    "attachments": [
+      {
+        "name": "深圳市创业培训定点机构申请及认定登记表",
+        "url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_10095297.html",
+        "included_in_text": false,
+        "note": "官网正文内嵌表格，无独立下载链接；仅保留正文的附件名称。"
+      }
+    ]
+  },
+  "037.txt": {
+    "title": "深圳市人力资源和社会保障局关于印发《深圳市市级创业孵化基地管理办法》的通知",
+    "city": "深圳",
+    "policy_no": "深人社规〔2022〕14号",
+    "topics": [
+      "创业孵化",
+      "基地认定"
+    ],
+    "audiences": [
+      "创业孵化基地运营机构"
+    ],
+    "document_type": "政策原文",
+    "effective_from": "2022-12-30",
+    "effective_to": null,
+    "document_id": "shenzhen_municipal_startup_incubator_rules_2022",
+    "source_url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_11903470.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第二十三条 本办法自2022年12月30日起施行，有效期5年。",
+    "note": "明确5年期限，2026-11-18处于期限内，未猜填终止日。保留23条和附件名，删除的仅是官网内嵌空白认定申请表、承诺书；不能当作个人可直接领取的补贴。",
+    "verification_urls": [
+      "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_11903470.html"
+    ],
+    "attachments": [
+      {
+        "name": "深圳市市级创业孵化基地认定申请表",
+        "url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_11903470.html",
+        "included_in_text": false,
+        "note": "官网正文内嵌附件，无独立下载链接；未转录空白表格。"
+      },
+      {
+        "name": "无不良征信和无违法行为承诺书",
+        "url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_11903470.html",
+        "included_in_text": false,
+        "note": "官网正文内嵌附件，无独立下载链接；未转录空白表格。"
+      }
+    ]
+  },
+  "038.txt": {
+    "title": "深圳市人力资源和社会保障局关于印发《深圳市促进就业困难人员再就业补贴办法》的通知",
+    "city": "深圳",
+    "policy_no": "深人社规〔2023〕12号",
+    "topics": [
+      "就业困难人员",
+      "灵活就业社保补贴"
+    ],
+    "audiences": [
+      "经认定就业困难人员",
+      "吸纳就业的用人单位"
+    ],
+    "document_type": "政策原文",
+    "effective_from": "2024-01-01",
+    "effective_to": null,
+    "document_id": "shenzhen_employment_difficulty_reemployment_subsidy_2023",
+    "source_url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_11903472.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "本办法自2024年1月1日起执行，有效期5年。",
+    "note": "明确2024-01-01起5年，2026-11-18处于期限内；未猜填终止日。青年必须先符合就业困难人员认定等条件；与002省2026清单不一致事项应以新规定为准。",
+    "verification_urls": [
+      "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_11903472.html"
+    ],
+    "attachments": []
+  },
+  "039.txt": {
+    "title": "关于延长《关于推动港澳青年创新创业基地高质量发展实施意见》有效期的通知",
+    "city": "深圳",
+    "policy_no": "深人社规〔2024〕3号",
+    "topics": [
+      "港澳青年创业",
+      "创业基地"
+    ],
+    "audiences": [
+      "港澳青年初创企业",
+      "港澳青年创业基地"
+    ],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": "2029-11-30",
+    "document_id": "shenzhen_hkmo_startup_base_extension_2024",
+    "source_url": "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_12085155.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "现将《关于推动港澳青年创新创业基地高质量发展实施意见》（深人社规〔2021〕10号）有效期延长至2029年11月30日，请遵照执行。",
+    "note": "仅收一份“延期通知+附后原意见”。原意见末尾“有效期三年”已由前面的延期通知更新至2029-11-30，不应按旧句认定失效。原文两项附件未内嵌，保留官网附件链接；具体申请材料仍需查附件。",
+    "verification_urls": [
+      "https://hrss.sz.gov.cn/ztfw/cjjy/cyfw/cybt/content/post_12085155.html"
+    ],
+    "attachments": [
+      {
+        "name": "深人社规〔2024〕3号深圳市人力资源和社会保障局关于延长《关于推动港澳青年创新创业基地高质量发展实施意见》有效期的通知.pdf",
+        "url": "https://hrss.sz.gov.cn/attachment/1/1516/1516131/12085155.pdf",
+        "included_in_text": false
+      },
+      {
+        "name": "附件1.市级港澳青年创新创业基地管理规程.doc",
+        "url": "https://hrss.sz.gov.cn/attachment/1/1516/1516173/12085155.doc",
+        "included_in_text": false
+      }
+    ]
+  },
+  "040.txt": {
+    "title": "深圳市人力资源和社会保障局关于延长《深圳市职业技能培训补贴办法》有效期的通知",
+    "city": "深圳",
+    "policy_no": "深人社规〔2025〕8号",
+    "topics": [
+      "职业技能培训",
+      "培训补贴"
+    ],
+    "audiences": [
+      "符合条件劳动者",
+      "培训机构",
+      "用人单位"
+    ],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": "2026-12-31",
+    "document_id": "shenzhen_vocational_training_subsidy_extension_2025",
+    "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1400/content/post_12601164.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "现将《深圳市职业技能培训补贴办法》（深人社规〔2023〕8号）有效期延长至2026年12月31日，请遵照执行。",
+    "note": "临近到期，2027年使用前须复核。延期通知+随附原办法算一份；原办法第三十九条的2025年到期日已被延期通知覆盖。补贴目录为外链附件未转录，不能据正文断言某具体工种、证书在目录内。",
+    "verification_urls": [
+      "https://www.sz.gov.cn/zfgb/2026/gb1400/content/post_12601164.html"
+    ],
+    "attachments": [
+      {
+        "name": "附件：深圳市职业技能培训补贴目录.docx",
+        "url": "https://www.sz.gov.cn/attachment/1/1672/1672078/12601164.docx",
+        "included_in_text": false
+      }
+    ]
+  },
+  "041.txt": {
+    "title": "灵活就业社保补贴办理指南",
+    "city": "佛山",
+    "policy_no": "",
+    "topics": [
+      "灵活就业社保补贴",
+      "办理材料"
+    ],
+    "audiences": [
+      "毕业2年内高校毕业生",
+      "就业困难人员"
+    ],
+    "document_type": "办理指南",
+    "effective_from": "2026-07-01",
+    "effective_to": null,
+    "document_id": "foshan_flexible_employment_insurance_subsidy_guide_2026",
+    "source_url": "https://hrss.foshan.gov.cn/zwgk/xxgg/content/post_7186999.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "灵活就业社保补贴标准自2026年7月1日起生效实施",
+    "note": "源于佛山市人社局2026-06-30发布的6.0修订版ZIP中独立的办理指南文件，非人工拆分一篇政策凑数。完整转录该指南，保留Word自动编号；申请表及承诺书空表不转录。通知无独立统一终止日，effective_to留空；省清单有效期不强行套给地方指南。本条生效日起点仅对应新补贴标准；2026-07-01前已申领周期有旧标准衔接。退休年龄说明照录官网，不改写为自行计算的退休资格。",
+    "verification_urls": [
+      "https://hrss.foshan.gov.cn/zwgk/xxgg/content/post_7186999.html"
+    ],
+    "attachments": [
+      {
+        "name": "灵活就业状况承诺书",
+        "url": "https://hrss.foshan.gov.cn/attachment/0/621/621593/7186999.zip",
+        "included_in_text": false,
+        "note": "位于官方6.0修订版ZIP内的相应事项附件目录；空表未转录。"
+      }
+    ],
+    "text_source_url": "https://hrss.foshan.gov.cn/attachment/0/621/621593/7186999.zip",
+    "attachment_member": "附件2：佛山市就业创业政策补贴补助办理指南（6.0修订版）/社会保险补贴/灵活就业社保补贴/灵活就业社保补贴办理指南.doc",
+    "parent_title": "佛山市就业创业政策补贴补助办理指南（6.0修订版）"
+  },
+  "042.txt": {
+    "title": "就业见习补贴办理指南",
+    "city": "佛山",
+    "policy_no": "",
+    "topics": [
+      "就业见习",
+      "办理材料"
+    ],
+    "audiences": [
+      "就业见习基地",
+      "毕业2年内高校毕业生",
+      "16至24岁登记失业青年"
+    ],
+    "document_type": "办理指南",
+    "effective_from": "2026-06-17",
+    "effective_to": null,
+    "document_id": "foshan_employment_internship_subsidy_guide_2026",
+    "source_url": "https://hrss.foshan.gov.cn/zwgk/xxgg/content/post_7186999.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "具体条款事项按省要求自2026年6月17日起生效实施",
+    "note": "源于佛山市人社局2026-06-30发布的6.0修订版ZIP中独立的办理指南文件，非人工拆分一篇政策凑数。完整转录该指南，保留Word自动编号；申请表及承诺书空表不转录。通知无独立统一终止日，effective_to留空；省清单有效期不强行套给地方指南。申请主体是经认定就业见习基地。15个工作日为审批时限，不能写成到账时限。",
+    "verification_urls": [
+      "https://hrss.foshan.gov.cn/zwgk/xxgg/content/post_7186999.html"
+    ],
+    "attachments": [
+      {
+        "name": "总公司授权书",
+        "url": "https://hrss.foshan.gov.cn/attachment/0/621/621593/7186999.zip",
+        "included_in_text": false,
+        "note": "位于官方6.0修订版ZIP内的相应事项附件目录；空表未转录。"
+      }
+    ],
+    "text_source_url": "https://hrss.foshan.gov.cn/attachment/0/621/621593/7186999.zip",
+    "attachment_member": "附件2：佛山市就业创业政策补贴补助办理指南（6.0修订版）/岗位补贴/就业见习补贴/就业见习补贴办理指南.doc",
+    "parent_title": "佛山市就业创业政策补贴补助办理指南（6.0修订版）"
+  },
+  "043.txt": {
+    "title": "创业租金补贴办理指南",
+    "city": "佛山",
+    "policy_no": "",
+    "topics": [
+      "创业租金补贴",
+      "办理材料"
+    ],
+    "audiences": [
+      "符合条件创业者"
+    ],
+    "document_type": "办理指南",
+    "effective_from": "2026-06-17",
+    "effective_to": null,
+    "document_id": "foshan_startup_rental_subsidy_guide_2026",
+    "source_url": "https://hrss.foshan.gov.cn/zwgk/xxgg/content/post_7186999.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "具体条款事项按省要求自2026年6月17日起生效实施",
+    "note": "源于佛山市人社局2026-06-30发布的6.0修订版ZIP中独立的办理指南文件，非人工拆分一篇政策凑数。完整转录该指南，保留Word自动编号；申请表及承诺书空表不转录。通知无独立统一终止日，effective_to留空；省清单有效期不强行套给地方指南。正文“首次3年内、最后4年内、续申按周年”及重复享受限制完整保留；含与省文相近的金额，但新增当地证明材料和15工作日审批流程。",
+    "verification_urls": [
+      "https://hrss.foshan.gov.cn/zwgk/xxgg/content/post_7186999.html"
+    ],
+    "attachments": [
+      {
+        "name": "企业划型承诺书",
+        "url": "https://hrss.foshan.gov.cn/attachment/0/621/621593/7186999.zip",
+        "included_in_text": false,
+        "note": "位于官方6.0修订版ZIP内的相应事项附件目录；空表未转录。"
+      }
+    ],
+    "text_source_url": "https://hrss.foshan.gov.cn/attachment/0/621/621593/7186999.zip",
+    "attachment_member": "附件2：佛山市就业创业政策补贴补助办理指南（6.0修订版）/岗位补贴/创业租金补贴/创业租金补贴办理指南.doc",
+    "parent_title": "佛山市就业创业政策补贴补助办理指南（6.0修订版）"
+  },
+
+  "044.txt": {
+    "title": "国务院关于印发《实施就业优先战略“十五五”规划》的通知",
+    "city": "国家",
+    "policy_no": "国发〔2026〕16号",
+    "topics": [
+      "就业见习与实习"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "national_employment_priority_plan_2026_2030",
+    "source_url": "https://www.mee.gov.cn/zcwj/gwywj/202606/t20260629_1160415.shtml",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "现将《实施就业优先战略“十五五”规划》印发给你们，请认真贯彻执行。",
+    "note": "2026—2030规划，不把规划目标当作个人补贴承诺；无逐日生效/终止条款，日期留空。",
+    "verification_urls": [
+      "https://www.mee.gov.cn/zcwj/gwywj/202606/t20260629_1160415.shtml"
+    ],
+    "attachments": []
+  },
+  "045.txt": {
+    "title": "关于印发《2026年广东省高校毕业生就业创业十大行动方案》的通知",
+    "city": "广东",
+    "policy_no": "粤就劳发〔2026〕1号",
+    "topics": [
+      "青年就业创业"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "gd_graduate_employment_ten_actions_2026",
+    "source_url": "https://www.shantou.gov.cn/stsrlsbj/gkmlpt/content/2/2537/post_2537832.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "《2026年广东省高校毕业生就业创业十大行动方案》已经省领导同意，现印发你们，请认真抓好贯彻落实。执行中遇到的问题，请径向省就业促进和劳动保护工作领导小组办公室反映。",
+    "note": "2026年度部署；与027广州市转发落实文件配套，补齐省方案原文，不拆成十份。 临近到期，2027年使用前须复核。",
+    "verification_urls": [
+      "https://www.shantou.gov.cn/stsrlsbj/gkmlpt/content/2/2537/post_2537832.html"
+    ],
+    "attachments": [],
+    "applicable_year": 2026
+  },
+  "046.txt": {
+    "title": "关于开展我省2026年高校毕业生等青年就业服务攻坚行动的通知",
+    "city": "广东",
+    "policy_no": "",
+    "topics": [
+      "青年就业创业"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "gd_youth_employment_service_campaign_2026",
+    "source_url": "https://hrss.gd.gov.cn/jyzl/gzyd/jyxx/content/post_4924462.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "为贯彻党中央、国务院和省委、省政府关于高校毕业生就业工作决策部署，全面落实全省高校毕业生等青年就业创业工作视频会议精神和“百万英才汇南粤”行动计划，全力做好促进我省未就业高校毕业生等青年就业工作，现定于2026年7-12月集中开展我省高校毕业生等青年就业服务攻坚行动。现就有关工作通知如下：",
+    "note": "省级服务执行方案，与023国家行动配套；招聘活动计划附件未并入正文，不把活动时间视为普惠补贴期限。 临近到期，2027年使用前须复核。",
+    "verification_urls": [
+      "https://hrss.gd.gov.cn/jyzl/gzyd/jyxx/content/post_4924462.html"
+    ],
+    "attachments": [
+      {
+        "name": "2026年“筑梦青春·就业启航”广东省离校未就业高校毕业生省市联动招聘活动计划.pdf",
+        "url": "https://hrss.gd.gov.cn/attachment/0/619/619688/4924462.pdf",
+        "included_in_text": false
+      }
+    ],
+    "applicable_year": 2026
+  },
+  "047.txt": {
+    "title": "广东省人力资源和社会保障厅 广东省财政厅 广东省农业农村厅关于实施个人社会保险补贴有关事项的通知",
+    "city": "广东",
+    "policy_no": "粤人社规〔2025〕28号",
+    "topics": [
+      "青年就业创业"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2025-09-02",
+    "effective_to": "2026-12-31",
+    "document_id": "gd_personal_social_insurance_subsidy_2025",
+    "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4781918.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "（二）本通知自印发之日起实施，有效期至2026年12月31日。",
+    "note": "与033江门落实文件配套。2025年底首申窗口已过；2026的有效状态主要涉及审核发放及存量衔接，不可据此承诺2026可新申。 临近到期，2027年使用前须复核。",
+    "verification_urls": [
+      "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4781918.html"
+    ],
+    "attachments": []
+  },
+  "048.txt": {
+    "title": "广东省高等学校学生实习与毕业生就业见习条例",
+    "city": "广东",
+    "policy_no": "",
+    "topics": [
+      "就业见习与实习"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2010-03-01",
+    "effective_to": null,
+    "document_id": "gd_student_internship_and_graduate_traineeship_regulation",
+    "source_url": "https://www.hengqin.gov.cn/lab/flfg/sfg/content/post_3510085.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第六十五条 本条例自2010年 3月1日起施行。",
+    "note": "收2019修正后的现行法规全文，原始施行日2010-03-01，未载固定终止日。实习与毕业生就业见习按各自条款区分。",
+    "verification_urls": [
+      "https://www.hengqin.gov.cn/lab/flfg/sfg/content/post_3510085.html"
+    ],
+    "attachments": []
+  },
+  "049.txt": {
+    "title": "广东省技能人才发展条例",
+    "city": "广东",
+    "policy_no": "广东省第十四届人民代表大会常务委员会公告第26号",
+    "topics": [
+      "职业技能培训"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2024-07-01",
+    "effective_to": null,
+    "document_id": "gd_skilled_talent_development_regulation_2024",
+    "source_url": "https://www.gdpc.gov.cn/gdrdw/zyfb/ggtz/content/post_198174.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第三十七条 本条例自2024年7月1日起施行。",
+    "note": "2024-07-01施行的地方性法规，未载终止日；包含一般技能人才条款，不等同于所有青年可领取补贴。",
+    "verification_urls": [
+      "https://www.gdpc.gov.cn/gdrdw/zyfb/ggtz/content/post_198174.html"
+    ],
+    "attachments": []
+  },
+  "050.txt": {
+    "title": "人力资源社会保障部 教育部 工业和信息化部 财政部 农业农村部 中国人民银行 市场监管总局关于健全创业支持体系提升创业质量的意见",
+    "city": "国家",
+    "policy_no": "人社部发〔2025〕5号",
+    "topics": [
+      "创业孵化"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "national_entrepreneurship_support_system_2025",
+    "source_url": "https://www.gov.cn/gongbao/2025/issue_11966/202504/content_7017458.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": null,
+    "note": "026广东创业支持措施仍援引的上位文件，未载统一终止日。原文完整收录，不把原则性支持改写为个人待遇。",
+    "verification_urls": [
+      "https://www.gov.cn/gongbao/2025/issue_11966/202504/content_7017458.html",
+      "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4743140.html"
+    ],
+    "attachments": []
+  },
+  "051.txt": {
+    "title": "中共中央办公厅 国务院办公厅关于加快构建普通高等学校毕业生高质量就业服务体系的意见",
+    "city": "国家",
+    "policy_no": "",
+    "topics": [
+      "求职服务"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "national_graduate_quality_employment_service_system",
+    "source_url": "https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202504/t20250408_1186543.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "坚持以习近平新时代中国特色社会主义思想为指导，深入贯彻党的二十大和二十届二中、三中全会精神，实施就业优先战略，把高校毕业生就业作为重中之重，统筹抓好教育、培训和就业，以产业端人才需求和就业端评价反馈为指引，全链条优化培养供给、就业指导、求职招聘、帮扶援助、监测评价等服务，开发更多有利于发挥所学所长的就业岗位，完善供需对接机制，力求做到人岗相适、用人所长、人尽其才，提升就业质量和稳定性。经过3至5年持续努力，基本建立覆盖全员、功能完备、保障有力的服务体系，为促进高校毕业生高质量充分就业提供坚实保障。",
+    "note": "2025-04-08正式公开，文件落款2024-11-03；3至5年建设目标仍在推进周期。无固定终止日，日期留空；不收答记者问重复版本。",
+    "verification_urls": [
+      "https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202504/t20250408_1186543.html"
+    ],
+    "attachments": []
+  },
+  "052.txt": {
+    "title": "广东省人力资源和社会保障厅关于印发《广东省就业困难人员认定管理办法》的通知",
+    "city": "广东",
+    "policy_no": "粤人社规〔2023〕11号",
+    "topics": [
+      "就业援助"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2023-08-01",
+    "effective_to": "2028-07-31",
+    "document_id": "gd_employment_difficulty_identification_rules_2023",
+    "source_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4214940.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第九条 本办法由广东省人力资源和社会保障厅负责解释，自2023年8月1日起施行，有效期至2028年7月31日，国家和省有新规定的，按新规定执行。",
+    "note": "配套038深圳再就业补贴及本批广州认定指南；未获认定不等于自动符合困难人员补贴条件。本页正文为办法，文号与主管部门配套引用核对。",
+    "verification_urls": [
+      "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4214940.html"
+    ],
+    "attachments": [
+      {
+        "name": "广东省就业困难人员认定(附件1-6).docx",
+        "url": "https://hrss.gd.gov.cn/attachment/0/525/525588/4214940.docx",
+        "included_in_text": false
+      }
+    ]
+  },
+  "053.txt": {
+    "title": "深圳市人力资源和社会保障局等20部门关于印发《深圳市“技能照亮前程 人才汇聚鹏城”大规模职业技能提升培训行动实施方案（2025—2027年）》的通知",
+    "city": "深圳",
+    "policy_no": "深人社发〔2025〕51号",
+    "topics": [
+      "职业技能培训"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "shenzhen_skills_training_action_2025_2027",
+    "source_url": "https://hrss.sz.gov.cn/tzgg/content/post_12525708.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "现将《深圳市“技能照亮前程 人才汇聚鹏城”大规模职业技能提升培训行动实施方案（2025—2027年）》印发给你们，请结合实际认真贯彻落实，确保我市大规模职业技能提升培训工作取得扎实成效。",
+    "note": "2025—2027行动计划，非无条件个人现金补贴；起止日期未猜填。",
+    "verification_urls": [
+      "https://hrss.sz.gov.cn/tzgg/content/post_12525708.html"
+    ],
+    "attachments": []
+  },
+  "054.txt": {
+    "title": "关于进一步支持重点群体创业就业有关税收政策的公告",
+    "city": "国家",
+    "policy_no": "财政部 税务总局 人力资源社会保障部 农业农村部公告2023年第15号",
+    "topics": [
+      "创业税收"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2023-01-01",
+    "effective_to": "2027-12-31",
+    "document_id": "national_key_group_entrepreneurship_employment_tax_2023",
+    "source_url": "https://tianjin.chinatax.gov.cn/11200000000/0300/030004/03000418/20230803151417140.shtml",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "自2023年1月1日至2027年12月31日",
+    "note": "税务总局文件在税务机关法规栏目公开且标全文有效。国家给出基础额度和地方上浮权限；广东实际额度另见本批粤财税〔2023〕34号，不直接把国家基础额当广东最终标准。",
+    "verification_urls": [
+      "https://tianjin.chinatax.gov.cn/11200000000/0300/030004/03000418/20230803151417140.shtml"
+    ],
+    "attachments": []
+  },
+  "055.txt": {
+    "title": "广东省财政厅等五部门关于我省实施自主就业退役士兵和重点群体创业就业有关税收政策的通知",
+    "city": "广东",
+    "policy_no": "粤财税〔2023〕34号",
+    "topics": [
+      "创业税收"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2023-01-01",
+    "effective_to": "2027-12-31",
+    "document_id": "gd_key_group_entrepreneurship_employment_tax_2023",
+    "source_url": "https://czt.gd.gov.cn/shuishou/content/post_4272138.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "本通知自2023年1月1日起执行至2027年12月31日，我省此前印发的《广东省财政厅等5部门关于延长我省自主就业退役士兵和重点群体创业就业有关税收优惠政策执行期限的通知》（粤财税〔2022〕7号）自2023年1月1日起停止执行。按本通知应予减征的税费，在本通知发布前已征收的，可抵减纳税人以后纳税期应缴纳税费或予以退还。发布之日前已办理注销的，不再追溯享受。",
+    "note": "取省财政厅原站，国家15号公告的地方配套。税额扣减不是现金补贴，超出实际应纳税额不能据此领取现金。退役士兵与重点群体企业吸纳额度分别核对。",
+    "verification_urls": [
+      "https://czt.gd.gov.cn/shuishou/content/post_4272138.html"
+    ],
+    "attachments": [
+      {
+        "name": "广东省财政厅等五部门关于我省实施自主就业退役士兵和重点群体创业就业有关税收政策的通知",
+        "url": "http://czt.gd.gov.cn/attachment/0/533/533889/4272138.doc",
+        "included_in_text": false
+      }
+    ]
+  },
+  "056.txt": {
+    "title": "国家税务总局 人力资源社会保障部 农业农村部 教育部 退役军人事务部关于重点群体和自主就业退役士兵创业就业税收政策有关执行问题的公告",
+    "city": "国家",
+    "policy_no": "国家税务总局等五部门公告2024年第4号",
+    "topics": [
+      "创业税收"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2024-01-01",
+    "effective_to": null,
+    "document_id": "national_employment_tax_implementation_2024",
+    "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5222349/content.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "本公告自2024年1月1日起施行。《国家税务总局 人力资源社会保障部 国务院扶贫办 教育部关于实施支持和促进重点群体创业就业有关税收政策具体操作问题的公告》（2019年第10号）和《财政部 税务总局 退役军人事务部关于进一步扶持自主就业退役士兵创业就业有关税收政策的公告》（2023年第14号）附件《自主就业退役士兵本年度在企业工作时间表（样表）》同时废止。",
+    "note": "国家税务总局原站现行法规栏目；与国家2023年第15号及广东34号配套，不复收政策解读。未将关联税惠到期日强行写成公告自身统一失效日。",
+    "verification_urls": [
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5222349/content.html"
+    ],
+    "attachments": [
+      {
+        "name": "重点群体或自主就业退役士兵创业信息表（样表）.docx",
+        "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5222349/5222349/files/重点群体或自主就业退役士兵创业信息表（样表）.docx",
+        "included_in_text": false
+      },
+      {
+        "name": "重点群体或自主就业退役士兵就业信息表（样表）.docx",
+        "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5222349/5222349/files/重点群体或自主就业退役士兵就业信息表（样表）.docx",
+        "included_in_text": false
+      }
+    ]
+  },
+  "057.txt": {
+    "title": "广州市黄埔区人力资源和社会保障局 广州市黄埔区财政局 广州开发区财政局关于印发广州开发区（黄埔区）就业补助资金使用管理办法的通知",
+    "city": "广州",
+    "policy_no": "穗埔人社规字〔2024〕1号",
+    "topics": [
+      "青年就业创业"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2024-04-09",
+    "effective_to": null,
+    "document_id": "huangpu_employment_subsidy_fund_rules_2024",
+    "source_url": "https://www.gz.gov.cn/gfxwj/qjgfxwj/hpq/qbm/content/post_9587847.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第二十三条 本办法自印发之日起施行，有效期3年。《广州市黄埔区就业专项资金使用管理办法》（穗埔人社规字〔2021〕2号）同时废止。",
+    "note": "仅适用广州开发区、黄埔及受托园区，不能外推全广州；2024-04-09起3年，原文未写明确日历终止日，effective_to留空。与002省2026新清单并用，冲突按新上级规定处理。",
+    "verification_urls": [
+      "https://www.gz.gov.cn/gfxwj/qjgfxwj/hpq/qbm/content/post_9587847.html"
+    ],
+    "attachments": []
+  },
+  "058.txt": {
+    "title": "深圳市龙华区人民政府办公室关于印发《深圳市龙华区关于促进深圳北站港澳青年创新创业中心高质量发展若干措施》的通知",
+    "city": "深圳",
+    "policy_no": "深龙华府办规〔2024〕10号",
+    "topics": [
+      "创业孵化"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2024-09-10",
+    "effective_to": null,
+    "document_id": "longhua_hkmo_youth_innovation_center_measures_2024",
+    "source_url": "https://www.szlhq.gov.cn/gkmlpt/content/11/11529/post_11529981.html#4722",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第三十条 本措施自2024年9月10日之日起施行，有效期为3年。本措施由区科技创新局负责解释工作。",
+    "note": "仅适用深圳北站港澳青年创新创业中心及办法列明主体；2024-09-10起3年，未猜填终止日。旧引用与省2026新清单冲突的按上位新规核对。",
+    "verification_urls": [
+      "https://www.szlhq.gov.cn/gkmlpt/content/11/11529/post_11529981.html#4722"
+    ],
+    "attachments": []
+  },
+  "059.txt": {
+    "title": "佛山市南海区人力资源和社会保障局关于印发《佛山市南海区人力资源和社会保障局创业带动就业扶持办法（试行）》的通知",
+    "city": "佛山",
+    "policy_no": "南人社〔2024〕17号",
+    "topics": [
+      "青年就业创业"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2024-11-01",
+    "effective_to": null,
+    "document_id": "nanhai_entrepreneurship_employment_support_2024",
+    "source_url": "https://www.foshan.gov.cn/gfxwj/qjgfxwj/nhq/nhqbmgfxwj/content/post_6167774.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第十三条 本办法自2024年11月1日起实施，有效期三年。此前有关规定与本办法不一致的，按本办法执行。本办法有效期内如遇法律、法规或有关政策调整变化的，从其规定。有效期届满或有关法律政策依据发生变化，将根据实施情况予以评估修订。",
+    "note": "只适用佛山南海，2024-11-01起3年。原文明确上位新政策调整时从其规定，结合002省2026清单核对，不把退出项目当现行新增申请。",
+    "verification_urls": [
+      "https://www.foshan.gov.cn/gfxwj/qjgfxwj/nhq/nhqbmgfxwj/content/post_6167774.html"
+    ],
+    "attachments": []
+  },
+  "060.txt": {
+    "title": "广州市住房和城乡建设局关于延长广州市新就业无房职工公共租赁住房保障办法有效期的通知",
+    "city": "广州",
+    "policy_no": "穗建规字〔2024〕23号",
+    "topics": [
+      "青年人才安居"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2025-03-01",
+    "effective_to": null,
+    "document_id": "guangzhou_new_worker_public_rental_housing_extension_2024",
+    "source_url": "https://www.gz.gov.cn/gfxwj/sbmgfxwj/gzszfhcxjsj/content/post_10038128.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第三十三条 本办法自2025年3月1日起实施，有效期5年。有效期届满，根据实施情况依法评估修订。公开方式：主动公开",
+    "note": "延期通知与附后办法算一份，办法明确2025-03-01起5年。官网无障碍正文以全角缩进分段，按原缩进恢复换行；没有补写房源、轮候或实时审批结果。",
+    "verification_urls": [
+      "https://www.gz.gov.cn/gfxwj/sbmgfxwj/gzszfhcxjsj/content/post_10038128.html"
+    ],
+    "attachments": []
+  },
+  "061.txt": {
+    "title": "深圳市龙华区人力资源局关于印发《深圳市龙华区创新创业孵化基地——英才港入驻管理办法》的通知",
+    "city": "深圳",
+    "policy_no": "深龙华人规〔2024〕3号",
+    "topics": [
+      "创业孵化"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2025-01-01",
+    "effective_to": null,
+    "document_id": "longhua_yingcaigang_incubator_admission_rules_2024",
+    "source_url": "https://www.szlhq.gov.cn/bmxxgk/rlzyj/zcfg_166996/zcwj_166997/content/post_11908469.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "本办法由区人力资源局负责解释，自2025年1月1日起实施，有效期3年。",
+    "note": "特定基地管理办法，不泛化为深圳全市免费入驻；2025-01-01起3年，未猜填终止日。",
+    "verification_urls": [
+      "https://www.szlhq.gov.cn/bmxxgk/rlzyj/zcfg_166996/zcwj_166997/content/post_11908469.html"
+    ],
+    "attachments": []
+  },
+  "062.txt": {
+    "title": "佛山市南海区人民政府关于印发佛山市南海区进一步加强技能人才队伍建设办法的通知",
+    "city": "佛山",
+    "policy_no": "南府〔2025〕13号",
+    "topics": [
+      "职业技能培训"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2025-01-27",
+    "effective_to": null,
+    "document_id": "nanhai_skilled_talent_development_measures_2025",
+    "source_url": "https://www.foshan.gov.cn/gfxwj/qjgfxwj/nhq/nhqzfgfxwj/nhqrmzf/content/post_6258991.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第二十二条 本办法自2025年1月27日起实施，有效期3年。国家、省、市对技能人才政策有新规定的，从其规定。",
+    "note": "仅适用南海；2025-01-27起3年，新上级规定优先，不混同一般职称评审政策。",
+    "verification_urls": [
+      "https://www.foshan.gov.cn/gfxwj/qjgfxwj/nhq/nhqzfgfxwj/nhqrmzf/content/post_6258991.html"
+    ],
+    "attachments": []
+  },
+  "063.txt": {
+    "title": "佛山市人力资源和社会保障局  中共佛山市委金融委员会办公室 佛山市财政局 中国人民银行佛山市分行关于印发《佛山市创业担保贷款担保基金和贴息资金管理办法》的通知",
+    "city": "佛山",
+    "policy_no": "佛人社规〔2025〕1号",
+    "topics": [
+      "创业担保贷款"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2025-03-12",
+    "effective_to": "2027-12-31",
+    "document_id": "foshan_startup_loan_guarantee_fund_rules_2025",
+    "source_url": "https://www.foshan.gov.cn/gfxwj/sbmgfxwj/fssrlzyhshbzj/content/post_6210135.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第四十四条 本办法自2025年3月12日起实施，有效期至2027年12月31日。此前我市发布的创业担保贷款有关政策规定与本办法不一致的，以本办法为准。本办法实施前已签订贷款合同的，仍按原合同执行。本办法实施过程中，如与上级新出台的有关政策相抵触，按上级政策规定执行。",
+    "note": "未见正式废止，原文有效至2027-12-31；2026省创业担保贷款新办法已实施，申请对象、额度等冲突项按009新省办法，保留地方基金管理与旧合同衔接，不用旧标准否定新省政策。",
+    "verification_urls": [
+      "https://www.foshan.gov.cn/gfxwj/sbmgfxwj/fssrlzyhshbzj/content/post_6210135.html"
+    ],
+    "attachments": []
+  },
+  "064.txt": {
+    "title": "广东省人力资源和社会保障厅等19部门关于印发《广东省“技能照亮前程 人才赋能产业”大规模职业技能提升培训行动方案（2025-2027年）》的通知",
+    "city": "广东",
+    "policy_no": "粤人社发〔2025〕17号",
+    "topics": [
+      "职业技能培训"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "gd_skills_training_action_2025_2027",
+    "source_url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4733/post_4733997.html#4034",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "现将《广东省“技能照亮前程 人才赋能产业”大规模职业技能提升培训行动方案（2025-2027年）》印发给你们，请结合实际认真贯彻落实。",
+    "note": "2025—2027年度行动，配套深圳和珠海地方培训文件。属于培训服务供给方案，非直接领取定额个人补贴。",
+    "verification_urls": [
+      "https://hrss.gd.gov.cn/gkmlpt/content/4/4733/post_4733997.html#4034"
+    ],
+    "attachments": []
+  },
+  "065.txt": {
+    "title": "关于珠澳合作开展直接采认职业技能等级证书试点工作的通知（珠人社函〔2025〕16号）",
+    "city": "珠海",
+    "policy_no": "珠人社函〔2025〕16号",
+    "topics": [
+      "职业技能培训"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "zhuhai_macao_vocational_certificate_recognition_2025",
+    "source_url": "https://zhrsj.zhuhai.gov.cn/gkmlpt/content/3/3819/post_3819549.html#333",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "（二）自2025年7月1日起取得珠海市高技能人才公共实训中心核发的电工（初级及中级）或人工智能训练师（中级）职业技能等级证书的内地和港台居民，均可提出申请。",
+    "note": "2025-07-01为可采认证书取得日期起点，不冒充通知整体生效日。只覆盖正文列明试点发证机构、职业与级别；附件试点表未并入正文，不外推所有职业。",
+    "verification_urls": [
+      "https://zhrsj.zhuhai.gov.cn/gkmlpt/content/3/3819/post_3819549.html#333"
+    ],
+    "attachments": [
+      {
+        "name": "附件1：试点范围.docx",
+        "url": "https://zhrsj.zhuhai.gov.cn/attachment/0/410/410375/3819549.docx",
+        "included_in_text": false
+      },
+      {
+        "name": "附件2：职业技能等级证书直接采认申请表.doc",
+        "url": "https://zhrsj.zhuhai.gov.cn/attachment/0/410/410376/3819549.doc",
+        "included_in_text": false
+      },
+      {
+        "name": "附件3：申请职业技能证明和汇入成绩资料表.xls",
+        "url": "https://zhrsj.zhuhai.gov.cn/attachment/0/410/410377/3819549.xls",
+        "included_in_text": false
+      }
+    ]
+  },
+  "066.txt": {
+    "title": "深圳市龙华区人力资源局关于印发《深圳市龙华区数字经济优秀青年人才集聚工程实施办法》的通知",
+    "city": "深圳",
+    "policy_no": "深龙华人规〔2025〕2号",
+    "topics": [
+      "青年就业创业"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2025-08-16",
+    "effective_to": null,
+    "document_id": "longhua_digital_economy_youth_talent_rules_2025",
+    "source_url": "https://www.szlhq.gov.cn/bmxxgk/rlzyj/zcfg_166996/zcwj_166997/content/post_12284447.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第四十二条 本办法自2025年8月16日起实施，有效期5年。截至本办法实施当年5月1日仍满足本办法第四条应届毕业生条件的，在实施当年集中开放申请窗口期间视为应届毕业生。原《深圳市龙华区重点企业（机构）优秀青年人才集聚工程实施办法》（深龙华人规〔2021〕3号）、《深圳市龙华区重点企业（机构）优秀青年人才集聚工程实施办法操作规程》（深龙华人〔2021〕27号）同时废止。",
+    "note": "只适用龙华列明的数字经济企业等主体，明确应届毕业生等对象，不是所有青年普惠补贴；2025-08-16起5年，未猜填终止日。",
+    "verification_urls": [
+      "https://www.szlhq.gov.cn/bmxxgk/rlzyj/zcfg_166996/zcwj_166997/content/post_12284447.html"
+    ],
+    "attachments": [
+      {
+        "name": "附件1：数字经济领域专业资格认证证书目录.pdf",
+        "url": "https://www.szlhq.gov.cn/attachment/1/1608/1608892/12284447.pdf",
+        "included_in_text": false
+      },
+      {
+        "name": "附件2：“优青百人计划”综合计分制计分标准.pdf",
+        "url": "https://www.szlhq.gov.cn/attachment/1/1607/1607874/12284447.pdf",
+        "included_in_text": false
+      }
+    ]
+  },
+  "067.txt": {
+    "title": "关于印发《珠海市产教评技能生态链学徒制培训补贴申领指引（2025年修订版）》的通知",
+    "city": "珠海",
+    "policy_no": "",
+    "topics": [
+      "职业技能培训"
+    ],
+    "audiences": [],
+    "document_type": "办理指南",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "zhuhai_industry_apprenticeship_subsidy_guide_2025",
+    "source_url": "https://zhrsj.zhuhai.gov.cn/gkmlpt/content/3/3817/post_3817723.html#338",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "2025年7月18日",
+    "note": "主管部门2025修订的现行办理指引，007/008培训政策及2025学徒制延期继续适用。由企业申领，非学徒个人直接领取；保留5000及5000—8500元不同口径。附表与系统操作附件未转录。",
+    "verification_urls": [
+      "https://zhrsj.zhuhai.gov.cn/gkmlpt/content/3/3817/post_3817723.html#338"
+    ],
+    "attachments": [
+      {
+        "name": "附件2.产教评技能生态链学徒培养承诺书（参考模板）.doc",
+        "url": "https://zhrsj.zhuhai.gov.cn/attachment/0/409/409954/3817723.doc",
+        "included_in_text": false
+      },
+      {
+        "name": "附件3.产教评技能生态链学徒培养计划（参考模板）.doc",
+        "url": "https://zhrsj.zhuhai.gov.cn/attachment/0/409/409955/3817723.doc",
+        "included_in_text": false
+      },
+      {
+        "name": "附件4.产教评技能生态链学徒培养协议（参考模板）.doc",
+        "url": "https://zhrsj.zhuhai.gov.cn/attachment/0/409/409956/3817723.doc",
+        "included_in_text": false
+      },
+      {
+        "name": "附件5.生态链企业与培训院校（培训中心）合作协议（参考模板）.doc",
+        "url": "https://zhrsj.zhuhai.gov.cn/attachment/0/409/409957/3817723.doc",
+        "included_in_text": false
+      },
+      {
+        "name": "附件6.产教评技能生态链学徒名册表（参考模板）.doc",
+        "url": "https://zhrsj.zhuhai.gov.cn/attachment/0/409/409958/3817723.doc",
+        "included_in_text": false
+      },
+      {
+        "name": "附件7.企业与在职学徒签订劳动合同的承诺书（参考模板）.doc",
+        "url": "https://zhrsj.zhuhai.gov.cn/attachment/0/409/409959/3817723.doc",
+        "included_in_text": false
+      },
+      {
+        "name": "附件8.产教评技能生态链学徒培养档案目录（参考模板）.doc",
+        "url": "https://zhrsj.zhuhai.gov.cn/attachment/0/409/409960/3817723.doc",
+        "included_in_text": false
+      },
+      {
+        "name": "附件9.产教评技能生态链学徒制培训工作流程图（企业备案流程图）.pdf",
+        "url": "https://zhrsj.zhuhai.gov.cn/attachment/0/409/409961/3817723.pdf",
+        "included_in_text": false
+      },
+      {
+        "name": "附件10.广东省职业技能培训和评价服务平台系统操作手册（用于企业在省系统注册账户）.pdf",
+        "url": "https://zhrsj.zhuhai.gov.cn/attachment/0/409/409962/3817723.pdf",
+        "included_in_text": false
+      },
+      {
+        "name": "附件11.广东省职业技能培训和评价服务平台系统操作手册（用于企业在省系统进行学徒培训备案、补贴申领）.PDF",
+        "url": "https://zhrsj.zhuhai.gov.cn/attachment/0/409/409963/3817723.PDF",
+        "included_in_text": false
+      }
+    ]
+  },
+  "068.txt": {
+    "title": "佛山市人力资源和社会保障局关于修订《佛山市职业技能升级行动市级奖补项目实施办法》的通知",
+    "city": "佛山",
+    "policy_no": "佛人社规〔2025〕2号",
+    "topics": [
+      "职业技能培训",
+      "就业援助"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2025-09-20",
+    "effective_to": "2027-12-31",
+    "document_id": "foshan_vocational_skill_upgrade_awards_rules_2025",
+    "source_url": "https://www.foshan.gov.cn/gfxwj/sbmgfxwj/fssrlzyhshbzj/content/post_6635282.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第十三条 本办法自2025年9月20日起施行，有效期至2027年12月31日。《佛山市人力资源和社会保障局关于印发〈佛山市职业技能升级行动市级奖补项目实施办法〉的通知》（佛人社规〔2022〕2号）同时废止。",
+    "note": "奖补主体为相应机构，不是个人考证补贴。2025-09-20起实施、2027-12-31止；完整保留正文，三项认定附件未转录，其详细条件须查官网附件。",
+    "verification_urls": [
+      "https://www.foshan.gov.cn/gfxwj/sbmgfxwj/fssrlzyhshbzj/content/post_6635282.html"
+    ],
+    "attachments": [
+      {
+        "name": "1.佛山市技工院校市级示范性专业建设认定办法",
+        "url": "https://www.foshan.gov.cn/attachment/0/552/552335/6635282.doc",
+        "included_in_text": false
+      },
+      {
+        "name": "2.佛山市技能大师工作室建设认定办法",
+        "url": "https://www.foshan.gov.cn/attachment/0/552/552336/6635282.doc",
+        "included_in_text": false
+      },
+      {
+        "name": "3.佛山市高技能人才培训基地建设认定办法",
+        "url": "https://www.foshan.gov.cn/attachment/0/552/552337/6635282.doc",
+        "included_in_text": false
+      }
+    ]
+  },
+  "069.txt": {
+    "title": "网络招聘服务管理规定",
+    "city": "国家",
+    "policy_no": "人力资源社会保障部令第44号",
+    "topics": [
+      "求职服务"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": "2021-03-01",
+    "effective_to": null,
+    "document_id": "national_online_recruitment_service_regulation_2020",
+    "source_url": "https://www.yuexiu.gov.cn/tzyx/zcjc/ldlyscjg/content/post_9536007.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第四十一条本规定自2021年3月1日起施行。",
+    "note": "主管部门规章库列有效；正文采用广州越秀政府公开文本。补充青年求职防骗与平台权利义务，不涉及新补贴或高层人才评审。",
+    "verification_urls": [
+      "https://www.yuexiu.gov.cn/tzyx/zcjc/ldlyscjg/content/post_9536007.html"
+    ],
+    "attachments": []
+  },
+  "070.txt": {
+    "title": "教育部等八部门关于印发《职业学校学生实习管理规定》的通知",
+    "city": "国家",
+    "policy_no": "教职成〔2021〕4号",
+    "topics": [
+      "职业技能培训",
+      "就业见习与实习"
+    ],
+    "audiences": [],
+    "document_type": "政策原文",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "national_vocational_school_internship_rules_2021",
+    "source_url": "https://www.moe.gov.cn/srcsite/A07/moe_737/s3876_qt/202201/t20220121_595529.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "第五十条 本规定自印发之日起施行，此前发布的教育部及有关部门文件中，有关职业学校学生实习相关内容与此规定不一致的，以此规定为准。《职业学校学生实习管理规定》（教职成〔2016〕3号）同时废止。",
+    "note": "取教育部通知所附《规定》可读Word全文，未并入通知中已经完成的2022整改任务；仅职业学校，不把岗位实习和离校就业见习混为一谈。未载固定终止日。",
+    "verification_urls": [
+      "https://www.moe.gov.cn/srcsite/A07/moe_737/s3876_qt/202201/t20220121_595529.html"
+    ],
+    "attachments": [
+      {
+        "name": "《职业学校学生岗位实习三方协议（示范文本）》",
+        "url": "https://www.moe.gov.cn/srcsite/A07/moe_737/s3876_qt/202201/W020220121333592547806.docx",
+        "included_in_text": false
+      }
+    ],
+    "text_source_url": "https://www.moe.gov.cn/srcsite/A07/moe_737/s3876_qt/202201/W020231218539873596108.docx"
+  },
+  "071.txt": {
+    "title": "广州市就业困难人员认定办理指南",
+    "city": "广州",
+    "policy_no": "",
+    "topics": [
+      "就业援助"
+    ],
+    "audiences": [],
+    "document_type": "办理指南",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "guangzhou_employment_difficulty_identification_guide_2026",
+    "source_url": "https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10705341.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": null,
+    "note": "2026-03-02主管部门现行指南；与本批粤人社规〔2023〕11号至2028-07-31的对象范围核对一致。未载指南独立有效期，日期留空。",
+    "verification_urls": [
+      "https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10705341.html",
+      "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4214940.html"
+    ],
+    "attachments": []
+  },
+  "072.txt": {
+    "title": "2026年广州市职业技能培训补贴常见问题解答",
+    "city": "广州",
+    "policy_no": "",
+    "topics": [
+      "职业技能培训"
+    ],
+    "audiences": [],
+    "document_type": "官方问答",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "guangzhou_vocational_training_subsidy_faq_2026",
+    "source_url": "https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10962661.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": null,
+    "note": "2026-08-13现行官方答复，与007、008培训办法及延期配套；去除表格布局噪声，按原列顺序保留受理信息。窗口地址电话有变化时应再核。 临近到期，2027年使用前须复核。",
+    "verification_urls": [
+      "https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10962661.html"
+    ],
+    "attachments": [],
+    "applicable_year": 2026
+  },
+  "073.txt": {
+    "title": "广州市海珠区职业技能提升补贴（个人）申报指南",
+    "city": "广州",
+    "policy_no": "",
+    "topics": [
+      "职业技能培训"
+    ],
+    "audiences": [],
+    "document_type": "办理指南",
+    "effective_from": null,
+    "effective_to": "2026-12-31",
+    "document_id": "haizhu_vocational_skill_subsidy_application_guide_2026",
+    "source_url": "https://www.haizhu.gov.cn/gzjg/qzf/hzqrsj/tzgg/content/post_9737135.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "办理依据 ｜ 《广东省人力资源和社会保障厅 广东省财政厅关于印发广东省职业技能培训补贴管理办法的通知》（粤人社规〔2023〕13号）《关于延长粤人社规〔2023〕13号文有效期的通知》（粤人社规〔2025〕53号）有效期延长至2026年12月31日",
+    "note": "仅适用海珠办理；原表格按“项目｜内容”保留，不把个人补贴与企业学徒制混同。 临近到期，2027年使用前须复核。",
+    "verification_urls": [
+      "https://www.haizhu.gov.cn/gzjg/qzf/hzqrsj/tzgg/content/post_9737135.html"
+    ],
+    "attachments": []
+  },
+  "074.txt": {
+    "title": "@用人单位，请查收见习补贴申领指引！",
+    "city": "广州",
+    "policy_no": "",
+    "topics": [
+      "就业见习与实习"
+    ],
+    "audiences": [],
+    "document_type": "办理指南",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "guangzhou_employment_traineeship_application_guide_2025",
+    "source_url": "https://rsj.gz.gov.cn/ywzt/ztbd/bwyc/jy/content/post_10613856.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "申请期限：见习单位应于见习人员见习结束之日起1年内提出申请（见习期满3个月后即可申请，剩余期限见习补贴可每月申请，也可于见习结束后一次性申请）。",
+    "note": "2025-12-29官方流程，2026省新清单的基地认定等限制优先。16—24岁失业青年、毕业2年内毕业生分别核对，不能把在校实习生混为毕业生见习对象；审批不等于到账。",
+    "verification_urls": [
+      "https://rsj.gz.gov.cn/ywzt/ztbd/bwyc/jy/content/post_10613856.html"
+    ],
+    "attachments": []
+  },
+  "075.txt": {
+    "title": "广东省创业担保贷款政策20问",
+    "city": "广东",
+    "policy_no": "",
+    "topics": [
+      "创业担保贷款"
+    ],
+    "audiences": [],
+    "document_type": "官方问答",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "gd_startup_guaranteed_loan_official_faq_2026",
+    "source_url": "https://rsj.huizhou.gov.cn/zmhd/hygq/zcjd/content/post_5722359.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": null,
+    "note": "由惠州人社2026-03-02公开的省政策官方问答，按广东省层级收录；与009新办法配套，补充经办答疑，不是惠州另定的额度。",
+    "verification_urls": [
+      "https://rsj.huizhou.gov.cn/zmhd/hygq/zcjd/content/post_5722359.html",
+      "https://www.yuexiu.gov.cn/ggfw/ztfw/jy2/zcfg/jyzc/content/post_10754436.html"
+    ],
+    "attachments": []
+  },
+  "076.txt": {
+    "title": "失业别慌！广东登记失业人员就业帮扶“一件事”来帮您",
+    "city": "惠州",
+    "policy_no": "",
+    "topics": [
+      "青年就业创业"
+    ],
+    "audiences": [],
+    "document_type": "办理指南",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "huizhou_unemployed_integrated_public_service_guide_2026",
+    "source_url": "https://rsj.huizhou.gov.cn/ywzt/shbz/zcwj/sy/content/post_5777772.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": null,
+    "note": "惠州人社2026-05-27公开的现行广东集成办事服务；不是惠州独有补贴。只解释去哪办理及自行查进度，不声称系统能读取个人审批数据。",
+    "verification_urls": [
+      "https://rsj.huizhou.gov.cn/ywzt/shbz/zcwj/sy/content/post_5777772.html"
+    ],
+    "attachments": []
+  },
+  "077.txt": {
+    "title": "中山市就业创业服务项目清单",
+    "city": "中山",
+    "policy_no": "",
+    "topics": [
+      "求职服务"
+    ],
+    "audiences": [],
+    "document_type": "办理指南",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "zhongshan_graduate_employment_public_service_catalog_2026",
+    "source_url": "https://hrss.zs.gov.cn/ztzl/jycyxxgk/zczy/content/post_2635558.html",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": null,
+    "note": "主管部门2026-07-20现行服务清单，未载独立终止日；仅用作服务渠道依据，所有补贴资格、金额须回到相关原文，不把概览当完整申请清单。",
+    "verification_urls": [
+      "https://hrss.zs.gov.cn/ztzl/jycyxxgk/zczy/content/post_2635558.html"
+    ],
+    "attachments": []
+  },
+  "078.txt": {
+    "title": "失業者參加培訓津貼",
+    "city": "澳门",
+    "policy_no": "",
+    "topics": [
+      "青年就业创业"
+    ],
+    "audiences": [],
+    "document_type": "办理指南",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "macao_unemployed_vocational_training_subsidy_guide",
+    "source_url": "https://www.fss.gov.mo/zh-hant/sites/regulation/id/15",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": null,
+    "note": "澳门社保基金当前就业辅助及培训规章服务栏目，未载固定终止日。每月1800澳元上限与最多6个月分别保留；仅本澳符合条件失业人士，不泛指湾区毕业生。",
+    "verification_urls": [
+      "https://www.fss.gov.mo/zh-hant/sites/regulation/id/15"
+    ],
+    "attachments": [
+      {
+        "name": "專用表格；",
+        "url": "https://www.fss.gov.mo/uploads/wizdownload/202010/389_e33mp.pdf",
+        "included_in_text": false
+      },
+      {
+        "name": "“退學聲明書”專用表格。",
+        "url": "https://www.fss.gov.mo/uploads/wizdownload/202008/5658_gzgaj.pdf",
+        "included_in_text": false
+      }
+    ]
+  },
+  "079.txt": {
+    "title": "使失業者就業津貼",
+    "city": "澳门",
+    "policy_no": "",
+    "topics": [
+      "青年就业创业"
+    ],
+    "audiences": [],
+    "document_type": "办理指南",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "macao_employer_subsidy_hiring_unemployed_guide",
+    "source_url": "https://www.fss.gov.mo/zh-hant/sites/regulation/id/16",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": null,
+    "note": "澳门社保基金当前服务栏目，未载固定终止日。13800澳元分六个月由雇主领取；不得替代现有员工，不能当青年个人普惠生活补贴。",
+    "verification_urls": [
+      "https://www.fss.gov.mo/zh-hant/sites/regulation/id/16"
+    ],
+    "attachments": [
+      {
+        "name": "專用表格；",
+        "url": "https://www.fss.gov.mo/uploads/media/dp/g/g2g420200825.pdf",
+        "included_in_text": false
+      }
+    ]
+  },
+  "080.txt": {
+    "title": "「展翅青年就業計劃」2026/27年度招生報名須知",
+    "city": "香港",
+    "policy_no": "",
+    "topics": [
+      "青年就业创业"
+    ],
+    "audiences": [],
+    "document_type": "办理指南",
+    "effective_from": null,
+    "effective_to": null,
+    "document_id": "hongkong_youth_employment_training_enrolment_2026",
+    "source_url": "https://www.yes.labour.gov.hk/Download/Application/yetp_app_form.pdf",
+    "status": "现行",
+    "verified_at": "2026-11-18",
+    "validity_evidence": "1. 此申請表適用於 2026 年 9 月 1 日至 2027 年 8 月 31 日期間申請參加「展翅青年就業計劃」 。如有需要，申請",
+    "note": "仅收官方PDF第一页完整报名须知及两项脚注，排除第2—4页空白表、声明和名单。2026-09-01至2027-08-31是本年度表格申请区间；15—29岁、副学位或以下、可在港合法受雇及指定人士排除须同时核对。没有照搬官网介绍页缺失的图片津贴内容。",
+    "verification_urls": [
+      "https://www.yes.labour.gov.hk/Download/Application/yetp_app_form.pdf"
+    ],
+    "attachments": [
+      {
+        "name": "学员申请表、声明及服务机构清单（PDF第2—4页）",
+        "url": "https://www.yes.labour.gov.hk/Download/Application/yetp_app_form.pdf",
+        "included_in_text": false
+      }
+    ]
   }
 }

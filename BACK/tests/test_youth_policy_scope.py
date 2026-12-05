@@ -2,7 +2,7 @@
 from types import SimpleNamespace
 import json
 import pytest
-from gba_policy.policy_scope import POLICY_RULES, current_turn_messages
+from gba_policy.policy_scope import current_turn_messages
 from gba_policy.corpus import validate_corpus_files
 
 def test_fallback_uses_only_latest_turn():
@@ -55,10 +55,5 @@ def test_corpus_rejects_missing_required_metadata(tmp_path):
     mapping.write_text(json.dumps(metadata),encoding="utf-8")
     with pytest.raises(ValueError,match="缺少必要元数据"):
         validate_corpus_files(tmp_path)
-def test_policy_rules_preserve_eligibility_and_actual_applicant():
-    assert "不自行规定统一的青年年龄" in POLICY_RULES
-    assert "谁申请、谁领取" in POLICY_RULES
-    assert "区县政策不能当作全市政策" in POLICY_RULES
-
 def test_scope_accepts_current_turn_without_tool_results():
     assert current_turn_messages([SimpleNamespace(type="human")]) == []

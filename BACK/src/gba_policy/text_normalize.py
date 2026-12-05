@@ -1,4 +1,4 @@
-"""入库前的检索文本归一化。
+"""入库与查询的检索文本归一化。
 
 只用于生成"送进 Embedding / BM25 的文本"，不修改 data/raw 下的原文，
 也不改动 scripts/ingest.py 里的 chunk_text 切分逻辑。
@@ -8,24 +8,59 @@
    URL 已经完整保存在 metadata.json 的 source_url 与 payload 里，再进入正文
    只会污染向量与 BM25 词表（当前 20 份资料会各污染 1 个块）。
 2. to_simplified(): 繁体转简体。
-   020（澳门）原文全为繁体（"澳門""津貼""僱主"），而用户提问是简体。
-   jieba + BM25 对繁简两套字形会切出完全不同的 token，稀疏检索在该文件上
+   020（澳门）、078、079、080（香港）四份原文为繁体（"澳門""津貼""僱主"），
+   而用户提问是简体。
+   jieba + BM25 对繁简两套字形会切出完全不同的 token，稀疏检索在这几份文件上
    等于失效；统一为简体后稠密与稀疏两路才站在同一起跑线。
 
 设计边界：
-- 繁体字表只做"一字换一字"，不处理一繁对多简的歧义字（如 乾/干），
-  遇到表中没有的字保持原样，因此不会把正确的简体字改坏。
 - 原文文件字节不变，所以 eval/run_hit3.py 的 raw_file_sha256 校验不受影响；
   但评测比对引文时也必须走同一个 to_simplified()，否则繁体引文会匹配不到简体块。
+
+2026-11-21 变更（替换手写表为 OpenCC t2s）：
+- 手写表只有 303 对映射，实测在 4 份繁体资料（020/078/079/080）上残留 61 个
+  只见于繁体文档的字、其中约 45 个是真繁体，累计约 140 次；080 一份就有
+  「计劃」26 次、「報名」11 次，直接进入 payload 正文供模型阅读。
+- 换成 OpenCC 固定版本 t2s 后，同口径残留降到 16 字，且全是本就正确的简体
+  或人名地名（倘/翌/仔/轩/尼/诗/芳/愈/觅/亚/摄…），实质残留为 0。
+- 76 份简体资料中只有 019 被改动 2 字（回覆→回复、重覆→重复），属修正而非误改。
+- 手写表保留为 _TRAD_SIMP_PAIRS_LEGACY，仅作对照与回退，不再参与转换。
+- 转换规则本身变了，但未重建索引时索引里仍是旧规则的文本。
+
+2026-11-21 后续检查：
+- 以上 t2s 数字属于当次语料检查，不能推断全部港澳字形都已覆盖；例如「衞」仍会保留。
+- 当前统一采用 hk2s，先归一化香港异体字，再繁转简，入库和检索查询使用同一配置。
+- 查询只转换临时检索文本，不去除来源行，不改用户原话或会话历史。
+- 查询侧修改会立即影响后续检索输入；索引侧修改要手动重入库后才生效。
 """
 
 import re
+
+from opencc import OpenCC
+
+# 历史选择说明（本轮复查前）：
+# OpenCC 配置名固定为 t2s（繁->简）。锁到具体实现版本由 pyproject 的依赖约束负责。
+# 暂不使用 hk2s：它会把香港异体字再折一次，与官方原文字形差得更远；
+# 若日后复查发现香港异体字仍对不上，再单独评估是否叠加 hk2s。
+# 2026-11-21：已复现「衞生」在 t2s 下不变，改用官方 hk2s；原始文件与来源元数据仍保留原样。
+OPENCC_CONFIG = "hk2s"
+
+# OpenCC 初始化要加载字典，放到首次调用时再做，避免 import 阶段变慢。
+_CONVERTER: OpenCC | None = None
+
+
+def _converter() -> OpenCC:
+    global _CONVERTER
+    if _CONVERTER is None:
+        _CONVERTER = OpenCC(OPENCC_CONFIG)
+    return _CONVERTER
+
 
 # "来源：https://..."整行。必须锚定整行且包含协议头，
 # 否则会把正文里的"第一还款来源""资金来源"一并删掉（009、019 都有这种句子）。
 # 语料里同时存在简体"来源"与繁体"來源"（013 就是繁体写法），两种都要匹配。
 _PROVENANCE_LINE = re.compile(
-    r"^[ \t]*(?:来源|來源)\s*[:：]\s*https?://\S+[ \t]*\r?\n?", re.MULTILINE
+    r"^[ \t]*(?:来源|來源)[ \t]*[:：][ \t]*https?://\S+[ \t]*(?:\r?\n|$)", re.MULTILINE
 )
 
 
@@ -36,8 +71,11 @@ def strip_provenance(text: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", cleaned)
 
 
-# 繁体 -> 简体 单字表。按语料实际出现的字整理，新增港澳台资料时按需补充。
-_TRAD_SIMP_PAIRS = (
+# 繁体 -> 简体 单字表（2026-11-21 起不再参与转换，保留供对照与回退）。
+# 弃用原因：只做一字换一字、覆盖不全，实测在 020/078/079/080 上残留约 140 处繁体；
+# 现由 OpenCC t2s 取代（见上方 to_simplified）。原文一字未删，需要回退时把
+# to_simplified 改回 text.translate(_SIMP_TABLE) 即可。
+_TRAD_SIMP_PAIRS_LEGACY = (
     "僱雇,貼贴,職职,員员,請请,門门,須须,規规,發发,為为,業业,責责,額额,獲获,務务,經经,"
     "證证,歷历,個个,項项,輔辅,訓训,應应,於于,離离,動动,來来,條条,記记,驗验,過过,歲岁,"
     "會会,遞递,專专,義义,開开,銀银,帳账,戶户,載载,議议,簽签,據据,還还,兩两,內内,響响,"
@@ -64,7 +102,7 @@ _TRAD_SIMP_PAIRS = (
 
 def _build_table() -> dict:
     table = {}
-    for pair in _TRAD_SIMP_PAIRS.split(","):
+    for pair in _TRAD_SIMP_PAIRS_LEGACY.split(","):
         pair = pair.strip()
         if not pair:
             continue
@@ -77,19 +115,33 @@ def _build_table() -> dict:
     return table
 
 
+# 旧手写映射表，仅供对照/回退；转换已改走 OpenCC。
 TRAD_TO_SIMP = _build_table()
 _SIMP_TABLE = str.maketrans(TRAD_TO_SIMP)
 
 
 def to_simplified(text: str) -> str:
-    """逐字繁体转简体；未收录的字原样保留，不会误改简体文本。"""
-    return text.translate(_SIMP_TABLE)
+    """繁体转简体（OpenCC hk2s，覆盖香港异体字）。
+
+    2026-11-21 起替换原来的逐字手写表：原实现遇到表中未收录的字会原样保留，
+    导致「计劃」「報名」这类混排字形进入 payload 正文供模型阅读；OpenCC 按词
+    组转换，单字与词组都能覆盖。对已经是简体的文本基本无改动（76 份简体资料
+    实测只有 019 的「回覆/重覆」被修正为「回复/重复」）。
+    """
+    if not text:
+        return text
+    return _converter().convert(text)
 
 
 def normalize_for_index(text: str) -> str:
     """入库前的完整归一化：繁转简 + 去溯源行。
 
-    顺序不能反过来：要先繁转简，"來源：https://..."（013）才会变成可识别的
-    "来源：https://..."；否则该行会漏删并进入向量。
+    保持先转字形再去溯源行；来源行正则同时支持「来源/來源」，不依赖转换顺序。
+    查询不走此函数，避免把用户自己提供的来源链接当成入库噪声删除。
     """
     return strip_provenance(to_simplified(text))
+
+
+def normalize_for_query(text: str) -> str:
+    """只统一检索查询字形；用户原话、数字和来源行不做入库清理。"""
+    return to_simplified(text)

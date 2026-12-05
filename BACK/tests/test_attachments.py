@@ -98,6 +98,8 @@ async def verification_app(directory: Path):
     from gba_policy.chat.state import OverAllState
     from gba_policy.api.chat import router as chat_router
     from gba_policy.api.attachments import router as files_router
+    from gba_policy.accounts.dependencies import require_user
+    from gba_policy.accounts import store as accounts
     from api_exception import register_exception_handlers
 
     schema = "attachment_test_" + uuid4().hex
@@ -218,8 +220,18 @@ async def verification_app(directory: Path):
         register_exception_handlers(app)
         app.include_router(chat_router)
         app.include_router(files_router)
+        app.dependency_overrides[require_user] = lambda: {"workspace_id": "default_chat"}
+        load_key = accounts.load_api_key
+
+        async def local_test_key(user):
+            return "test-attachment-key"
+
+        accounts.load_api_key = local_test_key
         app.state.remote_requests = requests
-        yield app
+        try:
+            yield app
+        finally:
+            accounts.load_api_key = load_key
     finally:
         (
             pg_store._pool,

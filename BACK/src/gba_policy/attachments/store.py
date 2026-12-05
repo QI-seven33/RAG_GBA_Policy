@@ -33,6 +33,7 @@ async def init_attachments(pool):
         # 幂等增量升级：区分图片、文本与两种文档解析目的，避免配置切换后误用旧 file_id。
         # 原表、元数据、会话外键和历史附件都保留；旧图片的空 purpose 在适配层兼容。
         await conn.execute("ALTER TABLE attachments ADD COLUMN IF NOT EXISTS remote_purpose TEXT")
+        await conn.execute("ALTER TABLE attachments ADD COLUMN IF NOT EXISTS remote_key_fingerprint TEXT")
         await conn.execute(
             "CREATE INDEX IF NOT EXISTS attachments_thread_idx ON attachments(thread_id)"
         )

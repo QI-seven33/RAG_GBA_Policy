@@ -1,7 +1,7 @@
 [project]
 name = "gba-policy"
 version = "0.1.0"
-description = "基于 RAG 的粤港澳大湾区青年就业政策智能问答系统的设计与实现"
+description = "基于 RAG 的粤港澳大湾区青年就业政策智能问答系统"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = [
@@ -24,6 +24,7 @@ dependencies = [
     "python-dotenv>=1.2.4,<2",
     "qdrant-client>=1.19,<1.20",
     "uvicorn>=0.54.0,<0.55",
+    "opencc>=1.4.2,<1.5",
 ]
 
 [dependency-groups]

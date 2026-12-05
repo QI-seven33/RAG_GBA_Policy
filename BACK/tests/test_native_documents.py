@@ -62,8 +62,9 @@ class FakePool:
                 elif sql.startswith("SELECT remote"):
                     self.record = dict(pool.records[params[0]])
                 elif sql.startswith("UPDATE"):
-                    remote, expiry, purpose, id = params
-                    pool.records[id].update(remote_id=remote, remote_expires=expiry, remote_purpose=purpose)
+                    remote, expiry, purpose, fingerprint, id = params
+                    pool.records[id].update(remote_id=remote, remote_expires=expiry, remote_purpose=purpose,
+                                            remote_key_fingerprint=fingerprint)
                 return self
 
             async def fetchone(self):
@@ -104,6 +105,11 @@ async def test_purpose_order_cache_concurrency_and_expiry(documents, monkeypatch
         assert await context.remote_file_id(row, "text_recognition") == "file-api-2"
         pool.records[ref["id"]]["remote_expires"] = 0
         assert await context.remote_file_id(row, "text_recognition") == "file-api-3"
+        from gba_policy.chat.model_options import use_request_credentials
+        with use_request_credentials("test-rotated-key"):
+            assert await context.remote_file_id(row, "text_recognition") == "file-api-4"
+            assert await context.remote_file_id(row, "text_recognition") == "file-api-4"
+        assert captured[-1].headers["Authorization"] == "Bearer test-rotated-key"
 
 
 async def test_text_upload_is_utf8_and_user_data(documents, monkeypatch):

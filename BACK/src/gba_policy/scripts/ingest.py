@@ -355,7 +355,7 @@ def _join_path(titles: list[str]) -> str:
 
 
 # 递归遍历一个树节点，把内容拆成 `_Block`，控制块大小，尽量把父标题 + 紧贴正文塞到第一个子块，防止单独只剩标题的空块，超长就拆分
-def _emit(node: _Node, ancestors: list[str], chunk_size: int, overlap: int, soft_limit: int = 800) -> list[_Block]:
+def _emit(node: _Node, ancestors: list[str], chunk_size: int, overlap: int, soft_limit: int = 1000) -> list[_Block]:
     """把一棵子树切成若干块；返回块的路径与正文（尚未加【】前缀）。
 
     注意：path 只放**祖先**路径，不含 node 自己的标题——标题已经是块正文的第一行，
@@ -386,18 +386,19 @@ def _emit(node: _Node, ancestors: list[str], chunk_size: int, overlap: int, soft
     for child in node.children:
         parts.extend(_emit(child, child_ancestors, chunk_size, overlap, soft_limit))
 
+    # 没有子节点，但是head内容超长：调用文本分割函数，按段落切分、带重叠
+    if not parts:
+        return _split_text(head or full, path, parent, chunk_size, overlap)
+
     # head 不为空（本节点有标题/直属正文）
     if head:
         # 优先策略：如果已经有子块，并且塞得下，把head拼到第一个子块的最前面，避免单独一个只有标题的块
-        if parts and len(parts[0].text) + len(head) + 1 <= chunk_size:
+        if parts and len(parts[0].text) + len(head) + len(parts[0].path) + 5 <= chunk_size:
             parts[0].text = head + "\n" + parts[0].text
         else:
             # 塞不下，就单独新建一个块插在最前面
             parts.insert(0, _Block(path=path, parent=parent, text=head))
 
-    # 没有子节点，但是head内容超长：调用文本分割函数，按段落切分、带重叠
-    if not parts:
-        return _split_text(head or full, path, parent, chunk_size, overlap)
     return parts
 
 
@@ -452,7 +453,7 @@ def _merge_short(blocks: list[_Block], chunk_size: int, min_chars: int) -> list[
             if (
                     carry.path == block.path
                     and len(carry.text) < min_chars
-                    and len(carry.text) + len(block.text) + 1 <= chunk_size
+                    and len(carry.text) + len(block.text) + len(block.path) + 5 <= chunk_size
             ):
                 # 满足条件 → 合并，生成新的 _Block，继续留在 carry 等待下一个块继续合并
                 carry = _Block(
@@ -564,7 +565,7 @@ def chunk_policy_text(
         chunk_size: int = 1200,
         min_chars: int = 120,
         overlap: int = 100,
-        soft_limit: int = 800,
+        soft_limit: int = 1000,
 ) -> list[str]:
     """按"逻辑单元优先、长度受限"的方式切分政策正文。
 
@@ -572,6 +573,17 @@ def chunk_policy_text(
         chunk_size: 单块上限（含路径前缀），建议 1200，与现有默认一致。
         min_chars : 小于该长度的块尝试与同父下一块合并，避免碎片块。
         overlap   : 仅在单个段落仍超长、必须硬切时使用的重叠字数。
+        soft_limit: 语义打包软阈值。子树不超过它就整块收下，超过才继续下钻到
+                    子标题；叶子节点即使超过 soft_limit、只要没超 chunk_size
+                    仍整块保留（叶子通常就是一个完整的语义单元）。
+                    取 1000 是实测拐点（2026-11-18，16 正例/4 负例）：
+                    - 1200（等于不做软限制）：005 末块 1187 字把第二十一到二十七条
+                      压在一起，P005 的 dense 排到第 6 名、Hit@3 只有 0.9375。
+                    - 800：005 证据块降到 253 字、P005 命中；但 017 的
+                      "（一）工作生活补贴 5200 元"和"（二）社保补贴"被拆进两个块，
+                      P017 的 Hit@1 由 1 掉到 0（Hit@3 仍是 1）。
+                    - 1000：005 已降到 253 字，同时 017 仍是 945 字整块，
+                      两题的语义完整性都保住。
     """
     if not 0 <= overlap < chunk_size:
         raise ValueError("要求 0 <= overlap < chunk_size")

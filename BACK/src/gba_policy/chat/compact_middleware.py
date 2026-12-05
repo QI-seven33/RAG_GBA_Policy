@@ -130,6 +130,14 @@ async def compact_for_model_only(request, handler):
     old_messages = messages[:-KEEP_RECENT] # 除了最近 20 条，其余是要被压缩的旧消息
     keep_messages = messages[-KEEP_RECENT:] # 最近 20 条原样保留
 
+    # 边界落在工具返回组内时，向前保留整组调用与返回。
+    split_at = len(old_messages)
+    while split_at > 0 and messages[split_at].type == "tool":
+        split_at -= 1
+    old_messages, keep_messages = messages[:split_at], messages[split_at:]
+    if not old_messages:
+        return await handler(request)
+
     # 1. 生成摘要（用独立裸模型，避免递归）
     from gba_policy.chat.llm import model as summarizer_model
     try:

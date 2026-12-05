@@ -1,0 +1,171 @@
+{
+  "P001": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_youth_employment_2026_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P002": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_employment_subsidy_2026_7"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P003": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_hkmo_youth_rules_2025_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P004": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_hkmo_youth_regulation_2024_27"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P005": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_flexible_unemployment_2025_12"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P006": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_flexible_pension_2026_8"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P007": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_vocational_training_2023_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P008": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_vocational_training_extension_2025_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P009": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_startup_guaranteed_loan_2026_8"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P010": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_three_supports_allowance_2024_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P011": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_three_supports_student_loan_2024_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P012": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_youth_service_2025_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P013": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_expansion_allowance_2026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P014": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_job_search_allowance_faq_2026_0"
+      ],
+      [
+        "sz_job_search_allowance_faq_2026_0"
+      ],
+      [
+        "sz_job_search_allowance_faq_2026_0"
+      ],
+      [
+        "sz_job_search_allowance_faq_2026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P015": {
+    "matching_chunk_ids_by_group": [
+      [
+        "nansha_hkmo_youth_2026_11"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P016": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_employment_subsidy_2026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P017": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zs_three_supports_allowance_2026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P018": {
+    "matching_chunk_ids_by_group": [
+      [
+        "hengqin_macao_youth_2024_16"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P019": {
+    "matching_chunk_ids_by_group": [
+      [
+        "hk_gbayes_faq_2026_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P020": {
+    "matching_chunk_ids_by_group": [
+      [
+        "mo_first_job_youth_allowance_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  }
+}

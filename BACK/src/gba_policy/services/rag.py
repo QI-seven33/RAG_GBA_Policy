@@ -1,11 +1,13 @@
 # rag.py
 import jieba
+from uuid import NAMESPACE_URL, uuid5
 from qdrant_client import QdrantClient
 from qdrant_client.http import models
 from fastembed import SparseTextEmbedding
 from gba_policy.chat.tool_results import PolicySource
 from openai import OpenAI
 from gba_policy.policy_scope import POLICY_RULES
+from gba_policy.text_normalize import normalize_for_query
 from gba_policy.config import (
     QDRANT_URL, COLLECTION_NAME,
     EMBEDDING_BASE_URL, EMBEDDING_API_KEY, EMBEDDING_MODEL,
@@ -21,8 +23,15 @@ llm_client = OpenAI(base_url=DEEPSEEK_BASE_URL, api_key=DEEPSEEK_API_KEY or "not
 sparse_model = SparseTextEmbedding(model_name="Qdrant/bm25")
 
 # 余弦相似度的及格线，低于 0.5 的片段会被 Qdrant 直接丢掉
-# 注意：这个阈值只在 mode="dense" 时生效。hybrid 模式的 RRF 融合分数与余弦相似度不是一个量纲，不能混用。
+# 注意：这个阈值只在 mode="dense" 时生效。hybrid 模式的融合分数与余弦相似度不是一个量纲，不能混用。
 DEFAULT_SCORE_THRESHOLD = 0.5
+
+# 融合前的单路候选池大小：稠密路与稀疏路各取这么多，再融合取 top_k。
+# 依据：884 点、88 道正例上，9 -> 20 时 DBSF 的 Hit@1 0.8125 不变、MRR@3 由 0.8750 升到 0.8828；
+# 等权 RRF 在同一条件下几乎不动（0.7500/0.8490 -> 0.7500/0.8490）。明细见 eval/results/fusion_ab_*.json。
+CANDIDATE_POOL = 20
+HYBRID_FUSION = models.Fusion.DBSF
+DEFAULT_RETRIEVAL_MODE = "hybrid"
 
 
 def _tokenize_for_bm25(text: str) -> str:
@@ -30,17 +39,48 @@ def _tokenize_for_bm25(text: str) -> str:
     return " ".join(jieba.cut(text))
 
 
+def read_chunks_by_id(chunk_ids: list[str]) -> dict[str, dict]:
+    """按 chunk_id 回读当前索引里的原文块，不走向量检索。
+
+    入库时 point id = uuid5(NAMESPACE_URL, f"{document_id}_{序号}")（见 scripts/ingest.py），
+    所以记得 chunk_id 就能精确定位到同一块：不用重新 embedding，也不会因为检索参数变化
+    换成另一批片段。返回 {请求的 chunk_id: payload}，只包含确实读到的那些。
+
+    契约：读到的是**当前索引**中该 ID 对应的内容，不承诺是当时检索到的历史快照。
+    如果之后重切分或改过归一化规则，同一 ID 的正文可能已经不同，调用方需要自行提示。
+    """
+
+    # 空列表直接返回，不发网络请求，防御无效调用
+    if not chunk_ids:
+        return {}
+    # 调用 Qdrant 的 `retrieve` 接口：**纯主键读取**，不做任何语义搜索、排序、过滤，开销极低
+    points = qdrant.retrieve(
+        collection_name=COLLECTION_NAME,
+        ids=[str(uuid5(NAMESPACE_URL, cid)) for cid in chunk_ids],
+        with_payload=True,  # `with_payload=True`：连同块的全部载荷（原文、标题、城市、章节、文号等元数据）一起返回
+    )
+    found = {}
+    # 不相信 “我算出来的 uuid 一定对应这个 chunk_id”，而是以向量库返回的 payload 里自报的 chunk_id 为准
+    for point in points:
+        payload = point.payload or {}
+        chunk_id = payload.get("chunk_id")
+        # 只认回读结果自己声明的 chunk_id，避免 ID 冲突时张冠李戴
+        if chunk_id in chunk_ids:
+            found[chunk_id] = payload
+    return found
+
+
 def retrieve_policy(
     query: str,
     top_k: int = 3,
     score_threshold: float | None = None,
-    mode: str = "hybrid",
+    mode: str = DEFAULT_RETRIEVAL_MODE,
 ) -> dict:
     """核心检索函数，返回上下文文本与结构化政策来源列表。
 
     mode:
         "dense"  -> 纯向量检索，可使用 score_threshold
-        "hybrid" -> dense + sparse RRF 融合，不使用 score_threshold
+        "hybrid" -> dense + sparse 双路召回后做 DBSF 融合，不使用 score_threshold
     """
     if not EMBEDDING_API_KEY:
         raise RuntimeError("请先在 BACK/.env 中配置 EMBEDDING_API_KEY")
@@ -56,13 +96,9 @@ def retrieve_policy(
     # 下行保留原设计说明；现在由用户掌控集合重建，不再执行固定版本校验及额外计数。
     # 入库由用户手动执行；旧集合不能在新课题下悄悄充当有效依据。
 
-    response = embed_client.embeddings.create(model=EMBEDDING_MODEL, input=query)
+    retrieval_query = normalize_for_query(query)
+    response = embed_client.embeddings.create(model=EMBEDDING_MODEL, input=retrieval_query)
     dense_vec = response.data[0].embedding
-
-    # 新增：生成查询侧的稀疏向量。分词方式必须和 ingest 侧一致，否则词表对不上。
-    sparse_vec = list(sparse_model.embed([_tokenize_for_bm25(query)]))[0]
-
-
 
     if mode == "dense":
         threshold = score_threshold if score_threshold is not None else DEFAULT_SCORE_THRESHOLD
@@ -75,13 +111,15 @@ def retrieve_policy(
             score_threshold=threshold,
         ).points  # Qdrant 的 query_points 返回的其实是一个 QueryResponse 对象，里面包含了耗时、状态等很多信息。真正的检索结果数据在它的 points 属性里
     else:
+        # 新增：生成查询侧的稀疏向量。分词方式必须和 ingest 侧一致，否则词表对不上。
+        sparse_vec = list(sparse_model.embed([_tokenize_for_bm25(retrieval_query)]))[0]
         search_result = qdrant.query_points(
             collection_name=COLLECTION_NAME,
             prefetch=[
                 models.Prefetch(
                     query=dense_vec,
                     using="dense",
-                    limit=top_k * 3,  # 多取一些候选给融合用
+                    limit=CANDIDATE_POOL,  # 多取一些候选给融合用
                 ),
                 models.Prefetch(
                     query=models.SparseVector(
@@ -89,14 +127,14 @@ def retrieve_policy(
                         values=sparse_vec.values.tolist(),
                     ),
                     using="sparse",
-                    limit=top_k * 3,
+                    limit=CANDIDATE_POOL,
                 ),
             ],
-            query=models.FusionQuery(fusion=models.Fusion.RRF),
+            query=models.FusionQuery(fusion=HYBRID_FUSION),
             limit=top_k,
             query_filter=query_filter,  # 上面的过滤器，命中了返回城市，没命中返回None
             # 注意：hybrid 分支刻意不传 score_threshold。
-            # RRF 融合分数是 1/(k+rank) 量级，和余弦相似度 0.5 不可比，传了会把结果全截断成空。
+            # 融合分数与余弦相似度不是一个量纲，和 0.5 不可比，传了会把结果全截断成空。
         ).points
 
     if not search_result:
@@ -114,8 +152,10 @@ def retrieve_policy(
         title = payload.get("title", "未知政策")
         section = payload.get("section_title", "未知条款")
         doc_id = payload.get("document_id", "")
+        # 块ID 打印在上下文里，模型才能在需要复核某一条时用 read_policy_chunk 精确回读；
+        # 没有它，模型只能凭标题猜，而标题会重复。
         context_texts.append(
-            f"【来源：《{title}》 | 发文字号：{payload.get('policy_no')} | 适用城市：{payload.get('city')} | 章节：{section}"
+            f"【来源：《{title}》 | 块ID：{payload.get('chunk_id')} | 发文字号：{payload.get('policy_no')} | 适用城市：{payload.get('city')} | 章节：{section}"
             f" | 资料类型：{payload.get('document_type')} | 已核对的政策期限：{payload.get('effective_from') or '原文未明确'}至{payload.get('effective_to') or '原文未明确'}"
             f" | 核验日期：{payload.get('verified_at')} | 适用提醒：{payload.get('scope_note', '')}】\n{text}"
         )
@@ -129,6 +169,11 @@ def retrieve_policy(
             policy_no=payload.get("policy_no"),
             city=payload.get("city"),
             status=payload.get("status"),
+            effective_from=payload.get("effective_from"),
+            effective_to=payload.get("effective_to"),
+            verified_at=payload.get("verified_at"),
+            scope_note=payload.get("scope_note"),
+            document_type=payload.get("document_type"),
             url=payload.get("source_url", "") # 源文档的 URL，用于点击跳转  为什么有两遍？ 因为 PolicySource 继承自 SearchSource，而 SearchSource 里有一个必须的 url 字段。为了兼容父类的校验规则，只能把同一个链接赋给这两个字段。前端拿 url 或 source_url 都可以变成 <a> 标签
         ))
 

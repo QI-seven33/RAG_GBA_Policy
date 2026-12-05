@@ -1,4 +1,5 @@
-import { API_BASE, ChatError, WORKSPACE_ID } from "./chat";
+import { ChatError } from "./chat";
+import { API_BASE, apiFetch } from "./http";
 
 export type Attachment = {
   id: string;
@@ -43,10 +44,9 @@ export async function uploadAttachment(
 ): Promise<Attachment> {
   const form = new FormData();
   form.append("file", file);
-  form.append("workspace_id", WORKSPACE_ID);
   form.append("draft_id", draftId);
   return readResponse(
-    await fetch(`${API_BASE}/api/attachments`, {
+    await apiFetch('/api/attachments', {
       method: "POST",
       body: form,
       signal,
@@ -55,16 +55,16 @@ export async function uploadAttachment(
 }
 
 export async function removeAttachment(file: Attachment) {
-  await fetch(
-    `${API_BASE}/api/attachments/${encodeURIComponent(file.id)}?${new URLSearchParams({ key: file.accessKey })}`,
+  await apiFetch(
+    `/api/attachments/${encodeURIComponent(file.id)}?${new URLSearchParams({ key: file.accessKey })}`,
     { method: "DELETE" },
   );
 }
 
 export async function attachmentText(file: Attachment): Promise<string> {
   const data = await readResponse(
-    await fetch(
-      `${API_BASE}/api/attachments/${encodeURIComponent(file.id)}/text?${new URLSearchParams({ key: file.accessKey })}`,
+    await apiFetch(
+      `/api/attachments/${encodeURIComponent(file.id)}/text?${new URLSearchParams({ key: file.accessKey })}`,
     ),
   );
   return data.text;

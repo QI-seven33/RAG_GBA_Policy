@@ -41,7 +41,7 @@ BACK/
     db/pg_store.py           # 官方 PG pool + AsyncPostgresSaver
     services/rag.py          # 原 Qdrant 检索与独立问答入口
     scripts/ingest.py        # 原文切块、Embedding、入库
-  data/raw/                  # 当前100份青年就业政策TXT
+  data/raw/                  # 当前80份青年就业政策TXT
   tests/                     # 实际数据库回归检查
   docs/learning/             # 原始学习档案、哈希与注释位置清单
 ```
@@ -52,7 +52,7 @@ BACK/
 
 其他机器部署时，从根目录和 BACK 的 `.env.example` 各复制一份为 `.env`，填写相同的数据库密码，再填写模型和 Embedding 配置。改变根目录端口时同步更新 BACK/.env 的 DB_URI 或 QDRANT_URL。
 
-2026-11-17按用户要求将活动资料缩为20份已核验官方资料，原100份完整归档；当前metadata与文件记录已同步。来源、类型及期限见 [data/collection_review.md](data/collection_review.md)，结构例外见 [data/exceptions.md](data/exceptions.md)。本次未执行入库。核对后由你手动运行：
+2026-11-17曾将活动资料缩为20份，原100份在项目外归档。2026-11-18已扩至80份并同步默认集合，共884块；当前来源、时效和适用限制见 [data/collection_review_to80-2026-11-18.md](data/collection_review_to80-2026-11-18.md)。下次修改政策后，核对原文和题库，再手动运行：
 
 ```powershell
 uv run gba-ingest
@@ -96,10 +96,9 @@ uv run gba-ingest
 
 ```powershell
 uv run pytest -q
-uv run python scripts/verify_learning_notes.py
 ```
 
-数据库回归测试使用真实PostgreSQL及固定模型回复，测试后清理临时对话。真实检索冒烟需显式设置`RUN_LIVE_RETRIEVAL=1`，会调用查询Embedding，须先手动入库。新题库及实测方法见 [eval/README.md](eval/README.md)，不能把离线单测通过当成语义质量分数。真实模型联调结果单独记录在 [docs/validation.md](docs/validation.md)。
+数据库回归测试使用真实PostgreSQL及固定模型回复，测试后清理临时对话。检索实测统一使用eval/run_hit3.py，默认pytest不调用真实Embedding或回答模型。新题库及实测方法见 [eval/README.md](eval/README.md)，不能把离线单测通过当成语义质量分数。真实模型联调结果单独记录在 [docs/validation.md](docs/validation.md)。
 
 原始注释与 work/SQLite 学习材料说明见 [docs/learning/README.md](docs/learning/README.md)，迁移细节见 [docs/migration.md](docs/migration.md)，最新官方资料和锁定版本见 [docs/official-references-2026-10-22.md](docs/official-references-2026-10-22.md)。
 
@@ -108,4 +107,4 @@ uv run python scripts/verify_learning_notes.py
 默认工作区仍为`default_chat`。旧测试对话已按授权清理，不新增旧业务兼容工作区。共同约束位于`policy_scope.py`，Agent、单轮基准及兜底回答均沿用；兜底工具材料只取当前用户轮，避免旧轮证据混入。检索仅按metadata指定的现行状态过滤，不检查固定corpus_id、不额外计数。`corpus.py`只负责入库前的基本文件检查；历史`corpus_manifest.json`作为采集记录保留，不参与入库和问答门禁。政策文件修改后由你自行复核并重建集合。金额、期限、申请人、区县和毕业年限仍需结合原文判断；当前没有硬编码城市过滤。原学习注释、学习档案和旧实验成绩保留；毕业材料未改。
 
 
-当前20份资料与24问冒烟检查的范围、旧资料归档及向量状态见[data/README.md](data/README.md)。本次不修改代码及学习注释；手动切分建议见[说明](docs/chunking-plan-2026-11-17.md)。
+当前80份资料、884个索引块及104问题库见[data/README.md](data/README.md)和[复核报告](docs/retrieval-review-2026-11-18.md)。默认检索为hybrid（dense＋BM25，经DBSF融合，每路20候选、返回Top3）；dense作为对照模式保留。当前评测入口及结果见[eval/README.md](eval/README.md)；政策自动发现与人工审核仅输出[设计报告](docs/policy-update-design-2026-11-18.md)，尚未实现。

@@ -1,6 +1,7 @@
 from langchain.agents import create_agent
 from gba_policy.chat.state import OverAllState
 from gba_policy.chat.llm import model, sys_msg
+from gba_policy.chat.model_options import select_request_model, request_model
 from langchain_core.messages import ToolMessage, SystemMessage
 from langchain.agents.middleware import (
     after_model,
@@ -17,7 +18,12 @@ from langgraph.graph import END, StateGraph, START
 import asyncio
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain.tools.tool_node import ToolCallRequest
-from gba_policy.chat.tools import deepseek_tools_web_search, search_policy
+from gba_policy.chat.tools import (
+    deepseek_tools_web_search,
+    search_policy,
+    get_previous_turn_state,
+    read_policy_chunk,
+)
 from langgraph.types import Command
 from langgraph.errors import NodeError
 from datetime import datetime
@@ -27,7 +33,11 @@ from gba_policy.policy_scope import current_turn_messages
 
 from gba_policy.attachments.context import read_attachment, attachments_for_model, model_messages
 
-tools = [search_policy, read_attachment]
+# 证据统计时排除的工具：read_attachment 只读附件；get_previous_turn_state 只提供历史元数据，
+# 它们都不构成政策依据，算进 recent_tools 会让“只查状态就作答”被误判为已经取得证据。
+EVIDENCE_EXEMPT_TOOLS = {"read_attachment", "get_previous_turn_state"}
+
+tools = [search_policy, read_attachment, get_previous_turn_state, read_policy_chunk]
 if ENABLE_WEB_SEARCH:
     tools.append(deepseek_tools_web_search)
 
@@ -80,7 +90,7 @@ def evaluate_node(state: OverAllState) -> OverAllState:
         if isinstance(msg, HumanMessage):
             break
         # "artifact" 在 LangChain 里，它指：工具执行时产生的、给程序看的结构化数据，和给模型看的 content 分开
-        if isinstance(msg, ToolMessage) and getattr(msg, "artifact", None) and msg.name != "read_attachment":  # getattr( 对象, "属性名", 默认值 )
+        if isinstance(msg, ToolMessage) and getattr(msg, "artifact", None) and msg.name not in EVIDENCE_EXEMPT_TOOLS:  # getattr( 对象, "属性名", 默认值 )
             recent_tools.append(msg)
     # 反转术式
     recent_tools.reverse()
@@ -111,12 +121,17 @@ def evaluate_node(state: OverAllState) -> OverAllState:
         }
 
     if artifact.evidence_status == "empty":
+        # 按ID回读未命中，说明索引里没有这个块，换关键词检索是唯一出路；
+        # 沿用“请换一个关键词重试”会让模型继续试同一批ID。
+        if recent_tools[-1].name == "read_policy_chunk":
+            hint = ("按块ID没有读到原文，说明当前索引里没有这些块。"
+                    "请改用 search_policy 按主题检索，不要重复试同一批ID。")
+        else:
+            hint = "搜索未找到结果。请换一个关键词重试。"
         return {
             "status": "insufficient",
             "retry_count": state.get("retry_count", 0),
-            "messages": [SystemMessage(
-                content="搜索未找到结果。请换一个关键词重试。"
-            )],
+            "messages": [SystemMessage(content=hint)],
         }
 
     return {"status": "sufficient", "retry_count": state.get("retry_count", 0)}
@@ -142,6 +157,20 @@ async def force_answer_node(state: OverAllState) -> OverAllState:
             user_query = msg.content
             break
 
+    # 续答场景下最后一句可能只是“继续”，原问题和待续位置记在工具 artifact 的 task_note 里。
+    # 单独作为任务说明传给兜底，不混进【政策背景材料】，避免把历史元数据当证据。
+    # 遍历本轮里所有工具返回的 artifact，提取里面的`task_note`，去重、拼成一段任务备注，专门给续答兜底用；它是任务提示，不是政策证据，不能混进政策上下文
+    task_notes = []
+    for msg in current_turn_messages(messages):
+        if not isinstance(msg, ToolMessage):
+            continue
+        artifact = getattr(msg, "artifact", None)
+        # 旧会话还原出来的 artifact 可能是 dict，两种都要兼容
+        note = artifact.get("task_note") if isinstance(artifact, dict) else getattr(artifact, "task_note", None)
+        if note:
+            task_notes.append(str(note))
+    task_str = "\n".join(dict.fromkeys(task_notes))  # 去重且保序
+
     prompt = f"""系统为您分配了检索次数以达上限，请根据以下已有的【政策背景材料】回答用户的问题。如果材料不足以回答，请如实说明，不可根据训练数据回答过时的信息。
         【政策背景材料】
         {context_str}
@@ -149,13 +178,19 @@ async def force_answer_node(state: OverAllState) -> OverAllState:
         【用户问题】
         {user_query}
         """
+    if task_str:
+        prompt += f"""
+        【任务状态】（来自上一轮执行记录，只用于确认要回答什么、写到哪里，不是政策依据）
+        {task_str}
+        """
 
+    selected_model = request_model()
     try:
         if any(m.type == "human" and m.additional_kwargs.get("attachments") for m in messages):
-            response = await model.ainvoke([sys_msg, *await model_messages(messages),
+            response = await selected_model.ainvoke([sys_msg, *await model_messages(messages),
                 HumanMessage(content="工具调用次数已达上限，请依据已经读取的附件和检索结果回答；没有读取的内容请如实说明。")])
         else:
-            response = await model.ainvoke([sys_msg, HumanMessage(content=prompt)])
+            response = await selected_model.ainvoke([sys_msg, HumanMessage(content=prompt)])
         answer_text = response.content if hasattr(response, "content") else str(response)
     except Exception as e:
         logger.error(f"force_answer_node 模型调用失败: {e}")
@@ -244,7 +279,7 @@ agent = create_agent(
         ),
         # 工具调用限制器
         ToolCallLimitMiddleware(
-            run_limit=10,
+            run_limit=15,
             exit_behavior="end"
         ),
         # 模型调用限制器
@@ -252,6 +287,7 @@ agent = create_agent(
             run_limit=8,
             exit_behavior="end"
         ),
+        select_request_model,
         compact_for_model_only,
         attachments_for_model,
         inject_timestamp,

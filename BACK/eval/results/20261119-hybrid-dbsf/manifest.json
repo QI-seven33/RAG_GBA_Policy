@@ -1,0 +1,45 @@
+{
+  "started_at": "2026-11-19T14:18:16.003574+00:00",
+  "collection": "gba_policies",
+  "corpus_id": null,
+  "dataset_version": "corpus80-20261118-v1",
+  "point_count": 884,
+  "document_count": 80,
+  "dataset_sha256": "3fb3dccee2c162acbb91f608804f85d08525e169d77e0b11e6af7f40062491a4",
+  "payload_snapshot_sha256": "9b1cc20cf76d5d55244820190f867dbdf5486bc8e4bbaec8a0c531e3045e5bbb",
+  "rag_code_sha256": "d38050074a3e6270802256494dc05712ae1defe8e72761b7e93375f71147c8f7",
+  "ingest_code_sha256": "1677e283df5e6a9683f121c07ad5a114be62d2b9602262ade04c9f873ddd9123",
+  "runner_sha256": "3f4da2e37dc7aeacc7a93445fe05eb1be5b98d04357028180fe77fdd1a696323",
+  "embedding_model": "qwen3.7-text-embedding-flash",
+  "embedding_dimension": 1024,
+  "top_k": 3,
+  "hybrid_prefetch_per_route": 20,
+  "hybrid_fusion": "dbsf",
+  "default_retrieval_mode": "hybrid",
+  "profiles": {
+    "dense": {
+      "mode": "dense",
+      "threshold": -1.0
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "threshold": null
+    },
+    "dense_default": {
+      "mode": "dense",
+      "threshold": 0.5
+    }
+  },
+  "package_versions": {
+    "qdrant-client": "1.19.1",
+    "fastembed": "0.9.0",
+    "openai": "3.36.1",
+    "jieba": "0.42.1"
+  },
+  "annotation_status": "本次助手依据官方原文辅助编写，程序逐字核验引文；未经用户逐题人工复核或独立领域专家认证。旧20正例已用于迭代，新增60正例按固定种子划分，8道跨文对照与16道边界题单列。",
+  "python": "3.13.13 (tags/v3.13.13:01104ce, Apr  7 2026, 19:25:48) [MSC v.1944 64 bit (AMD64)]",
+  "validated_only": false,
+  "embedding_cache_sha256": "14925c42623734037fbfdd8c6836fb2422fa9c524d014b126339e0041363e39e",
+  "index_changed_during_run": false,
+  "finished_at": "2026-11-19T14:18:20.800557+00:00"
+}

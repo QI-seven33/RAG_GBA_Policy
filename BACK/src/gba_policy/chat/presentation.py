@@ -2,6 +2,7 @@
 # 这个文件是“运行时展示记录”的工具箱：
 # 把工具调用（检索、读附件）的开始/结束、来源、耗时、状态，记成一个前端能显示的 runtime 结构，最后存进 checkpoint 给历史回放用。
 from copy import deepcopy
+from gba_policy.chat.message_utils import content_to_text
 
 
 def artifact_value(artifact, key, default=None):
@@ -16,7 +17,7 @@ def source_data(artifact):
 
 def new_runtime(started_at):
     return {"status": "running", "phase": "thinking", "startedAt": started_at,
-            "elapsedMs": None, "steps": []}
+            "elapsedMs": None, "steps": [], "answerStart": 0}
 
 
 def tool_started(runtime, call_id, name, args):
@@ -43,6 +44,7 @@ def tool_finished(runtime, call_id, name, output):
 
 
 def finish_runtime(runtime, status, elapsed_ms):
+    finish_reasoning(runtime, "done" if status == "done" else status)
     runtime.update(status=status, phase=status, elapsedMs=elapsed_ms)
     for step in runtime["steps"]:
         if step["status"] == "running":
@@ -67,13 +69,48 @@ def runtime_sources(runtime):
 def historical_runtime(messages):
     """旧会话从工具消息还原链路；没有整轮计时则不推算总耗时。"""
     runtime = new_runtime(None)
+    text_length = 0
     for message in messages:
         if message.type == "ai":
+            text_length += len(content_to_text(message.content))
             for call in getattr(message, "tool_calls", []):
+                runtime["answerStart"] = text_length
                 tool_started(runtime, call["id"], call["name"], call.get("args", {}))
         elif message.type == "tool":
+            runtime["answerStart"] = text_length
             tool_finished(runtime, message.tool_call_id, getattr(message, "name", None) or "search_policy", message)
     if not runtime["steps"]:
         return None
     finish_runtime(runtime, "done", None)
     return runtime
+
+
+def add_reasoning(runtime, run_id, text):
+    steps = runtime.setdefault("reasoningSteps", [])
+    step = next((item for item in steps if item["id"] == str(run_id)), None)
+    if step is None:
+        step = {"id": str(run_id), "afterTools": len(runtime["steps"]), "text": "", "status": "running"}
+        steps.append(step)
+    step["text"] += text
+    runtime["phase"] = "thinking"
+    return step
+
+
+def finish_reasoning(runtime, status="done", run_id=None):
+    changed = False
+    for step in runtime.get("reasoningSteps", []):
+        if step["status"] == "running" and (run_id is None or step["id"] == str(run_id)):
+            step["status"] = status
+            changed = True
+    return changed
+
+
+def stored_runtime(runtime, reasoning_limit):
+    saved = snapshot(runtime)
+    remaining = reasoning_limit
+    for step in saved.get("reasoningSteps", []):
+        text = step["text"]
+        step["text"] = text[:remaining]
+        step["truncated"] = len(text) > remaining
+        remaining -= len(step["text"])
+    return saved

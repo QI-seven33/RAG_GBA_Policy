@@ -4,6 +4,9 @@ import { createPortal } from 'react-dom'
 import type { ThreadSummary } from '../lib/chat'
 import type { LoadState } from './ChatThread'
 import { hrefFor } from '../lib/router'
+import type { Account } from '../lib/accounts'
+import { useUi } from '../lib/uiLanguage'
+import { AccountMenu } from './AccountMenu'
 
 /**
  * 历史会话。
@@ -15,6 +18,7 @@ import { hrefFor } from '../lib/router'
  * 点开是一个居中的浮层——它是一次性的动作，不该长期占据列表上方的一整行。
  */
 export function ChatSidebar({
+  account,
   threads,
   state,
   error,
@@ -30,9 +34,10 @@ export function ChatSidebar({
   onRename,
   onDelete,
   onClose,
-  onSettings,
+  onLogout,
   onToggleSide,
 }: {
+  account: Account | null
   threads: ThreadSummary[]
   state: LoadState
   error: string | null
@@ -48,9 +53,10 @@ export function ChatSidebar({
   onRename: (thread: ThreadSummary, title: string) => void
   onDelete: (thread: ThreadSummary) => void
   onClose: () => void
-  onSettings: () => void
+  onLogout: () => Promise<void>
   onToggleSide: () => void
 }) {
+  const { tr } = useUi()
   const [menuFor, setMenuFor] = useState<string | null>(null)
   const [renameFor, setRenameFor] = useState<string | null>(null)
   const [draft, setDraft] = useState('')
@@ -112,7 +118,7 @@ export function ChatSidebar({
               ref={renameInput}
               value={draft}
               maxLength={100}
-              aria-label="会话标题"
+              aria-label={tr('会话标题', '對話標題', 'Chat title')}
               onChange={event => setDraft(event.target.value)}
               onKeyDown={event => {
                 if (event.key === 'Enter') {
@@ -144,7 +150,7 @@ export function ChatSidebar({
             }}
             aria-current={active ? 'true' : undefined}
           >
-            <ThreadTitle text={thread.title || '未命名会话'} />
+            <ThreadTitle text={thread.title || tr('未命名会话', '未命名對話', 'Untitled chat')} />
           </button>
         )}
 
@@ -152,7 +158,7 @@ export function ChatSidebar({
           <button
             className="ws-item-more"
             type="button"
-            aria-label="会话操作"
+            aria-label={tr('会话操作', '對話操作', 'Chat actions')}
             aria-expanded={menuFor === thread.thread_id}
             onClick={() => {
               setMenuFor(current => (current === thread.thread_id ? null : thread.thread_id))
@@ -167,7 +173,7 @@ export function ChatSidebar({
           <div className="ws-item-menu" role="menu">
             {confirming ? (
               <>
-                <p className="ws-menu-note">删除后无法恢复，包括其中的版本分支。</p>
+                <p className="ws-menu-note">{tr('删除后无法恢复，包括其中的版本分支。', '刪除後無法復原，包括其中的版本分支。', 'Deleting this chat also deletes its versions.')}</p>
                 <button
                   className="ws-menu-del"
                   type="button"
@@ -178,7 +184,7 @@ export function ChatSidebar({
                     onDelete(thread)
                   }}
                 >
-                  确认删除
+                  {tr('确认删除', '確認刪除', 'Delete permanently')}
                 </button>
                 <button
                   className="ws-menu-item"
@@ -186,7 +192,7 @@ export function ChatSidebar({
                   role="menuitem"
                   onClick={() => setConfirmFor(null)}
                 >
-                  取消
+                  {tr('取消', '取消', 'Cancel')}
                 </button>
               </>
             ) : (
@@ -200,7 +206,7 @@ export function ChatSidebar({
                     onPin(thread, !thread.pinned)
                   }}
                 >
-                  {thread.pinned ? '取消置顶' : '置顶会话'}
+                  {thread.pinned ? tr('取消置顶', '取消置頂', 'Unpin chat') : tr('置顶会话', '置頂對話', 'Pin chat')}
                 </button>
                 <button
                   className="ws-menu-item"
@@ -208,7 +214,7 @@ export function ChatSidebar({
                   role="menuitem"
                   onClick={() => startRename(thread)}
                 >
-                  重命名
+                  {tr('重命名', '重新命名', 'Rename')}
                 </button>
                 <button
                   className="ws-menu-del"
@@ -216,7 +222,7 @@ export function ChatSidebar({
                   role="menuitem"
                   onClick={() => setConfirmFor(thread.thread_id)}
                 >
-                  删除会话
+                  {tr('删除会话', '刪除對話', 'Delete chat')}
                 </button>
               </>
             )}
@@ -226,75 +232,78 @@ export function ChatSidebar({
     )
   }
 
+  const toggleLabel = sideOpen ? tr('收起会话列表', '收起對話清單', 'Collapse chat list') : tr('展开会话列表', '展開對話清單', 'Expand chat list')
+  const searchLabel = tr('搜索会话', '搜尋對話', 'Search chats')
   return (
-    <aside className="ws-side" data-open={open} aria-label="历史会话">
+    <aside className="ws-side" data-open={open} aria-label={tr('历史会话', '對話記錄', 'Chat history')}>
       <div className="ws-side-head">
         <button
           className="ws-icon"
           type="button"
-          aria-label={sideOpen ? '收起会话列表' : '展开会话列表'}
+          aria-label={toggleLabel}
           aria-expanded={sideOpen}
-          title={sideOpen ? '收起会话列表' : '展开会话列表'}
+          title={toggleLabel}
           onClick={onToggleSide}
         >
           <IconPanel />
         </button>
 
-        <button
+        {account && <button
           className="ws-icon"
           type="button"
-          aria-label="搜索会话"
-          title="搜索会话"
+          aria-label={searchLabel}
+          title={searchLabel}
           onClick={() => setSearchOpen(true)}
         >
           <IconSearch />
-        </button>
+        </button>}
       </div>
 
       <a className="ws-new" href={hrefFor('/')}>
         <IconHome />
-        首页
+        {tr('首页', '首頁', 'Home')}
       </a>
 
       <button className="ws-new" type="button" onClick={onNew}>
         <IconCompose />
-        新对话
+        {tr('新对话', '新對話', 'New chat')}
       </button>
 
       <div className="ws-list">
-        {state === 'loading' && (
-          <div className="ws-list-skeleton" aria-label="正在读取会话列表">
+        {!account && <p className="ws-list-empty">{tr('登录后查看会话记录', '登入後查看對話記錄', 'Sign in to see your chats')}</p>}
+        {account && state === 'loading' && (
+          <div className="ws-list-skeleton" aria-label={tr('正在读取会话列表', '正在載入對話清單', 'Loading chats')}>
             {[0, 1, 2, 3, 4].map(index => (
               <i key={index} />
             ))}
           </div>
         )}
 
-        {state === 'error' && (
+        {account && state === 'error' && (
           <div className="ws-list-error">
             <p>{error || '会话列表没能读出来'}</p>
             <button className="msg-act" type="button" onClick={onReload}>
-              重试
+              {tr('重试', '重試', 'Retry')}
             </button>
           </div>
         )}
 
-        {state === 'ready' && threads.length === 0 && (
+        {account && state === 'ready' && threads.length === 0 && (
           <p className="ws-list-empty">
-            {searching ? '没有找到匹配的会话。' : '还没有会话。问第一个问题，这里就会留下记录。'}
+            {searching ? tr('没有找到匹配的会话。', '找不到相符的對話。', 'No matching chats.') : tr('还没有会话。问第一个问题，这里就会留下记录。', '還沒有對話。提出第一個問題後，對話會出現在這裏。', 'Your chats will appear here.')}
           </p>
         )}
 
-        {state === 'ready' && threads.length > 0 && (
+        {account && state === 'ready' && threads.length > 0 && (
           <>
             {pinned.length > 0 && !searching && (
               <>
-                <p className="ws-group">置顶</p>
+                <p className="ws-group">{tr('置顶', '置頂', 'Pinned')}</p>
                 <ul className="ws-items">{pinned.map(row)}</ul>
               </>
             )}
             {(!searching || recent.length > 0) && (
-              <p className="ws-group">{searching ? '搜索结果' : '最近'}</p>
+              <p className="ws-group">{searching ? tr('搜索结果', '搜尋結果', 'Search results') : tr('最近', '最近', 'Recent')}</p>
             )}
             <ul className="ws-items">{(searching ? threads : recent).map(row)}</ul>
           </>
@@ -302,10 +311,7 @@ export function ChatSidebar({
       </div>
 
       <div className="ws-side-foot">
-        <button className="ws-settings" type="button" onClick={onSettings}>
-          <IconGear />
-          设置
-        </button>
+        <AccountMenu account={account} onNavigate={onClose} onLogout={onLogout} moreIcon={<IconMore />} settingsIcon={<IconGear />} />
       </div>
 
       {searchOpen && (
@@ -350,6 +356,9 @@ function SearchDialog({
   onSelect: (thread: ThreadSummary) => void
   onClose: () => void
 }) {
+  const { tr } = useUi()
+  const searchLabel = tr('搜索会话', '搜尋對話', 'Search chats')
+  const closeLabel = tr('关闭搜索', '關閉搜尋', 'Close search')
   const input = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -371,8 +380,8 @@ function SearchDialog({
   const list = matched.slice(0, 8)
 
   return createPortal(
-    <div className="ws-finder" role="dialog" aria-modal="true" aria-label="搜索会话">
-      <button className="ws-finder-veil" type="button" aria-label="关闭搜索" onClick={onClose} />
+    <div className="ws-finder" role="dialog" aria-modal="true" aria-label={searchLabel}>
+      <button className="ws-finder-veil" type="button" aria-label={closeLabel} onClick={onClose} />
 
       <div className="ws-finder-panel">
         <div className="ws-finder-field">
@@ -384,8 +393,8 @@ function SearchDialog({
             className="ws-finder-input"
             value={keyword}
             onChange={event => onKeyword(event.target.value)}
-            placeholder="搜索会话…"
-            aria-label="搜索会话"
+            placeholder={`${searchLabel}…`}
+            aria-label={searchLabel}
             autoComplete="off"
             spellCheck={false}
           />
@@ -393,8 +402,8 @@ function SearchDialog({
             className="ws-finder-close"
             type="button"
             onClick={onClose}
-            aria-label="关闭搜索"
-            title="关闭搜索"
+            aria-label={closeLabel}
+            title={closeLabel}
           >
             <IconClose size={13} />
           </button>
@@ -408,11 +417,11 @@ function SearchDialog({
                 type="button"
                 onClick={() => onSelect(thread)}
               >
-                {thread.title || '未命名会话'}
+                {thread.title || tr('未命名会话', '未命名對話', 'Untitled chat')}
               </button>
             </li>
           ))}
-          {list.length === 0 && <li className="ws-finder-empty">没有找到匹配的会话。</li>}
+          {list.length === 0 && <li className="ws-finder-empty">{tr('没有找到匹配的会话。', '找不到相符的對話。', 'No matching chats.')}</li>}
         </ul>
       </div>
     </div>,

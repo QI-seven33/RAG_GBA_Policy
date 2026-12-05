@@ -1,0 +1,4570 @@
+{
+ "summary": {
+  "dense/test": {
+   "n": 64,
+   "hit_at_1": 0.796875,
+   "hit_at_3": 0.96875,
+   "mrr_at_3": 0.8802083333333334,
+   "all_evidence_at_3": 0.96875,
+   "document_hit_at_3": 1.0
+  },
+  "dense/dev": {
+   "n": 16,
+   "hit_at_1": 0.9375,
+   "hit_at_3": 1.0,
+   "mrr_at_3": 0.96875,
+   "all_evidence_at_3": 1.0,
+   "document_hit_at_3": 1.0
+  },
+  "dense/all": {
+   "n": 88,
+   "hit_at_1": 0.8181818181818182,
+   "hit_at_3": 0.9772727272727273,
+   "mrr_at_3": 0.8958333333333333,
+   "all_evidence_at_3": 0.9204545454545454,
+   "document_hit_at_3": 1.0
+  },
+  "rrf/test": {
+   "n": 64,
+   "hit_at_1": 0.75,
+   "hit_at_3": 0.953125,
+   "mrr_at_3": 0.8463541666666666,
+   "all_evidence_at_3": 0.953125,
+   "document_hit_at_3": 0.984375
+  },
+  "rrf/dev": {
+   "n": 16,
+   "hit_at_1": 0.9375,
+   "hit_at_3": 1.0,
+   "mrr_at_3": 0.96875,
+   "all_evidence_at_3": 1.0,
+   "document_hit_at_3": 1.0
+  },
+  "rrf/all": {
+   "n": 88,
+   "hit_at_1": 0.7954545454545454,
+   "hit_at_3": 0.9545454545454546,
+   "mrr_at_3": 0.8712121212121212,
+   "all_evidence_at_3": 0.9318181818181818,
+   "document_hit_at_3": 0.9886363636363636
+  },
+  "dbsf/test": {
+   "n": 64,
+   "hit_at_1": 0.8125,
+   "hit_at_3": 0.953125,
+   "mrr_at_3": 0.875,
+   "all_evidence_at_3": 0.953125,
+   "document_hit_at_3": 0.984375
+  },
+  "dbsf/dev": {
+   "n": 16,
+   "hit_at_1": 0.9375,
+   "hit_at_3": 1.0,
+   "mrr_at_3": 0.96875,
+   "all_evidence_at_3": 1.0,
+   "document_hit_at_3": 1.0
+  },
+  "dbsf/all": {
+   "n": 88,
+   "hit_at_1": 0.8409090909090909,
+   "hit_at_3": 0.9659090909090909,
+   "mrr_at_3": 0.8958333333333333,
+   "all_evidence_at_3": 0.9090909090909091,
+   "document_hit_at_3": 0.9886363636363636
+  }
+ },
+ "rows": [
+  {
+   "id": "P001",
+   "split": "test",
+   "intent_id": "P001",
+   "mode": "dense",
+   "query": "2026年政策对见习期未满即签订劳动合同的剩余期限见习补贴执行至何时？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.3333333333333333,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 3,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P001",
+   "split": "test",
+   "intent_id": "P001",
+   "mode": "rrf",
+   "query": "2026年政策对见习期未满即签订劳动合同的剩余期限见习补贴执行至何时？",
+   "hit_at_1": 0,
+   "hit_at_3": 0,
+   "mrr_at_3": 0.0,
+   "evidence_coverage_at_3": 0.0,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": null,
+   "covered_groups": []
+  },
+  {
+   "id": "P001",
+   "split": "test",
+   "intent_id": "P001",
+   "mode": "dbsf",
+   "query": "2026年政策对见习期未满即签订劳动合同的剩余期限见习补贴执行至何时？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.3333333333333333,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 3,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P002",
+   "split": "dev",
+   "intent_id": "P002",
+   "mode": "dense",
+   "query": "2026省级清单中一次性求职补贴的标准是多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P002",
+   "split": "dev",
+   "intent_id": "P002",
+   "mode": "rrf",
+   "query": "2026省级清单中一次性求职补贴的标准是多少？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P002",
+   "split": "dev",
+   "intent_id": "P002",
+   "mode": "dbsf",
+   "query": "2026省级清单中一次性求职补贴的标准是多少？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P003",
+   "split": "dev",
+   "intent_id": "P003",
+   "mode": "dense",
+   "query": "2025港澳青年就业创业实施细则中的港澳青年年龄和身份定义是什么？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P003",
+   "split": "dev",
+   "intent_id": "P003",
+   "mode": "rrf",
+   "query": "2025港澳青年就业创业实施细则中的港澳青年年龄和身份定义是什么？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P003",
+   "split": "dev",
+   "intent_id": "P003",
+   "mode": "dbsf",
+   "query": "2025港澳青年就业创业实施细则中的港澳青年年龄和身份定义是什么？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P004",
+   "split": "test",
+   "intent_id": "P004",
+   "mode": "dense",
+   "query": "广东省促进港澳青年在内地九市就业创业条例从哪天施行？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P004",
+   "split": "test",
+   "intent_id": "P004",
+   "mode": "rrf",
+   "query": "广东省促进港澳青年在内地九市就业创业条例从哪天施行？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P004",
+   "split": "test",
+   "intent_id": "P004",
+   "mode": "dbsf",
+   "query": "广东省促进港澳青年在内地九市就业创业条例从哪天施行？",
+   "hit_at_1": 0,
+   "hit_at_3": 0,
+   "mrr_at_3": 0.0,
+   "evidence_coverage_at_3": 0.0,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": null,
+   "covered_groups": []
+  },
+  {
+   "id": "P005",
+   "split": "test",
+   "intent_id": "P005",
+   "mode": "dense",
+   "query": "当前广东灵活就业人员失业保险办法从何时施行、有效期几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P005",
+   "split": "test",
+   "intent_id": "P005",
+   "mode": "rrf",
+   "query": "当前广东灵活就业人员失业保险办法从何时施行、有效期几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P005",
+   "split": "test",
+   "intent_id": "P005",
+   "mode": "dbsf",
+   "query": "当前广东灵活就业人员失业保险办法从何时施行、有效期几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P006",
+   "split": "test",
+   "intent_id": "P006",
+   "mode": "dense",
+   "query": "2026广东灵活就业养老保险办法从何时施行、有效几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P006",
+   "split": "test",
+   "intent_id": "P006",
+   "mode": "rrf",
+   "query": "2026广东灵活就业养老保险办法从何时施行、有效几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P006",
+   "split": "test",
+   "intent_id": "P006",
+   "mode": "dbsf",
+   "query": "2026广东灵活就业养老保险办法从何时施行、有效几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P007",
+   "split": "dev",
+   "intent_id": "P007",
+   "mode": "dense",
+   "query": "广东职业技能提升补贴是否包含全日制在校学生？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P007",
+   "split": "dev",
+   "intent_id": "P007",
+   "mode": "rrf",
+   "query": "广东职业技能提升补贴是否包含全日制在校学生？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P007",
+   "split": "dev",
+   "intent_id": "P007",
+   "mode": "dbsf",
+   "query": "广东职业技能提升补贴是否包含全日制在校学生？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P008",
+   "split": "test",
+   "intent_id": "P008",
+   "mode": "dense",
+   "query": "粤人社规〔2023〕13号文件经正式通知延期到哪天？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P008",
+   "split": "test",
+   "intent_id": "P008",
+   "mode": "rrf",
+   "query": "粤人社规〔2023〕13号文件经正式通知延期到哪天？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P008",
+   "split": "test",
+   "intent_id": "P008",
+   "mode": "dbsf",
+   "query": "粤人社规〔2023〕13号文件经正式通知延期到哪天？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P009",
+   "split": "test",
+   "intent_id": "P009",
+   "mode": "dense",
+   "query": "广东个人创业担保贷款带动几人就业可提高至60万元，本人算不算？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P009",
+   "split": "test",
+   "intent_id": "P009",
+   "mode": "rrf",
+   "query": "广东个人创业担保贷款带动几人就业可提高至60万元，本人算不算？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P009",
+   "split": "test",
+   "intent_id": "P009",
+   "mode": "dbsf",
+   "query": "广东个人创业担保贷款带动几人就业可提高至60万元，本人算不算？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P010",
+   "split": "test",
+   "intent_id": "P010",
+   "mode": "dense",
+   "query": "广东省三支一扶工作生活补贴每人每月至少多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P010",
+   "split": "test",
+   "intent_id": "P010",
+   "mode": "rrf",
+   "query": "广东省三支一扶工作生活补贴每人每月至少多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P010",
+   "split": "test",
+   "intent_id": "P010",
+   "mode": "dbsf",
+   "query": "广东省三支一扶工作生活补贴每人每月至少多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P011",
+   "split": "test",
+   "intent_id": "P011",
+   "mode": "dense",
+   "query": "广东三支一扶服务期满后还需满足什么工作条件才能申请助学贷款代偿？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P011",
+   "split": "test",
+   "intent_id": "P011",
+   "mode": "rrf",
+   "query": "广东三支一扶服务期满后还需满足什么工作条件才能申请助学贷款代偿？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P011",
+   "split": "test",
+   "intent_id": "P011",
+   "mode": "dbsf",
+   "query": "广东三支一扶服务期满后还需满足什么工作条件才能申请助学贷款代偿？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.3333333333333333,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 3,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P012",
+   "split": "test",
+   "intent_id": "P012",
+   "mode": "dense",
+   "query": "深圳青年人才服务保障措施要求青年人才何时首次在深就业、年龄如何限制？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P012",
+   "split": "test",
+   "intent_id": "P012",
+   "mode": "rrf",
+   "query": "深圳青年人才服务保障措施要求青年人才何时首次在深就业、年龄如何限制？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P012",
+   "split": "test",
+   "intent_id": "P012",
+   "mode": "dbsf",
+   "query": "深圳青年人才服务保障措施要求青年人才何时首次在深就业、年龄如何限制？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P013",
+   "split": "test",
+   "intent_id": "P013",
+   "mode": "dense",
+   "query": "2026深圳一次性扩岗补助每招用一名符合条件人员按多少元发放？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P013",
+   "split": "test",
+   "intent_id": "P013",
+   "mode": "rrf",
+   "query": "2026深圳一次性扩岗补助每招用一名符合条件人员按多少元发放？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P013",
+   "split": "test",
+   "intent_id": "P013",
+   "mode": "dbsf",
+   "query": "2026深圳一次性扩岗补助每招用一名符合条件人员按多少元发放？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P014",
+   "split": "dev",
+   "intent_id": "P014",
+   "mode": "dense",
+   "query": "深圳一次性求职补贴官方问答列出的四类资格情形有哪些？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "P014",
+   "split": "dev",
+   "intent_id": "P014",
+   "mode": "rrf",
+   "query": "深圳一次性求职补贴官方问答列出的四类资格情形有哪些？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "P014",
+   "split": "dev",
+   "intent_id": "P014",
+   "mode": "dbsf",
+   "query": "深圳一次性求职补贴官方问答列出的四类资格情形有哪些？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "P015",
+   "split": "test",
+   "intent_id": "P015",
+   "mode": "dense",
+   "query": "2026南沙港澳青年就业创业实施办法是否只支持印发后事项，有无追溯安排？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P015",
+   "split": "test",
+   "intent_id": "P015",
+   "mode": "rrf",
+   "query": "2026南沙港澳青年就业创业实施办法是否只支持印发后事项，有无追溯安排？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P015",
+   "split": "test",
+   "intent_id": "P015",
+   "mode": "dbsf",
+   "query": "2026南沙港澳青年就业创业实施办法是否只支持印发后事项，有无追溯安排？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P016",
+   "split": "test",
+   "intent_id": "P016",
+   "mode": "dense",
+   "query": "东莞社保类补贴按单位注册地还是参保地受理？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P016",
+   "split": "test",
+   "intent_id": "P016",
+   "mode": "rrf",
+   "query": "东莞社保类补贴按单位注册地还是参保地受理？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P016",
+   "split": "test",
+   "intent_id": "P016",
+   "mode": "dbsf",
+   "query": "东莞社保类补贴按单位注册地还是参保地受理？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P017",
+   "split": "test",
+   "intent_id": "P017",
+   "mode": "dense",
+   "query": "中山市三支一扶工作生活补贴标准是多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P017",
+   "split": "test",
+   "intent_id": "P017",
+   "mode": "rrf",
+   "query": "中山市三支一扶工作生活补贴标准是多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P017",
+   "split": "test",
+   "intent_id": "P017",
+   "mode": "dbsf",
+   "query": "中山市三支一扶工作生活补贴标准是多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P018",
+   "split": "test",
+   "intent_id": "P018",
+   "mode": "dense",
+   "query": "横琴支持澳门青年就业暂行办法从何时施行，有效几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P018",
+   "split": "test",
+   "intent_id": "P018",
+   "mode": "rrf",
+   "query": "横琴支持澳门青年就业暂行办法从何时施行，有效几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P018",
+   "split": "test",
+   "intent_id": "P018",
+   "mode": "dbsf",
+   "query": "横琴支持澳门青年就业暂行办法从何时施行，有效几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P019",
+   "split": "test",
+   "intent_id": "P019",
+   "mode": "dense",
+   "query": "香港大湾区青年就业计划2026届招聘期是哪段时间？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P019",
+   "split": "test",
+   "intent_id": "P019",
+   "mode": "rrf",
+   "query": "香港大湾区青年就业计划2026届招聘期是哪段时间？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P019",
+   "split": "test",
+   "intent_id": "P019",
+   "mode": "dbsf",
+   "query": "香港大湾区青年就业计划2026届招聘期是哪段时间？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P020",
+   "split": "test",
+   "intent_id": "P020",
+   "mode": "dense",
+   "query": "澳门雇主聘用具有高等教育学历的合资格初次求职青年可获多少津贴，如何分期？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P020",
+   "split": "test",
+   "intent_id": "P020",
+   "mode": "rrf",
+   "query": "澳门雇主聘用具有高等教育学历的合资格初次求职青年可获多少津贴，如何分期？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P020",
+   "split": "test",
+   "intent_id": "P020",
+   "mode": "dbsf",
+   "query": "澳门雇主聘用具有高等教育学历的合资格初次求职青年可获多少津贴，如何分期？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P021",
+   "split": "test",
+   "intent_id": "P021",
+   "mode": "dense",
+   "query": "2023年毕业后单位还让我补办就业报到证，它能继续作为录用必需材料吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P021",
+   "split": "test",
+   "intent_id": "P021",
+   "mode": "rrf",
+   "query": "2023年毕业后单位还让我补办就业报到证，它能继续作为录用必需材料吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P021",
+   "split": "test",
+   "intent_id": "P021",
+   "mode": "dbsf",
+   "query": "2023年毕业后单位还让我补办就业报到证，它能继续作为录用必需材料吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P022",
+   "split": "dev",
+   "intent_id": "P022",
+   "mode": "dense",
+   "query": "教育部建立的毕业去向登记制度，是高校办理什么手续的必要环节？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P022",
+   "split": "dev",
+   "intent_id": "P022",
+   "mode": "rrf",
+   "query": "教育部建立的毕业去向登记制度，是高校办理什么手续的必要环节？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P022",
+   "split": "dev",
+   "intent_id": "P022",
+   "mode": "dbsf",
+   "query": "教育部建立的毕业去向登记制度，是高校办理什么手续的必要环节？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P023",
+   "split": "dev",
+   "intent_id": "P023",
+   "mode": "dense",
+   "query": "国家2026年青年就业服务攻坚行动希望未就业毕业生和登记失业青年年底前达到什么状态？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P023",
+   "split": "dev",
+   "intent_id": "P023",
+   "mode": "rrf",
+   "query": "国家2026年青年就业服务攻坚行动希望未就业毕业生和登记失业青年年底前达到什么状态？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P023",
+   "split": "dev",
+   "intent_id": "P023",
+   "mode": "dbsf",
+   "query": "国家2026年青年就业服务攻坚行动希望未就业毕业生和登记失业青年年底前达到什么状态？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P024",
+   "split": "test",
+   "intent_id": "P024",
+   "mode": "dense",
+   "query": "按财社〔2026〕1号，就业补助资金各项补贴的具体标准由哪个层级的部门确定？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P024",
+   "split": "test",
+   "intent_id": "P024",
+   "mode": "rrf",
+   "query": "按财社〔2026〕1号，就业补助资金各项补贴的具体标准由哪个层级的部门确定？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.3333333333333333,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 3,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P024",
+   "split": "test",
+   "intent_id": "P024",
+   "mode": "dbsf",
+   "query": "按财社〔2026〕1号，就业补助资金各项补贴的具体标准由哪个层级的部门确定？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P025",
+   "split": "dev",
+   "intent_id": "P025",
+   "mode": "dense",
+   "query": "国家支持港澳青年在大湾区就业创业意见中的港澳青年，年龄和国籍怎么界定？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P025",
+   "split": "dev",
+   "intent_id": "P025",
+   "mode": "rrf",
+   "query": "国家支持港澳青年在大湾区就业创业意见中的港澳青年，年龄和国籍怎么界定？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P025",
+   "split": "dev",
+   "intent_id": "P025",
+   "mode": "dbsf",
+   "query": "国家支持港澳青年在大湾区就业创业意见中的港澳青年，年龄和国籍怎么界定？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P026",
+   "split": "test",
+   "intent_id": "P026",
+   "mode": "dense",
+   "query": "广东健全创业支持体系提升创业质量若干措施的有效期到哪一天？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P026",
+   "split": "test",
+   "intent_id": "P026",
+   "mode": "rrf",
+   "query": "广东健全创业支持体系提升创业质量若干措施的有效期到哪一天？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P026",
+   "split": "test",
+   "intent_id": "P026",
+   "mode": "dbsf",
+   "query": "广东健全创业支持体系提升创业质量若干措施的有效期到哪一天？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P027",
+   "split": "test",
+   "intent_id": "P027",
+   "mode": "dense",
+   "query": "广州2026年落实高校毕业生就业创业十大行动，全年至少募集多少个见习岗位？",
+   "hit_at_1": 0,
+   "hit_at_3": 0,
+   "mrr_at_3": 0.0,
+   "evidence_coverage_at_3": 0.0,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": null,
+   "covered_groups": []
+  },
+  {
+   "id": "P027",
+   "split": "test",
+   "intent_id": "P027",
+   "mode": "rrf",
+   "query": "广州2026年落实高校毕业生就业创业十大行动，全年至少募集多少个见习岗位？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P027",
+   "split": "test",
+   "intent_id": "P027",
+   "mode": "dbsf",
+   "query": "广州2026年落实高校毕业生就业创业十大行动，全年至少募集多少个见习岗位？",
+   "hit_at_1": 0,
+   "hit_at_3": 0,
+   "mrr_at_3": 0.0,
+   "evidence_coverage_at_3": 0.0,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": null,
+   "covered_groups": []
+  },
+  {
+   "id": "P028",
+   "split": "test",
+   "intent_id": "P028",
+   "mode": "dense",
+   "query": "我是2027届在穗院校学生，一次性求职补贴最晚什么时候交学校？拿到毕业证以后还行吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P028",
+   "split": "test",
+   "intent_id": "P028",
+   "mode": "rrf",
+   "query": "我是2027届在穗院校学生，一次性求职补贴最晚什么时候交学校？拿到毕业证以后还行吗？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P028",
+   "split": "test",
+   "intent_id": "P028",
+   "mode": "dbsf",
+   "query": "我是2027届在穗院校学生，一次性求职补贴最晚什么时候交学校？拿到毕业证以后还行吗？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P029",
+   "split": "test",
+   "intent_id": "P029",
+   "mode": "dense",
+   "query": "珠海2026年新创业贷款通知实施前已经签好的贷款合同，也必须全部改按新通知执行吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P029",
+   "split": "test",
+   "intent_id": "P029",
+   "mode": "rrf",
+   "query": "珠海2026年新创业贷款通知实施前已经签好的贷款合同，也必须全部改按新通知执行吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P029",
+   "split": "test",
+   "intent_id": "P029",
+   "mode": "dbsf",
+   "query": "珠海2026年新创业贷款通知实施前已经签好的贷款合同，也必须全部改按新通知执行吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P030",
+   "split": "test",
+   "intent_id": "P030",
+   "mode": "dense",
+   "query": "新来珠青年人才住房“一免两减”措施对全日制本科和技师的原则年龄要求是什么？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P030",
+   "split": "test",
+   "intent_id": "P030",
+   "mode": "rrf",
+   "query": "新来珠青年人才住房“一免两减”措施对全日制本科和技师的原则年龄要求是什么？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P030",
+   "split": "test",
+   "intent_id": "P030",
+   "mode": "dbsf",
+   "query": "新来珠青年人才住房“一免两减”措施对全日制本科和技师的原则年龄要求是什么？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P031",
+   "split": "test",
+   "intent_id": "P031",
+   "mode": "dense",
+   "query": "惠州大学生创业孵化基地的服务只面向已经毕业的人吗？在校生和毕业五年内学生有无规定？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P031",
+   "split": "test",
+   "intent_id": "P031",
+   "mode": "rrf",
+   "query": "惠州大学生创业孵化基地的服务只面向已经毕业的人吗？在校生和毕业五年内学生有无规定？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P031",
+   "split": "test",
+   "intent_id": "P031",
+   "mode": "dbsf",
+   "query": "惠州大学生创业孵化基地的服务只面向已经毕业的人吗？在校生和毕业五年内学生有无规定？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P032",
+   "split": "test",
+   "intent_id": "P032",
+   "mode": "dense",
+   "query": "江门毕业两年内高校毕业生灵活就业、按要求参保，地方灵活就业社保补贴按每月多少元计算？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P032",
+   "split": "test",
+   "intent_id": "P032",
+   "mode": "rrf",
+   "query": "江门毕业两年内高校毕业生灵活就业、按要求参保，地方灵活就业社保补贴按每月多少元计算？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P032",
+   "split": "test",
+   "intent_id": "P032",
+   "mode": "dbsf",
+   "query": "江门毕业两年内高校毕业生灵活就业、按要求参保，地方灵活就业社保补贴按每月多少元计算？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P033",
+   "split": "test",
+   "intent_id": "P033",
+   "mode": "dense",
+   "query": "我以前在江门领过应届毕业生社保个人缴费补贴，但未领满12个月，是否有个人社保补贴衔接安排？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P033",
+   "split": "test",
+   "intent_id": "P033",
+   "mode": "rrf",
+   "query": "我以前在江门领过应届毕业生社保个人缴费补贴，但未领满12个月，是否有个人社保补贴衔接安排？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P033",
+   "split": "test",
+   "intent_id": "P033",
+   "mode": "dbsf",
+   "query": "我以前在江门领过应届毕业生社保个人缴费补贴，但未领满12个月，是否有个人社保补贴衔接安排？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P034",
+   "split": "dev",
+   "intent_id": "P034",
+   "mode": "dense",
+   "query": "中山市大学生创业孵化基地每期多长，最多可以申请延长几次？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P034",
+   "split": "dev",
+   "intent_id": "P034",
+   "mode": "rrf",
+   "query": "中山市大学生创业孵化基地每期多长，最多可以申请延长几次？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P034",
+   "split": "dev",
+   "intent_id": "P034",
+   "mode": "dbsf",
+   "query": "中山市大学生创业孵化基地每期多长，最多可以申请延长几次？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P035",
+   "split": "dev",
+   "intent_id": "P035",
+   "mode": "dense",
+   "query": "取得学士以上学位的港澳台青年来深圳创业，深圳留学人员创业补贴资金办法是否允许参照申请？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P035",
+   "split": "dev",
+   "intent_id": "P035",
+   "mode": "rrf",
+   "query": "取得学士以上学位的港澳台青年来深圳创业，深圳留学人员创业补贴资金办法是否允许参照申请？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P035",
+   "split": "dev",
+   "intent_id": "P035",
+   "mode": "dbsf",
+   "query": "取得学士以上学位的港澳台青年来深圳创业，深圳留学人员创业补贴资金办法是否允许参照申请？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P036",
+   "split": "test",
+   "intent_id": "P036",
+   "mode": "dense",
+   "query": "深圳网络创业培训至少多少学时，每班人数上限是多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P036",
+   "split": "test",
+   "intent_id": "P036",
+   "mode": "rrf",
+   "query": "深圳网络创业培训至少多少学时，每班人数上限是多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P036",
+   "split": "test",
+   "intent_id": "P036",
+   "mode": "dbsf",
+   "query": "深圳网络创业培训至少多少学时，每班人数上限是多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P037",
+   "split": "test",
+   "intent_id": "P037",
+   "mode": "dense",
+   "query": "深圳市级孵化基地被取消称号后整改、再次获认定，还能重复拿认定奖补吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P037",
+   "split": "test",
+   "intent_id": "P037",
+   "mode": "rrf",
+   "query": "深圳市级孵化基地被取消称号后整改、再次获认定，还能重复拿认定奖补吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P037",
+   "split": "test",
+   "intent_id": "P037",
+   "mode": "dbsf",
+   "query": "深圳市级孵化基地被取消称号后整改、再次获认定，还能重复拿认定奖补吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P038",
+   "split": "test",
+   "intent_id": "P038",
+   "mode": "dense",
+   "query": "深圳促进就业困难人员再就业补贴办法从哪天执行，有效期几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P038",
+   "split": "test",
+   "intent_id": "P038",
+   "mode": "rrf",
+   "query": "深圳促进就业困难人员再就业补贴办法从哪天执行，有效期几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P038",
+   "split": "test",
+   "intent_id": "P038",
+   "mode": "dbsf",
+   "query": "深圳促进就业困难人员再就业补贴办法从哪天执行，有效期几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P039",
+   "split": "test",
+   "intent_id": "P039",
+   "mode": "dense",
+   "query": "深圳港澳青年创新创业基地高质量发展意见，最新延期到哪一天？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P039",
+   "split": "test",
+   "intent_id": "P039",
+   "mode": "rrf",
+   "query": "深圳港澳青年创新创业基地高质量发展意见，最新延期到哪一天？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P039",
+   "split": "test",
+   "intent_id": "P039",
+   "mode": "dbsf",
+   "query": "深圳港澳青年创新创业基地高质量发展意见，最新延期到哪一天？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P040",
+   "split": "test",
+   "intent_id": "P040",
+   "mode": "dense",
+   "query": "深圳职业技能培训补贴办法原写2025年底到期，延期通知把期限延到了何时？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P040",
+   "split": "test",
+   "intent_id": "P040",
+   "mode": "rrf",
+   "query": "深圳职业技能培训补贴办法原写2025年底到期，延期通知把期限延到了何时？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P040",
+   "split": "test",
+   "intent_id": "P040",
+   "mode": "dbsf",
+   "query": "深圳职业技能培训补贴办法原写2025年底到期，延期通知把期限延到了何时？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P041",
+   "split": "dev",
+   "intent_id": "P041",
+   "mode": "dense",
+   "query": "佛山2026年7月起灵活就业社保补贴是否每个人固定领300元？实际缴费额较低怎么计算？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P041",
+   "split": "dev",
+   "intent_id": "P041",
+   "mode": "rrf",
+   "query": "佛山2026年7月起灵活就业社保补贴是否每个人固定领300元？实际缴费额较低怎么计算？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P041",
+   "split": "dev",
+   "intent_id": "P041",
+   "mode": "dbsf",
+   "query": "佛山2026年7月起灵活就业社保补贴是否每个人固定领300元？实际缴费额较低怎么计算？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P042",
+   "split": "dev",
+   "intent_id": "P042",
+   "mode": "dense",
+   "query": "佛山的见习基地从见习满几个月起可申领见习补贴，最晚到见习结束后多久？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P042",
+   "split": "dev",
+   "intent_id": "P042",
+   "mode": "rrf",
+   "query": "佛山的见习基地从见习满几个月起可申领见习补贴，最晚到见习结束后多久？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P042",
+   "split": "dev",
+   "intent_id": "P042",
+   "mode": "dbsf",
+   "query": "佛山的见习基地从见习满几个月起可申领见习补贴，最晚到见习结束后多久？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P043",
+   "split": "test",
+   "intent_id": "P043",
+   "mode": "dense",
+   "query": "在佛山申请创业租金补贴，每年最高多少、最长几年？实际租金少于标准怎么处理？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P043",
+   "split": "test",
+   "intent_id": "P043",
+   "mode": "rrf",
+   "query": "在佛山申请创业租金补贴，每年最高多少、最长几年？实际租金少于标准怎么处理？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P043",
+   "split": "test",
+   "intent_id": "P043",
+   "mode": "dbsf",
+   "query": "在佛山申请创业租金补贴，每年最高多少、最长几年？实际租金少于标准怎么处理？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P044",
+   "split": "test",
+   "intent_id": "P044",
+   "mode": "dense",
+   "query": "就业优先“十五五”规划对离校未就业毕业生、登记失业青年参加职业体验和跟岗锻炼怎么安排？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P044",
+   "split": "test",
+   "intent_id": "P044",
+   "mode": "rrf",
+   "query": "就业优先“十五五”规划对离校未就业毕业生、登记失业青年参加职业体验和跟岗锻炼怎么安排？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P044",
+   "split": "test",
+   "intent_id": "P044",
+   "mode": "dbsf",
+   "query": "就业优先“十五五”规划对离校未就业毕业生、登记失业青年参加职业体验和跟岗锻炼怎么安排？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P045",
+   "split": "dev",
+   "intent_id": "P045",
+   "mode": "dense",
+   "query": "2026广东高校毕业生就业创业十大行动方案要求哪些人员开展访企拓岗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P045",
+   "split": "dev",
+   "intent_id": "P045",
+   "mode": "rrf",
+   "query": "2026广东高校毕业生就业创业十大行动方案要求哪些人员开展访企拓岗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P045",
+   "split": "dev",
+   "intent_id": "P045",
+   "mode": "dbsf",
+   "query": "2026广东高校毕业生就业创业十大行动方案要求哪些人员开展访企拓岗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P046",
+   "split": "test",
+   "intent_id": "P046",
+   "mode": "dense",
+   "query": "广东省2026年青年就业服务攻坚行动的目标，是否只帮助应届生、不帮助登记失业青年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P046",
+   "split": "test",
+   "intent_id": "P046",
+   "mode": "rrf",
+   "query": "广东省2026年青年就业服务攻坚行动的目标，是否只帮助应届生、不帮助登记失业青年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P046",
+   "split": "test",
+   "intent_id": "P046",
+   "mode": "dbsf",
+   "query": "广东省2026年青年就业服务攻坚行动的目标，是否只帮助应届生、不帮助登记失业青年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P047",
+   "split": "test",
+   "intent_id": "P047",
+   "mode": "dense",
+   "query": "广东2025年实施的个人社会保险补贴，按个人缴费额什么比例算，同一人累计最多多久？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P047",
+   "split": "test",
+   "intent_id": "P047",
+   "mode": "rrf",
+   "query": "广东2025年实施的个人社会保险补贴，按个人缴费额什么比例算，同一人累计最多多久？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P047",
+   "split": "test",
+   "intent_id": "P047",
+   "mode": "dbsf",
+   "query": "广东2025年实施的个人社会保险补贴，按个人缴费额什么比例算，同一人累计最多多久？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P048",
+   "split": "test",
+   "intent_id": "P048",
+   "mode": "dense",
+   "query": "广东高等学校学生实习与毕业生就业见习条例允许在实习协议中约定哪些意外伤害保险事项？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P048",
+   "split": "test",
+   "intent_id": "P048",
+   "mode": "rrf",
+   "query": "广东高等学校学生实习与毕业生就业见习条例允许在实习协议中约定哪些意外伤害保险事项？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P048",
+   "split": "test",
+   "intent_id": "P048",
+   "mode": "dbsf",
+   "query": "广东高等学校学生实习与毕业生就业见习条例允许在实习协议中约定哪些意外伤害保险事项？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P049",
+   "split": "test",
+   "intent_id": "P049",
+   "mode": "dense",
+   "query": "广东省技能人才发展条例在本省适用于技能人才哪些方面的工作？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P049",
+   "split": "test",
+   "intent_id": "P049",
+   "mode": "rrf",
+   "query": "广东省技能人才发展条例在本省适用于技能人才哪些方面的工作？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P049",
+   "split": "test",
+   "intent_id": "P049",
+   "mode": "dbsf",
+   "query": "广东省技能人才发展条例在本省适用于技能人才哪些方面的工作？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P050",
+   "split": "test",
+   "intent_id": "P050",
+   "mode": "dense",
+   "query": "国家2025年健全创业支持体系的意见中，“四创联动”具体是哪四项？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P050",
+   "split": "test",
+   "intent_id": "P050",
+   "mode": "rrf",
+   "query": "国家2025年健全创业支持体系的意见中，“四创联动”具体是哪四项？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P050",
+   "split": "test",
+   "intent_id": "P050",
+   "mode": "dbsf",
+   "query": "国家2025年健全创业支持体系的意见中，“四创联动”具体是哪四项？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P051",
+   "split": "test",
+   "intent_id": "P051",
+   "mode": "dense",
+   "query": "高校毕业生高质量就业服务体系意见提出经过多长时间持续努力，初步建立服务体系？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P051",
+   "split": "test",
+   "intent_id": "P051",
+   "mode": "rrf",
+   "query": "高校毕业生高质量就业服务体系意见提出经过多长时间持续努力，初步建立服务体系？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P051",
+   "split": "test",
+   "intent_id": "P051",
+   "mode": "dbsf",
+   "query": "高校毕业生高质量就业服务体系意见提出经过多长时间持续努力，初步建立服务体系？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P052",
+   "split": "test",
+   "intent_id": "P052",
+   "mode": "dense",
+   "query": "按广东就业困难人员认定管理办法，“连续失业1年以上”从什么时候开始算？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P052",
+   "split": "test",
+   "intent_id": "P052",
+   "mode": "rrf",
+   "query": "按广东就业困难人员认定管理办法，“连续失业1年以上”从什么时候开始算？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P052",
+   "split": "test",
+   "intent_id": "P052",
+   "mode": "dbsf",
+   "query": "按广东就业困难人员认定管理办法，“连续失业1年以上”从什么时候开始算？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P053",
+   "split": "test",
+   "intent_id": "P053",
+   "mode": "dense",
+   "query": "深圳“技能照亮前程 人才汇聚鹏城”2025—2027年计划开展多少人次补贴性及公益性培训？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P053",
+   "split": "test",
+   "intent_id": "P053",
+   "mode": "rrf",
+   "query": "深圳“技能照亮前程 人才汇聚鹏城”2025—2027年计划开展多少人次补贴性及公益性培训？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P053",
+   "split": "test",
+   "intent_id": "P053",
+   "mode": "dbsf",
+   "query": "深圳“技能照亮前程 人才汇聚鹏城”2025—2027年计划开展多少人次补贴性及公益性培训？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P054",
+   "split": "test",
+   "intent_id": "P054",
+   "mode": "dense",
+   "query": "国家2023年第15号公告中，符合条件重点群体个体创业的基础税收扣减限额是多少、能执行几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P054",
+   "split": "test",
+   "intent_id": "P054",
+   "mode": "rrf",
+   "query": "国家2023年第15号公告中，符合条件重点群体个体创业的基础税收扣减限额是多少、能执行几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P054",
+   "split": "test",
+   "intent_id": "P054",
+   "mode": "dbsf",
+   "query": "国家2023年第15号公告中，符合条件重点群体个体创业的基础税收扣减限额是多少、能执行几年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P055",
+   "split": "test",
+   "intent_id": "P055",
+   "mode": "dense",
+   "query": "广东粤财税〔2023〕34号中，重点群体个体创业税收扣减限额每户每年是多少？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P055",
+   "split": "test",
+   "intent_id": "P055",
+   "mode": "rrf",
+   "query": "广东粤财税〔2023〕34号中，重点群体个体创业税收扣减限额每户每年是多少？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.3333333333333333,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 3,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P055",
+   "split": "test",
+   "intent_id": "P055",
+   "mode": "dbsf",
+   "query": "广东粤财税〔2023〕34号中，重点群体个体创业税收扣减限额每户每年是多少？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P056",
+   "split": "test",
+   "intent_id": "P056",
+   "mode": "dense",
+   "query": "毕业年度内已经毕业的高校毕业生申报创业税收优惠，需要留存哪些身份和学历材料？",
+   "hit_at_1": 0,
+   "hit_at_3": 0,
+   "mrr_at_3": 0.0,
+   "evidence_coverage_at_3": 0.0,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": null,
+   "covered_groups": []
+  },
+  {
+   "id": "P056",
+   "split": "test",
+   "intent_id": "P056",
+   "mode": "rrf",
+   "query": "毕业年度内已经毕业的高校毕业生申报创业税收优惠，需要留存哪些身份和学历材料？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P056",
+   "split": "test",
+   "intent_id": "P056",
+   "mode": "dbsf",
+   "query": "毕业年度内已经毕业的高校毕业生申报创业税收优惠，需要留存哪些身份和学历材料？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P057",
+   "split": "test",
+   "intent_id": "P057",
+   "mode": "dense",
+   "query": "黄埔就业补助资金使用管理办法到底适用哪些区域，是否广州所有区都能照用？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P057",
+   "split": "test",
+   "intent_id": "P057",
+   "mode": "rrf",
+   "query": "黄埔就业补助资金使用管理办法到底适用哪些区域，是否广州所有区都能照用？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P057",
+   "split": "test",
+   "intent_id": "P057",
+   "mode": "dbsf",
+   "query": "黄埔就业补助资金使用管理办法到底适用哪些区域，是否广州所有区都能照用？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P058",
+   "split": "test",
+   "intent_id": "P058",
+   "mode": "dense",
+   "query": "深圳北站港澳青年创新创业中心办法对港澳青年团队中人数占比和占股比例有什么要求？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P058",
+   "split": "test",
+   "intent_id": "P058",
+   "mode": "rrf",
+   "query": "深圳北站港澳青年创新创业中心办法对港澳青年团队中人数占比和占股比例有什么要求？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P058",
+   "split": "test",
+   "intent_id": "P058",
+   "mode": "dbsf",
+   "query": "深圳北站港澳青年创新创业中心办法对港澳青年团队中人数占比和占股比例有什么要求？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P059",
+   "split": "test",
+   "intent_id": "P059",
+   "mode": "dense",
+   "query": "佛山南海创业带动就业扶持办法中，哪些登记注册年限内的主体属于初创企业？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P059",
+   "split": "test",
+   "intent_id": "P059",
+   "mode": "rrf",
+   "query": "佛山南海创业带动就业扶持办法中，哪些登记注册年限内的主体属于初创企业？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P059",
+   "split": "test",
+   "intent_id": "P059",
+   "mode": "dbsf",
+   "query": "佛山南海创业带动就业扶持办法中，哪些登记注册年限内的主体属于初创企业？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P060",
+   "split": "test",
+   "intent_id": "P060",
+   "mode": "dense",
+   "query": "广州新就业无房职工公租房合同满五年以后可以继续续租吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P060",
+   "split": "test",
+   "intent_id": "P060",
+   "mode": "rrf",
+   "query": "广州新就业无房职工公租房合同满五年以后可以继续续租吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P060",
+   "split": "test",
+   "intent_id": "P060",
+   "mode": "dbsf",
+   "query": "广州新就业无房职工公租房合同满五年以后可以继续续租吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P061",
+   "split": "test",
+   "intent_id": "P061",
+   "mode": "dense",
+   "query": "龙华英才港第一次入驻多久？签约办手续后一直不实际入驻有什么后果？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P061",
+   "split": "test",
+   "intent_id": "P061",
+   "mode": "rrf",
+   "query": "龙华英才港第一次入驻多久？签约办手续后一直不实际入驻有什么后果？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P061",
+   "split": "test",
+   "intent_id": "P061",
+   "mode": "dbsf",
+   "query": "龙华英才港第一次入驻多久？签约办手续后一直不实际入驻有什么后果？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P062",
+   "split": "dev",
+   "intent_id": "P062",
+   "mode": "dense",
+   "query": "南海鼓励职业院校输送毕业年度学生到一线技能岗位就业，对院校一次性奖励标准是多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P062",
+   "split": "dev",
+   "intent_id": "P062",
+   "mode": "rrf",
+   "query": "南海鼓励职业院校输送毕业年度学生到一线技能岗位就业，对院校一次性奖励标准是多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P062",
+   "split": "dev",
+   "intent_id": "P062",
+   "mode": "dbsf",
+   "query": "南海鼓励职业院校输送毕业年度学生到一线技能岗位就业，对院校一次性奖励标准是多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P063",
+   "split": "test",
+   "intent_id": "P063",
+   "mode": "dense",
+   "query": "佛山2025创业贷款基金办法与上级新政策抵触时用哪一个，已经签的贷款合同又怎么处理？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P063",
+   "split": "test",
+   "intent_id": "P063",
+   "mode": "rrf",
+   "query": "佛山2025创业贷款基金办法与上级新政策抵触时用哪一个，已经签的贷款合同又怎么处理？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P063",
+   "split": "test",
+   "intent_id": "P063",
+   "mode": "dbsf",
+   "query": "佛山2025创业贷款基金办法与上级新政策抵触时用哪一个，已经签的贷款合同又怎么处理？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P064",
+   "split": "test",
+   "intent_id": "P064",
+   "mode": "dense",
+   "query": "广东2025—2027年大规模职业技能提升行动计划开展多少人次补贴性职业培训？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P064",
+   "split": "test",
+   "intent_id": "P064",
+   "mode": "rrf",
+   "query": "广东2025—2027年大规模职业技能提升行动计划开展多少人次补贴性职业培训？",
+   "hit_at_1": 0,
+   "hit_at_3": 0,
+   "mrr_at_3": 0.0,
+   "evidence_coverage_at_3": 0.0,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": null,
+   "covered_groups": []
+  },
+  {
+   "id": "P064",
+   "split": "test",
+   "intent_id": "P064",
+   "mode": "dbsf",
+   "query": "广东2025—2027年大规模职业技能提升行动计划开展多少人次补贴性职业培训？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.3333333333333333,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 3,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P065",
+   "split": "test",
+   "intent_id": "P065",
+   "mode": "dense",
+   "query": "参加珠澳直接采认技能证书试点，澳门劳工事务局受理后多少个工作日内办证？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P065",
+   "split": "test",
+   "intent_id": "P065",
+   "mode": "rrf",
+   "query": "参加珠澳直接采认技能证书试点，澳门劳工事务局受理后多少个工作日内办证？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P065",
+   "split": "test",
+   "intent_id": "P065",
+   "mode": "dbsf",
+   "query": "参加珠澳直接采认技能证书试点，澳门劳工事务局受理后多少个工作日内办证？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P066",
+   "split": "test",
+   "intent_id": "P066",
+   "mode": "dense",
+   "query": "龙华数字经济优秀青年人才资助中，应届毕业生的“毕业两年内”从什么日期开始计算？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P066",
+   "split": "test",
+   "intent_id": "P066",
+   "mode": "rrf",
+   "query": "龙华数字经济优秀青年人才资助中，应届毕业生的“毕业两年内”从什么日期开始计算？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P066",
+   "split": "test",
+   "intent_id": "P066",
+   "mode": "dbsf",
+   "query": "龙华数字经济优秀青年人才资助中，应届毕业生的“毕业两年内”从什么日期开始计算？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P067",
+   "split": "test",
+   "intent_id": "P067",
+   "mode": "dense",
+   "query": "珠海产教评技能生态链学徒制培训补贴，是学生本人领5000元还是企业申领？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P067",
+   "split": "test",
+   "intent_id": "P067",
+   "mode": "rrf",
+   "query": "珠海产教评技能生态链学徒制培训补贴，是学生本人领5000元还是企业申领？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P067",
+   "split": "test",
+   "intent_id": "P067",
+   "mode": "dbsf",
+   "query": "珠海产教评技能生态链学徒制培训补贴，是学生本人领5000元还是企业申领？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P068",
+   "split": "test",
+   "intent_id": "P068",
+   "mode": "dense",
+   "query": "佛山市技能大师工作室建设补助由谁领取，一次性最高多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P068",
+   "split": "test",
+   "intent_id": "P068",
+   "mode": "rrf",
+   "query": "佛山市技能大师工作室建设补助由谁领取，一次性最高多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P068",
+   "split": "test",
+   "intent_id": "P068",
+   "mode": "dbsf",
+   "query": "佛山市技能大师工作室建设补助由谁领取，一次性最高多少？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P069",
+   "split": "dev",
+   "intent_id": "P069",
+   "mode": "dense",
+   "query": "网络招聘服务管理规定对招聘信息中的民族、种族、性别和宗教歧视有什么要求？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P069",
+   "split": "dev",
+   "intent_id": "P069",
+   "mode": "rrf",
+   "query": "网络招聘服务管理规定对招聘信息中的民族、种族、性别和宗教歧视有什么要求？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P069",
+   "split": "dev",
+   "intent_id": "P069",
+   "mode": "dbsf",
+   "query": "网络招聘服务管理规定对招聘信息中的民族、种族、性别和宗教歧视有什么要求？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P070",
+   "split": "test",
+   "intent_id": "P070",
+   "mode": "dense",
+   "query": "职业学校安排我岗位实习，学校和企业能收实习押金、扣身份证吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P070",
+   "split": "test",
+   "intent_id": "P070",
+   "mode": "rrf",
+   "query": "职业学校安排我岗位实习，学校和企业能收实习押金、扣身份证吗？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P070",
+   "split": "test",
+   "intent_id": "P070",
+   "mode": "dbsf",
+   "query": "职业学校安排我岗位实习，学校和企业能收实习押金、扣身份证吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P071",
+   "split": "test",
+   "intent_id": "P071",
+   "mode": "dense",
+   "query": "我在广州想用手机申请就业困难人员认定，应该进哪个小程序和栏目？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P071",
+   "split": "test",
+   "intent_id": "P071",
+   "mode": "rrf",
+   "query": "我在广州想用手机申请就业困难人员认定，应该进哪个小程序和栏目？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P071",
+   "split": "test",
+   "intent_id": "P071",
+   "mode": "dbsf",
+   "query": "我在广州想用手机申请就业困难人员认定，应该进哪个小程序和栏目？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P072",
+   "split": "test",
+   "intent_id": "P072",
+   "mode": "dense",
+   "query": "广州符合条件的市民到哪里在线申领职业技能提升补贴？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P072",
+   "split": "test",
+   "intent_id": "P072",
+   "mode": "rrf",
+   "query": "广州符合条件的市民到哪里在线申领职业技能提升补贴？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P072",
+   "split": "test",
+   "intent_id": "P072",
+   "mode": "dbsf",
+   "query": "广州符合条件的市民到哪里在线申领职业技能提升补贴？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P073",
+   "split": "test",
+   "intent_id": "P073",
+   "mode": "dense",
+   "query": "在海珠申请个人职业技能提升补贴，必须在证书核发后多久提出？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P073",
+   "split": "test",
+   "intent_id": "P073",
+   "mode": "rrf",
+   "query": "在海珠申请个人职业技能提升补贴，必须在证书核发后多久提出？",
+   "hit_at_1": 0,
+   "hit_at_3": 0,
+   "mrr_at_3": 0.0,
+   "evidence_coverage_at_3": 0.0,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 0,
+   "first_evidence_rank": null,
+   "covered_groups": []
+  },
+  {
+   "id": "P073",
+   "split": "test",
+   "intent_id": "P073",
+   "mode": "dbsf",
+   "query": "在海珠申请个人职业技能提升补贴，必须在证书核发后多久提出？",
+   "hit_at_1": 0,
+   "hit_at_3": 0,
+   "mrr_at_3": 0.0,
+   "evidence_coverage_at_3": 0.0,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 0,
+   "first_evidence_rank": null,
+   "covered_groups": []
+  },
+  {
+   "id": "P074",
+   "split": "dev",
+   "intent_id": "P074",
+   "mode": "dense",
+   "query": "广州用人单位做就业见习，见习进行多久后可以开始在云平台申请补贴？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P074",
+   "split": "dev",
+   "intent_id": "P074",
+   "mode": "rrf",
+   "query": "广州用人单位做就业见习，见习进行多久后可以开始在云平台申请补贴？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P074",
+   "split": "dev",
+   "intent_id": "P074",
+   "mode": "dbsf",
+   "query": "广州用人单位做就业见习，见习进行多久后可以开始在云平台申请补贴？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P075",
+   "split": "test",
+   "intent_id": "P075",
+   "mode": "dense",
+   "query": "广东创业担保贷款的个人类与小微企业类，我作为同一借款人可以同时申请两类吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P075",
+   "split": "test",
+   "intent_id": "P075",
+   "mode": "rrf",
+   "query": "广东创业担保贷款的个人类与小微企业类，我作为同一借款人可以同时申请两类吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P075",
+   "split": "test",
+   "intent_id": "P075",
+   "mode": "dbsf",
+   "query": "广东创业担保贷款的个人类与小微企业类，我作为同一借款人可以同时申请两类吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P076",
+   "split": "test",
+   "intent_id": "P076",
+   "mode": "dense",
+   "query": "惠州公开的登记失业人员就业帮扶“一件事”集成哪9项服务？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P076",
+   "split": "test",
+   "intent_id": "P076",
+   "mode": "rrf",
+   "query": "惠州公开的登记失业人员就业帮扶“一件事”集成哪9项服务？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P076",
+   "split": "test",
+   "intent_id": "P076",
+   "mode": "dbsf",
+   "query": "惠州公开的登记失业人员就业帮扶“一件事”集成哪9项服务？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P077",
+   "split": "test",
+   "intent_id": "P077",
+   "mode": "dense",
+   "query": "中山高校毕业生可以自己保管档案、自己拿档案去转递吗？哪里能查转递情况？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P077",
+   "split": "test",
+   "intent_id": "P077",
+   "mode": "rrf",
+   "query": "中山高校毕业生可以自己保管档案、自己拿档案去转递吗？哪里能查转递情况？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P077",
+   "split": "test",
+   "intent_id": "P077",
+   "mode": "dbsf",
+   "query": "中山高校毕业生可以自己保管档案、自己拿档案去转递吗？哪里能查转递情况？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P078",
+   "split": "dev",
+   "intent_id": "P078",
+   "mode": "dense",
+   "query": "在澳门领失业者培训津贴，一个月出席率不到百分之八十，当月还有津贴吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P078",
+   "split": "dev",
+   "intent_id": "P078",
+   "mode": "rrf",
+   "query": "在澳门领失业者培训津贴，一个月出席率不到百分之八十，当月还有津贴吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P078",
+   "split": "dev",
+   "intent_id": "P078",
+   "mode": "dbsf",
+   "query": "在澳门领失业者培训津贴，一个月出席率不到百分之八十，当月还有津贴吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P079",
+   "split": "test",
+   "intent_id": "P079",
+   "mode": "dense",
+   "query": "澳门雇主使失业者就业津贴，每聘一人总额多少，分几个月支付？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P079",
+   "split": "test",
+   "intent_id": "P079",
+   "mode": "rrf",
+   "query": "澳门雇主使失业者就业津贴，每聘一人总额多少，分几个月支付？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P079",
+   "split": "test",
+   "intent_id": "P079",
+   "mode": "dbsf",
+   "query": "澳门雇主使失业者就业津贴，每聘一人总额多少，分几个月支付？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P080",
+   "split": "test",
+   "intent_id": "P080",
+   "mode": "dense",
+   "query": "香港展翅青年就业计划2026/27年度招生的申请表，适用于哪段报名日期？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P080",
+   "split": "test",
+   "intent_id": "P080",
+   "mode": "rrf",
+   "query": "香港展翅青年就业计划2026/27年度招生的申请表，适用于哪段报名日期？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "P080",
+   "split": "test",
+   "intent_id": "P080",
+   "mode": "dbsf",
+   "query": "香港展翅青年就业计划2026/27年度招生的申请表，适用于哪段报名日期？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "X001",
+   "split": "diagnostic",
+   "intent_id": "X001",
+   "mode": "dense",
+   "query": "广州2027届在穗院校一次性求职补贴金额是多少，申请窗口什么时候截止？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "X001",
+   "split": "diagnostic",
+   "intent_id": "X001",
+   "mode": "rrf",
+   "query": "广州2027届在穗院校一次性求职补贴金额是多少，申请窗口什么时候截止？",
+   "hit_at_1": 0,
+   "hit_at_3": 0,
+   "mrr_at_3": 0.0,
+   "evidence_coverage_at_3": 0.0,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": null,
+   "covered_groups": []
+  },
+  {
+   "id": "X001",
+   "split": "diagnostic",
+   "intent_id": "X001",
+   "mode": "dbsf",
+   "query": "广州2027届在穗院校一次性求职补贴金额是多少，申请窗口什么时候截止？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.3333333333333333,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 3,
+   "covered_groups": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "X002",
+   "split": "diagnostic",
+   "intent_id": "X002",
+   "mode": "dense",
+   "query": "江门和佛山的灵活就业社保补贴都写300元，佛山实际缴费少时是否也固定领300元？",
+   "hit_at_1": 0,
+   "hit_at_3": 1,
+   "mrr_at_3": 0.5,
+   "evidence_coverage_at_3": 0.5,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 2,
+   "covered_groups": [
+    1
+   ]
+  },
+  {
+   "id": "X002",
+   "split": "diagnostic",
+   "intent_id": "X002",
+   "mode": "rrf",
+   "query": "江门和佛山的灵活就业社保补贴都写300元，佛山实际缴费少时是否也固定领300元？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 0.5,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    1
+   ]
+  },
+  {
+   "id": "X002",
+   "split": "diagnostic",
+   "intent_id": "X002",
+   "mode": "dbsf",
+   "query": "江门和佛山的灵活就业社保补贴都写300元，佛山实际缴费少时是否也固定领300元？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 0.5,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    1
+   ]
+  },
+  {
+   "id": "X003",
+   "split": "diagnostic",
+   "intent_id": "X003",
+   "mode": "dense",
+   "query": "惠州大学生孵化基地和中山市大学生孵化基地，基本孵化期限一样吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "X003",
+   "split": "diagnostic",
+   "intent_id": "X003",
+   "mode": "rrf",
+   "query": "惠州大学生孵化基地和中山市大学生孵化基地，基本孵化期限一样吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "X003",
+   "split": "diagnostic",
+   "intent_id": "X003",
+   "mode": "dbsf",
+   "query": "惠州大学生孵化基地和中山市大学生孵化基地，基本孵化期限一样吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 0.5,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "X004",
+   "split": "diagnostic",
+   "intent_id": "X004",
+   "mode": "dense",
+   "query": "澳门使失业者就业津贴发给谁、多少？香港展翅计划本年度报名什么时候结束？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 0.5,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "X004",
+   "split": "diagnostic",
+   "intent_id": "X004",
+   "mode": "rrf",
+   "query": "澳门使失业者就业津贴发给谁、多少？香港展翅计划本年度报名什么时候结束？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 0.5,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "X004",
+   "split": "diagnostic",
+   "intent_id": "X004",
+   "mode": "dbsf",
+   "query": "澳门使失业者就业津贴发给谁、多少？香港展翅计划本年度报名什么时候结束？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 0.5,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "X005",
+   "split": "diagnostic",
+   "intent_id": "X005",
+   "mode": "dense",
+   "query": "重点群体创业税收优惠国家基础标准2万元和广东2.4万元有冲突吗，应分别依据什么文件？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 0.5,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    1
+   ]
+  },
+  {
+   "id": "X005",
+   "split": "diagnostic",
+   "intent_id": "X005",
+   "mode": "rrf",
+   "query": "重点群体创业税收优惠国家基础标准2万元和广东2.4万元有冲突吗，应分别依据什么文件？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "X005",
+   "split": "diagnostic",
+   "intent_id": "X005",
+   "mode": "dbsf",
+   "query": "重点群体创业税收优惠国家基础标准2万元和广东2.4万元有冲突吗，应分别依据什么文件？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "X006",
+   "split": "diagnostic",
+   "intent_id": "X006",
+   "mode": "dense",
+   "query": "深圳职业技能培训补贴办法和港澳青年创业基地意见，是不是都延期到2029年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 0.5,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0
+   ]
+  },
+  {
+   "id": "X006",
+   "split": "diagnostic",
+   "intent_id": "X006",
+   "mode": "rrf",
+   "query": "深圳职业技能培训补贴办法和港澳青年创业基地意见，是不是都延期到2029年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "X006",
+   "split": "diagnostic",
+   "intent_id": "X006",
+   "mode": "dbsf",
+   "query": "深圳职业技能培训补贴办法和港澳青年创业基地意见，是不是都延期到2029年？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 0.5,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    1
+   ]
+  },
+  {
+   "id": "X007",
+   "split": "diagnostic",
+   "intent_id": "X007",
+   "mode": "dense",
+   "query": "我在广州读职业学校，学校说岗位实习要交押金，另外佛山就业见习补贴是给在校学生个人的吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 0.5,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    1
+   ]
+  },
+  {
+   "id": "X007",
+   "split": "diagnostic",
+   "intent_id": "X007",
+   "mode": "rrf",
+   "query": "我在广州读职业学校，学校说岗位实习要交押金，另外佛山就业见习补贴是给在校学生个人的吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "X007",
+   "split": "diagnostic",
+   "intent_id": "X007",
+   "mode": "dbsf",
+   "query": "我在广州读职业学校，学校说岗位实习要交押金，另外佛山就业见习补贴是给在校学生个人的吗？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 0.5,
+   "all_evidence_at_3": 0,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    1
+   ]
+  },
+  {
+   "id": "X008",
+   "split": "diagnostic",
+   "intent_id": "X008",
+   "mode": "dense",
+   "query": "从材料里能否直接给我查询补贴审批结果？惠州一件事和中山服务清单分别提示去哪儿查办理或档案进度？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "X008",
+   "split": "diagnostic",
+   "intent_id": "X008",
+   "mode": "rrf",
+   "query": "从材料里能否直接给我查询补贴审批结果？惠州一件事和中山服务清单分别提示去哪儿查办理或档案进度？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "X008",
+   "split": "diagnostic",
+   "intent_id": "X008",
+   "mode": "dbsf",
+   "query": "从材料里能否直接给我查询补贴审批结果？惠州一件事和中山服务清单分别提示去哪儿查办理或档案进度？",
+   "hit_at_1": 1,
+   "hit_at_3": 1,
+   "mrr_at_3": 1.0,
+   "evidence_coverage_at_3": 1.0,
+   "all_evidence_at_3": 1,
+   "document_hit_at_3": 1,
+   "first_evidence_rank": 1,
+   "covered_groups": [
+    0,
+    1
+   ]
+  }
+ ],
+ "prefetch": 9,
+ "top_k": 3
+}

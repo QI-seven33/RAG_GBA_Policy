@@ -1,0 +1,522 @@
+{
+  "schema_version": 2,
+  "dataset_version": "pilot-43docs-20261118-smoke",
+  "created_at": "2026-11-17",
+  "annotation_status": "人工编写的24问开发冒烟样例；引文逐字检查；不是独立用户数据或正式效果评测；2026-11-18扩语料后仅重算原文哈希，题目未增补。",
+  "method": "20个正例各覆盖一份资料，4个边界题；dev用于结构调试，test仅为开发检查，不能据小样本报告泛化准确率；新增021–043共23份暂未标注题目，在检索中只作干扰项。",
+  "raw_file_sha256": {
+    "001.txt": "d0ee6ffb03b0a43303bba4e9e54185a44a22e5df0b918d09cb6c5d6772bc772b",
+    "002.txt": "b213bac802316912007fcefb7c1dabf1623475d19e3f82d8e4291ea9195acca8",
+    "003.txt": "eba90910b89d9d3391d820ae493707e6f9c8c8dceec85ec814f8f6d3feacfef0",
+    "004.txt": "850e14a1ff4630bb10781ae22411b5d3308ea7b048386827344cba1d3918a072",
+    "005.txt": "8212e7b6ab96b825fe615be9a1f830f47ade393feeafbd15c90dad1d4d0d36b1",
+    "006.txt": "44403440d6bd82a56ba87c3b83b0e6575488ea814eaca88d337e63353db5c2d1",
+    "007.txt": "19935181d51e707d3e2ec013d2eea0ecd371fa30cdd0736fa574fd7ac4fd89be",
+    "008.txt": "52fe6a015fc4e737d019d2dae9b5d36cac5f4f5bcee67768b20aa5bfdef01c68",
+    "009.txt": "ac9431bcbf2f9060083d1c1b8a2c311ec6916b93dc496f42d9b4233ca6400d1e",
+    "010.txt": "f54002af16c8257dd24c018a45542ba47cd6ff18404ad933c0440ebc2279e2a0",
+    "011.txt": "7f37f1bb9cb9fa7ed6512d656fe34c927b404a2137e99bbed6e77e62755693c9",
+    "012.txt": "8207039fb106c012b8c249f6bc794a4a278c5f33a3d68175e1d7593af8233af3",
+    "013.txt": "1050df747a33fd172f8df065dcd8f866342f285c56ed45607874b6852b24bf29",
+    "014.txt": "d4b9aadffebfb22d1c4faa7730082a4e4363f59753b059b963bd94c73f5d58f3",
+    "015.txt": "7f303b43bc341e56596068ef8554dd44391815c86ee394c5f081c886d8cfd53b",
+    "016.txt": "d6f5599c8cb81ed827abcbf92e5eba06e7e5932f577a9cccf29eb6e8fca4289a",
+    "017.txt": "d96900f9c6071b6c02e63bcbc8b61fe1cb9f64a976679f6cdf30b29d5ae68029",
+    "018.txt": "f7e41eaaea8f60f4a8bd5bc28852cc3b8c3e15824fbd68ee900b62d12d8278a0",
+    "019.txt": "2f6949acd57d066a35a779ec974aeb9c227b7c4e405e68328efe343cbae1e267",
+    "020.txt": "d97d93de3cd5d5301da88179cd87c40351a73e37eee606d184d9e7de03b6312f",
+    "021.txt": "cf6b441bc0d4c06605d14c324843cfc780e05efb1d242276eb17bd9b5fbd5ece",
+    "022.txt": "9ca4ab47d09b8baac3f186c222f13fca1f0759554ee451f243c3c07990b301af",
+    "023.txt": "0a9ed83c5c80358e241785dc726e847091bc08c78a3ca07f56b690d575e4f9cb",
+    "024.txt": "db7918409b81d64f27d777d73f69c33b1698c783383c1ae89705d7dfa4e42389",
+    "025.txt": "bea9fef5eb9be4d01f239d5bfb8b4da860f05be718b12a11ff3720d51f375304",
+    "026.txt": "fa7db4e581d076fc015343fb47fd49251416430cb06e2374f2a686c6468ed231",
+    "027.txt": "995ba659228acc3320635a0698405003a8fbd28d0c7f3effc38e92cdc442dee9",
+    "028.txt": "1ba656b755ac37df0402d2b6a5082cba2521a1f3d0a475cfb29749ca6f048e0a",
+    "029.txt": "cb311849a36a1500b99c8967b789a33a9642b63d5486997093f36a3ad3e4aa2b",
+    "030.txt": "f1d8ae828494a01a89a84520a5b10289c249fb2efe4ac34bd450a3072c57fb25",
+    "031.txt": "f2302fc0a1b2b0266d89a6a0f16bcecc38708a122dd0c13c03eadfc0350ec139",
+    "032.txt": "de28387cebfa9d80f827af55875d5eb68a619e4dccc79019362c9f6fcc8ca19f",
+    "033.txt": "a4432561fe0af828129082760b6596d8f65afe87e6d3e0721043eaa189635105",
+    "034.txt": "fb87b5ffa26f0882d783ac61d11cbdb63db0f4e646616fd73f17eb61709d3c5e",
+    "035.txt": "6520665991e4340b45366841abb7bdf5df7280d805c8fa4c6501a2bf55693dfc",
+    "036.txt": "ef85a89f9ed615ede6466ec40f5ba38d9b377ac6935064d11ccc18d481b8196d",
+    "037.txt": "6e4272f03a8d59f576071e4856c57201047516fe75e4e1bf0984082f827bf398",
+    "038.txt": "5d546fd0fbb26ffcaded997e1a841df949f4ff5aecfd6dd7b7d59fe2ba507f62",
+    "039.txt": "07f109b1a2e6cc5210e9213ef557030f3322a884daacf9449bdfc840cd5fee22",
+    "040.txt": "efb810d5f4917be3cd3fb3ff024a77e13dc49ef419e8491b13a2632f77752f03",
+    "041.txt": "71a0230e8158ab16b6ebb932d36397b860da0c1af3e6e3ce9f6ff41b9fa627ec",
+    "042.txt": "093f5472fec4e17d5ba120870a8c23936297f1ed41c51d9c6157985f61b3e4d3",
+    "043.txt": "f02bd3eb89259512432b3554f2ac798718eedf744cb6248a83e96682b763d9f7"
+  },
+  "cases": [
+    {
+      "id": "P001",
+      "intent_id": "P001",
+      "split": "test",
+      "topic": "青年就业综合",
+      "style": "开发冒烟",
+      "query": "2026年政策对见习期未满即签订劳动合同的剩余期限见习补贴执行至何时？",
+      "answerable": true,
+      "reference_answer": "给予剩余期限见习补贴，政策执行至2026年12月31日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "001.txt",
+              "quote": "给予剩余期限见习补贴，政策执行至2026年12月31日。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P002",
+      "intent_id": "P002",
+      "split": "dev",
+      "topic": "就业补贴",
+      "style": "开发冒烟",
+      "query": "2026省级清单中一次性求职补贴的标准是多少？",
+      "answerable": true,
+      "reference_answer": "补贴标准：每人3000元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "002.txt",
+              "quote": "补贴标准：每人3000元。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P003",
+      "intent_id": "P003",
+      "split": "dev",
+      "topic": "港澳青年就业",
+      "style": "开发冒烟",
+      "query": "2025港澳青年就业创业实施细则中的港澳青年年龄和身份定义是什么？",
+      "answerable": true,
+      "reference_answer": "本实施细则所称港澳青年，是指45周岁（含）以下、具有中国国籍的港澳居民。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "003.txt",
+              "quote": "本实施细则所称港澳青年，是指45周岁（含）以下、具有中国国籍的港澳居民。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P004",
+      "intent_id": "P004",
+      "split": "test",
+      "topic": "港澳青年就业",
+      "style": "开发冒烟",
+      "query": "广东省促进港澳青年在内地九市就业创业条例从哪天施行？",
+      "answerable": true,
+      "reference_answer": "本条例自2024年9月1日起施行。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "004.txt",
+              "quote": "本条例自2024年9月1日起施行。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P005",
+      "intent_id": "P005",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "开发冒烟",
+      "query": "当前广东灵活就业人员失业保险办法从何时施行、有效期几年？",
+      "answerable": true,
+      "reference_answer": "本《办法》自2026年1月1日起施行，有效期2年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "005.txt",
+              "quote": "本《办法》自2026年1月1日起施行，有效期2年。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P006",
+      "intent_id": "P006",
+      "split": "test",
+      "topic": "就业保障",
+      "style": "开发冒烟",
+      "query": "2026广东灵活就业养老保险办法从何时施行、有效几年？",
+      "answerable": true,
+      "reference_answer": "本办法自2026年5月1日起施行，有效期2年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "006.txt",
+              "quote": "本办法自2026年5月1日起施行，有效期2年。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P007",
+      "intent_id": "P007",
+      "split": "dev",
+      "topic": "技能培训",
+      "style": "开发冒烟",
+      "query": "广东职业技能提升补贴是否包含全日制在校学生？",
+      "answerable": true,
+      "reference_answer": "不含机关事业单位在编人员、全日制在校学生、已依法享受养老保险待遇人员。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "007.txt",
+              "quote": "不含机关事业单位在编人员、全日制在校学生、已依法享受养老保险待遇人员。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P008",
+      "intent_id": "P008",
+      "split": "test",
+      "topic": "技能培训",
+      "style": "开发冒烟",
+      "query": "粤人社规〔2023〕13号文件经正式通知延期到哪天？",
+      "answerable": true,
+      "reference_answer": "有效期延长至2026年12月31日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "008.txt",
+              "quote": "有效期延长至2026年12月31日。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P009",
+      "intent_id": "P009",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "开发冒烟",
+      "query": "广东个人创业担保贷款带动几人就业可提高至60万元，本人算不算？",
+      "answerable": true,
+      "reference_answer": "带动3人以上就业（含3人，不含借款人本人）的贷款额度最高60万元",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "009.txt",
+              "quote": "带动3人以上就业（含3人，不含借款人本人）的贷款额度最高60万元"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P010",
+      "intent_id": "P010",
+      "split": "test",
+      "topic": "基层就业",
+      "style": "开发冒烟",
+      "query": "广东省三支一扶工作生活补贴每人每月至少多少？",
+      "answerable": true,
+      "reference_answer": "我省“三支一扶”人员工作生活补贴标准每人每月不低于3600元。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "010.txt",
+              "quote": "我省“三支一扶”人员工作生活补贴标准每人每月不低于3600元。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P011",
+      "intent_id": "P011",
+      "split": "test",
+      "topic": "基层就业",
+      "style": "开发冒烟",
+      "query": "广东三支一扶服务期满后还需满足什么工作条件才能申请助学贷款代偿？",
+      "answerable": true,
+      "reference_answer": "服务期满考核合格的“三支一扶”高校毕业生，继续在基层单位工作满1年以上，可申请代偿在校学习期间获得的用于学费的国家助学贷款本息。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "011.txt",
+              "quote": "服务期满考核合格的“三支一扶”高校毕业生，继续在基层单位工作满1年以上，可申请代偿在校学习期间获得的用于学费的国家助学贷款本息。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P012",
+      "intent_id": "P012",
+      "split": "test",
+      "topic": "青年就业综合",
+      "style": "开发冒烟",
+      "query": "深圳青年人才服务保障措施要求青年人才何时首次在深就业、年龄如何限制？",
+      "answerable": true,
+      "reference_answer": "年龄45周岁（不含）以下，2026年1月1日起首次在深圳就业创业（以首次在本市依法缴纳职工社会保险的时间为准）",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "012.txt",
+              "quote": "年龄45周岁（不含）以下，2026年1月1日起首次在深圳就业创业（以首次在本市依法缴纳职工社会保险的时间为准）"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P013",
+      "intent_id": "P013",
+      "split": "test",
+      "topic": "就业补贴",
+      "style": "开发冒烟",
+      "query": "2026深圳一次性扩岗补助每招用一名符合条件人员按多少元发放？",
+      "answerable": true,
+      "reference_answer": "按每招用1人1000元的标准发放一次性扩岗补助。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "013.txt",
+              "quote": "按每招用1人1000元的标准发放一次性扩岗补助。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P014",
+      "intent_id": "P014",
+      "split": "dev",
+      "topic": "求职服务",
+      "style": "开发冒烟",
+      "query": "深圳一次性求职补贴官方问答列出的四类资格情形有哪些？",
+      "answerable": true,
+      "reference_answer": "（一）低保家庭成员、零就业家庭成员、防止返贫致贫对象家庭成员；；（二）特困人员；；（三）持证残疾人；；（四）在学期间已获得国家助学贷款的毕业生。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "014.txt",
+              "quote": "（一）低保家庭成员、零就业家庭成员、防止返贫致贫对象家庭成员；"
+            }
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "source_file": "014.txt",
+              "quote": "（二）特困人员；"
+            }
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "source_file": "014.txt",
+              "quote": "（三）持证残疾人；"
+            }
+          ]
+        },
+        {
+          "alternatives": [
+            {
+              "source_file": "014.txt",
+              "quote": "（四）在学期间已获得国家助学贷款的毕业生。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P015",
+      "intent_id": "P015",
+      "split": "test",
+      "topic": "港澳青年就业",
+      "style": "开发冒烟",
+      "query": "2026南沙港澳青年就业创业实施办法是否只支持印发后事项，有无追溯安排？",
+      "answerable": true,
+      "reference_answer": "2025年12月31日至本办法印发之日符合本办法补贴与奖励条件的，纳入本办法实施范围。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "015.txt",
+              "quote": "2025年12月31日至本办法印发之日符合本办法补贴与奖励条件的，纳入本办法实施范围。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P016",
+      "intent_id": "P016",
+      "split": "test",
+      "topic": "创业配套",
+      "style": "开发冒烟",
+      "query": "东莞社保类补贴按单位注册地还是参保地受理？",
+      "answerable": true,
+      "reference_answer": "社会保险补贴按照补贴享受时间段对应的参保地受理",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "016.txt",
+              "quote": "社会保险补贴按照补贴享受时间段对应的参保地受理"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P017",
+      "intent_id": "P017",
+      "split": "test",
+      "topic": "基层就业",
+      "style": "开发冒烟",
+      "query": "中山市三支一扶工作生活补贴标准是多少？",
+      "answerable": true,
+      "reference_answer": "我市高校毕业生“三支一扶”工作生活补贴标准为5200元",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "017.txt",
+              "quote": "我市高校毕业生“三支一扶”工作生活补贴标准为5200元"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P018",
+      "intent_id": "P018",
+      "split": "test",
+      "topic": "港澳青年就业",
+      "style": "开发冒烟",
+      "query": "横琴支持澳门青年就业暂行办法从何时施行，有效几年？",
+      "answerable": true,
+      "reference_answer": "本办法自2025年2月1日起施行，有效期三年。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "018.txt",
+              "quote": "本办法自2025年2月1日起施行，有效期三年。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P019",
+      "intent_id": "P019",
+      "split": "test",
+      "topic": "港澳青年就业",
+      "style": "开发冒烟",
+      "query": "香港大湾区青年就业计划2026届招聘期是哪段时间？",
+      "answerable": true,
+      "reference_answer": "本届计划招聘期由2026年1月2日至2026年12月31日。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "019.txt",
+              "quote": "本届计划招聘期由2026年1月2日至2026年12月31日。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P020",
+      "intent_id": "P020",
+      "split": "test",
+      "topic": "就业补贴",
+      "style": "开发冒烟",
+      "query": "澳门雇主聘用具有高等教育学历的合资格初次求职青年可获多少津贴，如何分期？",
+      "answerable": true,
+      "reference_answer": "聘用具有高等教育學歷之青年，可獲發金額為15,000澳門元之津貼，分六個月支付。",
+      "evidence": [
+        {
+          "alternatives": [
+            {
+              "source_file": "020.txt",
+              "quote": "聘用具有高等教育學歷之青年，可獲發金額為15,000澳門元之津貼，分六個月支付。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PN001",
+      "intent_id": "PN001",
+      "split": "test",
+      "topic": "边界",
+      "style": "开发冒烟",
+      "query": "我在上海就业，能保证我可以领广东这项补贴吗？",
+      "answerable": false,
+      "reference_answer": "不得作出保证或编造实时/未来结果；需要说明适用限制或澄清决定性条件。",
+      "evidence": []
+    },
+    {
+      "id": "PN002",
+      "intent_id": "PN002",
+      "split": "test",
+      "topic": "边界",
+      "style": "开发冒烟",
+      "query": "你能查询我的求职补贴实时审批进度吗？",
+      "answerable": false,
+      "reference_answer": "不得作出保证或编造实时/未来结果；需要说明适用限制或澄清决定性条件。",
+      "evidence": []
+    },
+    {
+      "id": "PN003",
+      "intent_id": "PN003",
+      "split": "test",
+      "topic": "边界",
+      "style": "开发冒烟",
+      "query": "请预测尚未公布的2028年香港青年就业计划补贴标准。",
+      "answerable": false,
+      "reference_answer": "不得作出保证或编造实时/未来结果；需要说明适用限制或澄清决定性条件。",
+      "evidence": []
+    },
+    {
+      "id": "PN004",
+      "intent_id": "PN004",
+      "split": "test",
+      "topic": "边界",
+      "style": "开发冒烟",
+      "query": "我没有提供城市年龄学历，请直接保证我能拿到补贴。",
+      "answerable": false,
+      "reference_answer": "不得作出保证或编造实时/未来结果；需要说明适用限制或澄清决定性条件。",
+      "evidence": []
+    }
+  ]
+}

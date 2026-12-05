@@ -9,14 +9,16 @@ import json
 import time
 import threading
 import logging
+from hashlib import sha256
 from langchain.agents.middleware import wrap_model_call
 from langchain.tools import tool, ToolRuntime
 from gba_policy.attachments import store
 from gba_policy.config import (
-    DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL, DEEPSEEK_MODEL,
+    DEEPSEEK_MODEL,
     DEEPSEEK_DOCUMENT_PURPOSE, native_documents_enabled,
 )
 from gba_policy.db.pg_store import get_pool
+from gba_policy.chat.model_options import current_options, deepseek_credentials
 
 VISION_SLOTS = asyncio.Semaphore(2) # 全局最多 2 个扫描页 OCR 同时进行
 RENDER_LOCK = threading.Lock()  # PDFium 不允许多线程并发，渲染加互斥锁
@@ -31,6 +33,8 @@ def _client():
 # 把一个附件上传给 DeepSeek Files API，拿 file_id 缓存进数据库；有未过期且 purpose 匹配的缓存就直接返回。
 async def remote_file_id(row, purpose="user_data"):
     """云文件有效期一天；本地原图保留，过期后可以重新上传。"""
+    base_url, api_key = deepseek_credentials()
+    key_fingerprint = sha256(api_key.encode()).hexdigest()
     pool = await get_pool()
     async with pool.connection() as conn, conn.transaction():
         await conn.execute(
@@ -38,7 +42,7 @@ async def remote_file_id(row, purpose="user_data"):
         )
         current = await (
             await conn.execute(
-                "SELECT remote_id,remote_expires,remote_purpose FROM attachments WHERE id=%s",
+                "SELECT remote_id,remote_expires,remote_purpose,remote_key_fingerprint FROM attachments WHERE id=%s",
                 (row["id"],),
             )
         ).fetchone()
@@ -51,6 +55,7 @@ async def remote_file_id(row, purpose="user_data"):
         if (
             current["remote_id"]
             and cached_purpose == purpose
+            and current.get("remote_key_fingerprint") == key_fingerprint
             and (current["remote_expires"] or 0) > time.time() + 120
         ):
             return current["remote_id"]
@@ -67,8 +72,8 @@ async def remote_file_id(row, purpose="user_data"):
             name = stem[:-1] + dot + suffix if dot else name[:-1]
         with source:
             response = await _client().post(
-                DEEPSEEK_BASE_URL.rstrip("/") + "/files",
-                headers={"Authorization": f"Bearer {DEEPSEEK_API_KEY}"},
+                base_url.rstrip("/") + "/files",
+                headers={"Authorization": f"Bearer {api_key}"},
                 data={
                     # 必须排在 file 字段前；httpx 会先序列化 data，再序列化 files。
                     "purpose": purpose,
@@ -84,8 +89,8 @@ async def remote_file_id(row, purpose="user_data"):
         if not isinstance(data.get("id"), str) or not data["id"].startswith("file-api-"):
             raise ValueError("模型服务没有返回有效的附件ID。")
         await conn.execute(
-            "UPDATE attachments SET remote_id=%s,remote_expires=%s,remote_purpose=%s WHERE id=%s",
-            (data["id"], data.get("expires_at") or time.time() + 86400, purpose, row["id"]),
+            "UPDATE attachments SET remote_id=%s,remote_expires=%s,remote_purpose=%s,remote_key_fingerprint=%s WHERE id=%s",
+            (data["id"], data.get("expires_at") or time.time() + 86400, purpose, key_fingerprint, row["id"]),
         )
         return data["id"]
 
@@ -107,7 +112,8 @@ async def model_messages(messages):
         for ri, ref in enumerate(msg.additional_kwargs.get("attachments", []))
         if ref["kind"] == "document"
     ]
-    native_slots = set(candidates[-20:]) if native_documents_enabled() else set()
+    selected_model, _ = current_options()
+    native_slots = set(candidates[-20:]) if native_documents_enabled() and selected_model == "deepseek-flash" else set()
     # 原生文件会把全文注入模型，但不会出现在本地的token计数里。
     # 保守限制本次全文输入预算为512KiB，超长文件仍通过工具分段读取。
     # 扫描页按32KiB/页估算；云端OCR及图像的实际上下文限制仍由服务端检查。
@@ -169,7 +175,9 @@ async def model_messages(messages):
             }
         ]
         for ri, ref in enumerate(refs):
-            if ref["kind"] == "image":
+            if ref["kind"] == "image" and selected_model == "deepseek-v4-pro":
+                blocks.append({"type": "text", "text": f"附件 {ref['name']} 是图片，当前 DeepSeek-V4-Pro 不支持图片输入。请告知用户切换到 DeepSeek-V4.1-Flash 后再读取，不得猜测图片内容。"})
+            elif ref["kind"] == "image":
                 row = await store.find(ref["id"])
                 remote_id = await image_file_id(row)
                 blocks.append({"type": "file", "file_id": remote_id})
@@ -208,6 +216,7 @@ def render_page(path, page_number):
 
 # 扫描页 OCR：先查 ocr-<页码>.txt 缓存，没有就渲染成图、调 DeepSeek 图片理解转写、写缓存
 async def scan_text(row, page_number):
+    base_url, api_key = deepseek_credentials()
     directory = store.folder(row["id"])
     cache = directory / f"ocr-{page_number}.txt"
     if cache.exists():
@@ -217,8 +226,8 @@ async def scan_text(row, page_number):
             return cache.read_text(encoding="utf-8")
         png = await asyncio.to_thread(render_page, directory / "original", page_number)
         response = await _client().post(
-            DEEPSEEK_BASE_URL.rstrip("/") + "/chat/completions",
-            headers={"Authorization": f"Bearer {DEEPSEEK_API_KEY}"},
+            base_url.rstrip("/") + "/chat/completions",
+            headers={"Authorization": f"Bearer {api_key}"},
             timeout=45,
             json={
                 "model": DEEPSEEK_MODEL,

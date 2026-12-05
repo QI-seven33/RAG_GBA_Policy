@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import type { ChatSource, EvidenceStatus } from '../lib/chat'
+import { useUi } from '../lib/uiLanguage'
 
 const PREVIEW = 3
 
@@ -29,6 +30,7 @@ export function SourceList({
   sources: ChatSource[]
   evidence: EvidenceStatus | null
 }) {
+  const { tr } = useUi()
   const [expanded, setExpanded] = useState(false)
   const listId = useId()
 
@@ -36,7 +38,7 @@ export function SourceList({
 
   if (!groups.length) {
     return evidence === 'empty' ? (
-      <p className="refs-empty">这一轮没有检索到参考来源，请结合原始资料核对回答。</p>
+      <p className="refs-empty">{tr('这一轮没有检索到参考来源，请结合原始资料核对回答。', '這一輪沒有檢索到參考來源，請查閱原始資料核對回答。', 'No sources were retrieved for this answer.')}</p>
     ) : null
   }
 
@@ -46,14 +48,14 @@ export function SourceList({
   return (
     <div className="refs">
       {/* 原“政策依据”专用于政策检索；改成中性文案，也适合天气等联网查询。 */}
-      <p className="refs-label">参考来源</p>
+      <p className="refs-label">{tr('参考来源', '參考來源', 'Sources')}</p>
 
       <ol className="refs-list" id={listId}>
         {visible.map(group => (
           <li className="ref" key={group.key} data-link={Boolean(group.href)}>
-            {/* 有地址才给链接图标；没有地址的来源留一个同宽的位，标题仍然对齐 */}
+            {/* 有地址才给图标；没有地址的来源留一个同宽的位，标题仍然对齐 */}
             <span className="ref-icon" aria-hidden="true">
-              {group.href && <IconLink />}
+              {group.href && <SiteIcon href={group.href} />}
             </span>
             <div className="ref-body">
               {group.href ? (
@@ -85,7 +87,7 @@ export function SourceList({
           aria-controls={listId}
           onClick={() => setExpanded(value => !value)}
         >
-          {expanded ? '收起文件' : `还有 ${rest} 份文件`}
+          {expanded ? tr('收起文件', '收起文件', 'Show fewer sources') : tr(`还有 ${rest} 份文件`, `還有 ${rest} 份文件`, `Show ${rest} more`) }
           <IconChevron />
         </button>
       )}
@@ -147,6 +149,32 @@ const ICON = {
   strokeLinecap: 'round',
   strokeLinejoin: 'round',
 } as const
+
+/**
+ * 网站图标。优先取该站自己的 /favicon.ico（官网站点基本都有），
+ * 拿不到再退到公共图标服务，最后退回通用链接图标——
+ * 任何一个环节失败都不能把一行来源变成破图。
+ */
+function SiteIcon({ href }: { href: string }) {
+  const [stage, setStage] = useState(0)
+  const host = (() => {
+    try { return new URL(href).host } catch { return '' }
+  })()
+  if (!host || stage > 1) return <IconLink />
+  const src = stage === 0 ? `${new URL(href).origin}/favicon.ico` : `https://favicon.im/${host}?larger=true`
+  return (
+    <img
+      className="ref-favicon"
+      src={src}
+      alt=""
+      width={16}
+      height={16}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      onError={() => setStage(value => value + 1)}
+    />
+  )
+}
 
 function IconLink() {
   return (

@@ -1,0 +1,7 @@
+{
+  "deleted_own_temporary_collection": "gba_policies_eval80_20261118_175025",
+  "existed_before_cleanup": true,
+  "production_collection": "gba_policies",
+  "production_points_after_cleanup": 884,
+  "production_collection_deleted_or_rebuilt": false
+}

@@ -8,13 +8,13 @@
 import { useSyncExternalStore } from 'react'
 
 export type Route = {
-  path: '/' | '/chat' | '/policies' | '/me'
+  path: '/' | '/chat' | '/policies' | '/me' | '/login' | '/settings'
   query: URLSearchParams
   /** 原始 hash，用于缓存快照 */
   hash: string
 }
 
-const PATHS = new Set(['/', '/chat', '/policies', '/me'])
+const PATHS = new Set(['/', '/chat', '/policies', '/me', '/login', '/settings'])
 const listeners = new Set<() => void>()
 let cache: Route | null = null
 

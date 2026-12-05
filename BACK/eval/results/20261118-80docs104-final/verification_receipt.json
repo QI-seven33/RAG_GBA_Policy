@@ -1,0 +1,15 @@
+{
+  "documents": 80,
+  "chunks": 884,
+  "original_raw_and_metadata_unchanged": 43,
+  "production_source_files_changed": [
+    "src\\gba_policy\\scripts\\ingest.py",
+    "src\\gba_policy\\services\\rag.py"
+  ],
+  "retained_source_comments_and_docstrings_unchanged": true,
+  "policy_rules_unchanged": true,
+  "index_matches_current_raw_and_metadata": true,
+  "final_manifest_hashes_match": true,
+  "unit_tests": "148 passed, 3 skipped",
+  "file_check": "80 documents, 104 cases"
+}

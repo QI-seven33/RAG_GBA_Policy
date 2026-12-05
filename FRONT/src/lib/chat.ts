@@ -6,6 +6,7 @@
  *
  * 协议约定（见 BACK/src/gba_policy/api/chat.py）：
  *   event: message      data: {"type":"text","content":"..."}
+ *   event: reasoning    data: {"type":"reasoning","content":"..."}  思考模式下的思考过程，不能当正文
  *   event: tool_call    data: {"type":"tool_call","name":"search_policy","status":"running"}
  *   event: tool_result  data: {"type":"tool_result","name":"search_policy","status":"done","sources":[...],"evidence_status":"found"}
  *   event: error        data: 纯文本错误说明
@@ -14,12 +15,7 @@
 
 import type { Attachment } from './attachments'
 
-const RAW_BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? 'http://127.0.0.1:8000'
-
-export const API_BASE = RAW_BASE.replace(/\/+$/, '')
-
-/** 首页只提供一个问答工作区，与后端 workspaces 表里的默认记录一致。 */
-export const WORKSPACE_ID = 'default_chat'
+import { apiFetch } from './http'
 
 /** 政策来源。字段来自后端 PolicySource，缺省字段会直接省略。 */
 export type ChatSource = {
@@ -48,16 +44,47 @@ export type RuntimeStep = {
   detail?: string
 }
 
+export type ModelSettings = {
+  model: 'deepseek-flash' | 'deepseek-v4-pro'
+  thinking: 'off' | 'low' | 'high' | 'max'
+}
+
+export type ContextUsage = {
+  inputTokens: number
+  outputTokens: number
+  usedTokens: number
+  limitTokens: number
+  model: ModelSettings['model']
+  source: 'api'
+}
+
+export type ReasoningStep = {
+  id: string
+  afterTools: number
+  text: string
+  status: 'running' | 'done' | 'stopped' | 'error'
+  truncated?: boolean
+}
+
 export type ChatRuntime = {
   status: 'running' | 'done' | 'stopped' | 'error'
   phase: 'thinking' | 'searching' | 'answering' | 'done' | 'stopped' | 'error'
   startedAt: number | null
   elapsedMs: number | null
+  /** 最后一段回答在整轮文本中的起点，按 Unicode 码点计数。 */
+  answerStart?: number
+  model?: ModelSettings['model']
+  thinking?: ModelSettings['thinking']
+  /** 思考过程。只用于展示，不是回答内容；历史里落盘时会截断。 */
+  reasoning?: string
+  reasoningSteps?: ReasoningStep[]
+  contextUsage?: ContextUsage
   steps: RuntimeStep[]
 }
 
 export type ChatEvent =
   | { type: 'text'; content: string }
+  | { type: 'reasoning'; content: string; id?: string; afterTools?: number }
   | { type: 'tool_call'; name: string }
   | { type: 'tool_result'; name: string; sources: ChatSource[]; evidence: EvidenceStatus }
   | { type: 'runtime'; runtime: ChatRuntime }
@@ -68,6 +95,7 @@ export type ChatStreamOptions = {
   query: string
   attachments?: Attachment[]
   draftId?: string
+  settings?: ModelSettings
   signal?: AbortSignal
   onEvent: (event: ChatEvent) => void
   /** 编辑重发 / 重新生成时，后端要求把新分支的版本元数据带回来，否则新消息会另起一组。 */
@@ -113,18 +141,20 @@ export async function streamChat({
   version,
   attachments,
   draftId,
+  settings,
 }: ChatStreamOptions): Promise<void> {
   let response: Response
   try {
-    response = await fetch(`${API_BASE}/api/chat/stream`, {
+    response = await apiFetch('/api/chat/stream', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
       body: JSON.stringify({
         thread_id: threadId,
-        workspace_id: WORKSPACE_ID,
         query,
         attachment_ids: attachments?.map(file => file.id) ?? [],
         draft_id: draftId,
+        model: settings?.model ?? 'deepseek-flash',
+        thinking: settings?.thinking ?? 'off',
         ...(version
           ? {
               human_version_group_id: version.humanVersionGroupId ?? null,
@@ -182,7 +212,7 @@ export async function streamChat({
  */
 export async function stopChat(threadId: string): Promise<void> {
   try {
-    await fetch(`${API_BASE}/api/chat/stop`, {
+    await apiFetch('/api/chat/stop', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ thread_id: threadId }),
@@ -261,7 +291,7 @@ type Envelope<T> = {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response
   try {
-    response = await fetch(`${API_BASE}${path}`, init)
+    response = await apiFetch(path, init)
   } catch {
     throw new ChatError('network', '没有连上后端')
   }
@@ -288,7 +318,7 @@ const json = (method: string, body: unknown): RequestInit => ({
 
 export async function listThreads(): Promise<ThreadSummary[]> {
   const data = await request<{ threads: ThreadSummary[] }>(
-    `/api/chat/threads?workspace_id=${encodeURIComponent(WORKSPACE_ID)}`,
+    '/api/chat/threads',
   )
   return data.threads ?? []
 }
@@ -296,7 +326,7 @@ export async function listThreads(): Promise<ThreadSummary[]> {
 /** 标题模糊搜索；关键词为空时后端返回全部。 */
 export async function searchThreads(keyword: string): Promise<ThreadSummary[]> {
   const data = await request<{ threads: ThreadSummary[] }>(
-    `/api/chat/threads/search?workspace_id=${encodeURIComponent(WORKSPACE_ID)}&q=${encodeURIComponent(keyword)}`,
+    `/api/chat/threads/search?q=${encodeURIComponent(keyword)}`,
   )
   return data.threads ?? []
 }
@@ -400,6 +430,15 @@ function handleFrame(frame: string, onEvent: (event: ChatEvent) => void) {
     const parsed = parseJson(payload)
     if (parsed && typeof parsed.content === 'string' && parsed.content) {
       onEvent({ type: 'text', content: parsed.content })
+    }
+    return
+  }
+  if (event === 'reasoning') {
+    const parsed = parseJson(payload)
+    if (parsed && typeof parsed.content === 'string' && parsed.content) {
+      onEvent({ type: 'reasoning', content: parsed.content,
+        id: typeof parsed.id === 'string' ? parsed.id : undefined,
+        afterTools: typeof parsed.afterTools === 'number' ? parsed.afterTools : undefined })
     }
     return
   }

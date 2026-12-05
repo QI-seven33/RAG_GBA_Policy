@@ -6,9 +6,10 @@ import psycopg
 from uuid import uuid4
 from gba_policy.chat.graph import build_raw_graph
 from gba_policy.chat.tool_results import SearchArtifact
+from gba_policy.chat.model_options import set_options, reset_options, context_usage
 from gba_policy.chat.presentation import (
     new_runtime, tool_started, tool_finished, finish_runtime, snapshot,
-    runtime_sources, historical_runtime,
+    runtime_sources, historical_runtime, add_reasoning, finish_reasoning, stored_runtime,
 )
 from gba_policy.db.pg_store import close_pg_store, get_postgres_checkpointer
 from langchain_core.messages import AIMessage, HumanMessage
@@ -25,6 +26,10 @@ logger = logging.getLogger(__name__)
 # 活跃的流式对话任务注册表，供 /api/chat/stop 取消
 # 它是个"注册表"：谁在跑流式对话，就把自己的任务登记进来；跑完就注销登记
 _active_tasks: dict[str, asyncio.Task] = {}
+
+# 写进 checkpoint 的思考过程上限。思考内容只用于展示，不参与回答，
+# 但长会话里每轮几千字会把历史撑大，所以落盘时截断；流式期间仍完整发送。
+REASONING_STORE_LIMIT = 6000
 
 # 全局单例，存储 LangGraph 编译后的执行图和 PostgreSQL 连接池
 # 在 FastAPI lifespan 的 startup 阶段初始化，shutdown 阶段清理
@@ -326,6 +331,11 @@ def _flatten_messages(raw_messages: list) -> list[dict]:
                     answer["error"] = "这一轮没有完成，请稍后再试"
                 turn_sources = runtime_sources(runtime) if runtime else turn_sources
             if runtime:
+                if "answerStart" not in runtime and answer["text"] == "".join(
+                        content_to_text(m.content) for m in turn_raw if m.type == "ai"):
+                    recovered = historical_runtime(turn_raw)
+                    if recovered:
+                        runtime = {**runtime, "answerStart": recovered["answerStart"]}
                 answer["runtime"] = runtime
             if turn_sources and answer.get("sourcesVisible", True):
                 answer["sources"] = turn_sources
@@ -825,7 +835,7 @@ async def _save_turn_presentation(graph_instance, config, human_input, runtime, 
         human = next((m for m in messages if m.id == human_input.id), human_input)
         saved = human.model_copy(deep=True)
         saved.additional_kwargs["presentation"] = {
-            "runtime": snapshot(runtime), "text": text, "status": runtime["status"],
+            "runtime": stored_runtime(runtime, REASONING_STORE_LIMIT), "text": text, "status": runtime["status"],
             "sourcesVisible": runtime["status"] == "done",
         }
         updates = [saved]
@@ -855,6 +865,8 @@ async def chat_stream(
         assistant_version_num: int = 0,
         attachment_ids: list[str] | None = None,
         draft_id: str | None = None,
+        model_id: str = "deepseek-flash",
+        thinking: str = "off",
 ):
     """
     流式对话。
@@ -918,15 +930,18 @@ async def chat_stream(
 
         # 登记 threads：主 thread 才写 title，hidden 只更新 updated_at
         if not is_hidden:
-            await connection.execute(
+            result = await connection.execute(
                 """
                 INSERT INTO threads
                     (thread_id, workspace_id, title, updated_at)
                 VALUES (%s, %s, %s, CURRENT_TIMESTAMP) ON CONFLICT (thread_id) DO
                 UPDATE SET updated_at = CURRENT_TIMESTAMP
+                WHERE threads.workspace_id = EXCLUDED.workspace_id
                 """,
                 (thread_id, workspace_id, (user_query.strip() or attachment_title)[:30]),
             )
+            if not result.rowcount:
+                raise APIException(error_code=CustomExceptionCode.THREAD_NOT_FOUND, http_status_code=404)
         else:
             await connection.execute(
                 "UPDATE threads SET updated_at = CURRENT_TIMESTAMP WHERE thread_id = %s",
@@ -974,7 +989,10 @@ async def chat_stream(
 
     started = time.monotonic()
     runtime = new_runtime(int(time.time() * 1000))
+    runtime.update(model=model_id, thinking=thinking)
+    options_token = set_options(model_id, thinking)
     accumulated_text = ""  # 累积已生成的文本
+    accumulated_reasoning = ""  # 累积思考过程，仅用于展示；写入 checkpoint 时截断
     current_task = asyncio.current_task()  # 拿到当前 asyncio 任务
     if current_task:
         _active_tasks[thread_id] = current_task  # 注册到全局表（用于外部取消） 代码在最上面
@@ -986,15 +1004,40 @@ async def chat_stream(
         ):
             #  event 是 astream_events 逐条吐出的事件字典
             kind = event["event"]
-            if kind == "on_chat_model_stream" and "internal_summary" not in event.get("tags", []):
+            if kind == "on_chat_model_start" and "internal_summary" not in event.get("tags", []):
+                if finish_reasoning(runtime, "error"):
+                    yield {"type": "runtime", "runtime": snapshot(runtime)}
+            elif kind == "on_chat_model_stream" and "internal_summary" not in event.get("tags", []):
                 chunk = event["data"]["chunk"]
+                # 思考模式下行首会先流 reasoning_content，正文为空；单独发一类事件，
+                # 前端折进「思考过程」，不能混进正文（会污染引用与拷贝的内容）。
+                reasoning = (getattr(chunk, "additional_kwargs", None) or {}).get("reasoning_content")
+                if reasoning:
+                    accumulated_reasoning += reasoning
+                    step = add_reasoning(runtime, event["run_id"], reasoning)
+                    yield {"type": "reasoning", "content": reasoning, "id": step["id"], "afterTools": step["afterTools"]}
                 if chunk.content:  # chunk.content 是这片的文本。有内容才处理
+                    finish_reasoning(runtime, run_id=event["run_id"])
                     if runtime["phase"] != "answering":
                         runtime["phase"] = "answering"
                         yield {"type": "runtime", "runtime": snapshot(runtime)}
                     accumulated_text += content_to_text(chunk.content)  # 累加，供中断时写回 checkpoint
                     yield {"type": "text", "content": content_to_text(chunk.content)}
+            elif kind == "on_chat_model_end" and "internal_summary" not in event.get("tags", []):
+                output = event["data"].get("output")
+                reasoning = (getattr(output, "additional_kwargs", None) or {}).get("reasoning_content")
+                if reasoning and not any(step["id"] == str(event["run_id"]) for step in runtime.get("reasoningSteps", [])):
+                    accumulated_reasoning += reasoning
+                    step = add_reasoning(runtime, event["run_id"], reasoning)
+                    yield {"type": "reasoning", "content": reasoning, "id": step["id"], "afterTools": step["afterTools"]}
+                closed_reasoning = finish_reasoning(runtime, run_id=event["run_id"])
+                usage = context_usage(output, model_id)
+                if usage:
+                    runtime["contextUsage"] = usage
+                if usage or closed_reasoning:
+                    yield {"type": "runtime", "runtime": snapshot(runtime)}
             elif kind == "on_tool_start":
+                runtime["answerStart"] = len(accumulated_text)
                 tool_started(runtime, event["run_id"], event["name"], event["data"].get("input"))
                 yield {"type": "tool_call", "name": event["name"], "status": "running"}
                 yield {"type": "runtime", "runtime": snapshot(runtime)}
@@ -1022,22 +1065,29 @@ async def chat_stream(
                 accumulated_text = fallback
                 yield {"type": "text", "content": fallback}
         finish_runtime(runtime, "done", int((time.monotonic() - started) * 1000))
+        if accumulated_reasoning:
+            runtime["reasoning"] = accumulated_reasoning[:REASONING_STORE_LIMIT]
         await _save_turn_presentation(graph_instance, config, input_data["messages"][0], runtime, accumulated_text)
         yield {"type": "runtime", "runtime": snapshot(runtime)}
     except (asyncio.CancelledError, GeneratorExit):
         finish_runtime(runtime, "stopped", int((time.monotonic() - started) * 1000))
+        if accumulated_reasoning:
+            runtime["reasoning"] = accumulated_reasoning[:REASONING_STORE_LIMIT]
         await asyncio.shield(_save_turn_presentation(
             graph_instance, config, input_data["messages"][0], runtime, accumulated_text,
         ))
         raise
     except Exception as e:
         finish_runtime(runtime, "error", int((time.monotonic() - started) * 1000))
+        if accumulated_reasoning:
+            runtime["reasoning"] = accumulated_reasoning[:REASONING_STORE_LIMIT]
         await _save_turn_presentation(graph_instance, config, input_data["messages"][0], runtime, accumulated_text)
         raise APIException(
             error_code=CustomExceptionCode.LLM_SERVICE_ERROR,
             http_status_code=503,
         ) from e
     finally:
+        reset_options(options_token)
         _active_tasks.pop(thread_id, None)
 
 
@@ -1103,8 +1153,8 @@ async def delete_conversation_thread(thread_id: str):
 
 async def list_conversations(workspace_id: str) -> list[dict]:
     """查询指定工作区的会话，按最近活跃排序。"""
+    await get_workspace(workspace_id)
     async with db_connection.connection() as connection:
-        await get_workspace(workspace_id)
         async with connection.cursor() as cursor:
             await cursor.execute(
                 """
@@ -1179,8 +1229,8 @@ async def search_conversations(workspace_id: str, keyword: str) -> list[dict]:
     按标题模糊搜索会话。
     keyword 为空时返回全部，方便前端统一调用。
     """
+    await get_workspace(workspace_id)
     async with db_connection.connection() as connection:
-        await get_workspace(workspace_id)
         async with connection.cursor() as cursor:
             await cursor.execute(
                 """

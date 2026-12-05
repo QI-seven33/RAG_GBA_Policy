@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AttachmentCards } from './AttachmentCards'
-import { AnswerBody } from './AnswerBody'
 import { SourceList } from './SourceList'
-import { MessageRuntime } from './MessageRuntime'
+import { AnswerTimeline } from './AnswerTimeline'
 import { versionIndex, versionsOf, type Msg } from '../lib/messages'
 import { stampTime } from '../lib/format'
 import type { VersionEntry } from '../lib/chat'
@@ -165,10 +164,8 @@ export function MessageItem({
         )
       ) : (
         <div className="msg msg-answer">
-          {msg.runtime && <MessageRuntime runtime={msg.runtime} />}
-          {msg.text ? (
-            <AnswerBody text={msg.text} streaming={msg.phase === 'streaming'} />
-          ) : (
+          <AnswerTimeline text={msg.text} runtime={msg.runtime} streaming={msg.phase === 'streaming'} />
+          {!msg.text && (
             msg.phase === 'streaming' && !msg.runtime && (
               <span className="typing" aria-label="正在作答">
                 <i />

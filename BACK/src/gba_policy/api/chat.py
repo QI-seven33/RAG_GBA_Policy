@@ -3,12 +3,14 @@ import json
 import asyncio
 import logging
 from contextlib import aclosing
-from typing import Literal
 
 from fastapi import APIRouter, Request
 from fastapi.responses import StreamingResponse
 
 from api_exception import ResponseModel, APIException
+from gba_policy.accounts import store as accounts
+from gba_policy.accounts.dependencies import User, authorize_thread
+from gba_policy.chat.model_options import use_request_credentials
 from gba_policy.chat.service import (
     chat_stream,
     delete_conversation_thread,
@@ -23,7 +25,6 @@ from gba_policy.chat.service import (
     _get_active_leaf_thread,
     search_conversations,
     get_workspace,
-    list_workspaces,
 )
 
 logging.basicConfig(
@@ -58,7 +59,7 @@ from gba_policy.schemas.chat import (
 
 
 @router.post("/api/chat/stream")
-async def chat_sse(req: ChatRequest, request: Request):
+async def chat_sse(req: ChatRequest, request: Request, user: User):
     """
     流式对话。
     前端传的 thread_id 是「当前 active leaf thread」。
@@ -66,14 +67,14 @@ async def chat_sse(req: ChatRequest, request: Request):
     这里会通过 _get_active_leaf_thread 解析。
     """
     # 在开始流式响应前检查工作区，让无效请求得到真实 HTTP 错误码。
-    await get_workspace(req.workspace_id)
+    workspace_id = user["workspace_id"]
+    main_thread = await authorize_thread(req.thread_id, workspace_id, allow_new=True)
+    api_key = await accounts.load_api_key(user)
 
     # 在 SSE 开始前校验附件，错误会作为 HTTP 状态码返回。
     if req.attachment_ids:
         from gba_policy.attachments.store import validate_refs
-        import re
-        main_thread = re.split(r"_b\d+_", req.thread_id)[0]
-        await validate_refs(req.attachment_ids, req.workspace_id, main_thread, req.draft_id)
+        await validate_refs(req.attachment_ids, workspace_id, main_thread, req.draft_id)
 
     # 解析真正的执行 thread：如果传的是主 thread，用 active leaf 覆盖
     # 寻找活跃会话
@@ -87,28 +88,32 @@ async def chat_sse(req: ChatRequest, request: Request):
             stream = chat_stream(
                 req.query,
                 leaf,
-                workspace_id=req.workspace_id,
+                workspace_id=workspace_id,
                 human_version_group_id=req.human_version_group_id,
                 human_version_num=req.human_version_num,
                 assistant_version_group_id=req.assistant_version_group_id,
                 assistant_version_num=req.assistant_version_num,
                 attachment_ids=req.attachment_ids,
                 draft_id=req.draft_id,
+                model_id=req.model,
+                thinking=req.thinking,
             )
-            async with aclosing(stream):
-                async for evt in stream:
-                    if await request.is_disconnected():
-                        logger.info(f"客户端断开，停止生成: thread_id={leaf}")
-                        break
-                    # 把前面拿到的事件字典序列化成 JSON 字符串，准备发给客户端（通常是 SSE 帧）
-                    payload = json.dumps(evt, ensure_ascii=False)
-                    event_name = {
-                        "text": "message",
-                        "tool_call": "tool_call",
-                        "tool_result": "tool_result",
-                        "runtime": "runtime",
-                    }[evt["type"]]
-                    yield f"event: {event_name}\ndata: {payload}\n\n"
+            with use_request_credentials(api_key):
+                async with aclosing(stream):
+                    async for evt in stream:
+                        if await request.is_disconnected():
+                            logger.info(f"客户端断开，停止生成: thread_id={leaf}")
+                            break
+                        # 把前面拿到的事件字典序列化成 JSON 字符串，准备发给客户端（通常是 SSE 帧）
+                        payload = json.dumps(evt, ensure_ascii=False)
+                        event_name = {
+                            "text": "message",
+                            "reasoning": "reasoning",
+                            "tool_call": "tool_call",
+                            "tool_result": "tool_result",
+                            "runtime": "runtime",
+                        }[evt["type"]]
+                        yield f"event: {event_name}\ndata: {payload}\n\n"
             yield "event: done\ndata: [DONE]\n\n"
         except asyncio.CancelledError:
             raise
@@ -137,7 +142,8 @@ async def chat_sse(req: ChatRequest, request: Request):
 # ─────────────────────────────────────────────────────────────
 
 @router.post("/api/chat/history")
-async def get_history(req: ChatHistoryRequest):
+async def get_history(req: ChatHistoryRequest, user: User):
+    await authorize_thread(req.thread_id, user["workspace_id"])
     # 调用 get_conversation_messages_paginated 获取指定会话当前 active leaf 的分页消息列表 并计算返回消息的条数
     result = await get_conversation_messages_paginated(
         req.thread_id, req.limit, req.before
@@ -160,21 +166,23 @@ async def get_history(req: ChatHistoryRequest):
 # ─────────────────────────────────────────────────────────────
 
 @router.delete("/api/chat/thread")
-async def delete_thread(req: ThreadIdRequest):
+async def delete_thread(req: ThreadIdRequest, user: User):
+    await authorize_thread(req.thread_id, user["workspace_id"])
     # 删除主会话：删主 thread、所有 hidden thread 的检查点、版本表记录、主会话元数据
     await delete_conversation_thread(req.thread_id)
     return ResponseModel(data={"thread_id": req.thread_id}, message="会话删除成功")
 
 
 @router.get("/api/chat/threads")
-async def list_threads(workspace_id: str = "default_chat"):
+async def list_threads(user: User):
     # 查询指定工作区的会话，按最近活跃排序。
-    threads = await list_conversations(workspace_id)
+    threads = await list_conversations(user["workspace_id"])
     return ResponseModel(data={"threads": threads}, message="获取会话列表成功")
 
 
 @router.patch("/api/chat/thread/title")
-async def rename_thread(req: RenameThreadRequest):
+async def rename_thread(req: RenameThreadRequest, user: User):
+    await authorize_thread(req.thread_id, user["workspace_id"])
     # 重命名会话标题
     await rename_conversation(req.thread_id, req.title)
     return ResponseModel(
@@ -183,7 +191,8 @@ async def rename_thread(req: RenameThreadRequest):
 
 
 @router.patch("/api/chat/thread/pin")
-async def pin_thread(req: PinThreadRequest):
+async def pin_thread(req: PinThreadRequest, user: User):
+    await authorize_thread(req.thread_id, user["workspace_id"])
     # 置顶会话
     await set_conversation_pinned(req.thread_id, req.pinned)
     return ResponseModel(
@@ -193,7 +202,8 @@ async def pin_thread(req: PinThreadRequest):
 
 
 @router.post("/api/chat/stop")
-async def stop_chat(req: ThreadIdRequest):
+async def stop_chat(req: ThreadIdRequest, user: User):
+    await authorize_thread(req.thread_id, user["workspace_id"])
     from gba_policy.chat.service import _active_tasks
     # 读主会话当前活跃的 leaf thread_id。没有记录或为 NULL 时，返回主 thread 自己
     leaf = await _get_active_leaf_thread(req.thread_id)
@@ -212,7 +222,9 @@ async def stop_chat(req: ThreadIdRequest):
 # ─────────────────────────────────────────────────────────────
 
 @router.post("/api/chat/edit-resend")
-async def edit_resend(req: EditResendRequest):
+async def edit_resend(req: EditResendRequest, user: User):
+    await authorize_thread(req.thread_id, user["workspace_id"])
+    await accounts.load_api_key(user)
     # 调用 从当前 active leaf thread 分叉一个新分支
     result = await create_version_branch(
         thread_id=req.thread_id,
@@ -237,7 +249,9 @@ async def edit_resend(req: EditResendRequest):
 
 
 @router.post("/api/chat/regenerate")
-async def regenerate(req: RegenerateRequest):
+async def regenerate(req: RegenerateRequest, user: User):
+    await authorize_thread(req.thread_id, user["workspace_id"])
+    await accounts.load_api_key(user)
     # 重新生成
     result = await create_version_branch(
         thread_id=req.thread_id,
@@ -262,7 +276,8 @@ async def regenerate(req: RegenerateRequest):
 
 
 @router.get("/api/chat/thread/{thread_id}/versions")
-async def get_versions(thread_id: str):
+async def get_versions(thread_id: str, user: User):
+    await authorize_thread(thread_id, user["workspace_id"])
     """
     返回该会话所有版本的映射：
     { version_group_id: [ {branch_num, hidden_thread_id, kind}, ... ] }
@@ -275,7 +290,8 @@ async def get_versions(thread_id: str):
 
 
 @router.post("/api/chat/version/switch")
-async def switch_version(req: SwitchVersionRequest):
+async def switch_version(req: SwitchVersionRequest, user: User):
+    await authorize_thread(req.thread_id, user["workspace_id"])
     hidden = await switch_active_version(
         req.thread_id, req.version_group_id, req.branch_num
     )
@@ -292,9 +308,9 @@ async def switch_version(req: SwitchVersionRequest):
     )
 
 @router.get("/api/chat/threads/search")
-async def search_threads(workspace_id: str = "default_chat", q: str = ""):
+async def search_threads(user: User, q: str = ""):
     # 按标题模糊搜索会话。q 为空时返回全部，方便前端统一调用
-    threads = await search_conversations(workspace_id, q)
+    threads = await search_conversations(user["workspace_id"], q)
     return ResponseModel(data={"threads": threads}, message="搜索成功")
 
 
@@ -303,9 +319,9 @@ async def search_threads(workspace_id: str = "default_chat", q: str = ""):
 # ─────────────────────────────────────────────────────────────
 
 @router.get("/api/workspaces")
-async def list_workspaces_route(mode: Literal["chat"] | None = None):
+async def list_workspaces_route(user: User):
     # 仅查询保留的 Chat 工作区；原 work 模式说明已完整归档。
-    workspaces = await list_workspaces(mode)
+    workspaces = [await get_workspace(user["workspace_id"])]
     return ResponseModel(data={"workspaces": workspaces}, message="获取工作区成功")
 
 

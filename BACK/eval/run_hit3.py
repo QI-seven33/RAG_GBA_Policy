@@ -21,7 +21,7 @@ from pydantic import BaseModel
 # 确保能正确 import 到 src 下的 gba_policy 模块
 BACK_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACK_DIR / "src"))
-from gba_policy.text_normalize import to_simplified  # noqa: E402
+from gba_policy.text_normalize import OPENCC_CONFIG, normalize_for_query, to_simplified  # noqa: E402
 
 
 def normalized(text):
@@ -192,10 +192,11 @@ def load_cached_vectors(path, cases, signature, dimension):
     vectors = cache.get("vectors", {})
     selected = {}
     for case in cases:
-        vector = vectors.get(case["query"])
+        query = normalize_for_query(case["query"])
+        vector = vectors.get(query)
         if not isinstance(vector, list) or len(vector) != dimension:
             raise ValueError(f"Embedding缓存缺少{case['id']}的完整向量或维度错误；未请求新的Embedding。")
-        selected[case["query"]] = vector
+        selected[query] = vector
     return selected
 
 
@@ -203,7 +204,8 @@ def prepare_vectors(rag, cases, cache_path, signature):
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {"signature": signature, "vectors": {}}
     if cache["signature"] != signature:
         raise ValueError("Embedding缓存配置不匹配，请使用新的输出目录")
-    missing = [c["query"] for c in cases if c["query"] not in cache["vectors"]]
+    queries = dict.fromkeys(normalize_for_query(c["query"]) for c in cases)
+    missing = [query for query in queries if query not in cache["vectors"]]
     errors = {}
     original = rag.embed_client
     for start in range(0, len(missing), 10):
@@ -227,7 +229,7 @@ def prepare_vectors(rag, cases, cache_path, signature):
 def markdown_report(manifest, summary, rows, audit):
     lines = ["# 检索评测实测报告", "", f"时间：{manifest['started_at']}",
              f"集合：{manifest['collection']}；{manifest['point_count']}个片段；{manifest['document_count']}份文件。", "",
-             "## 指标（test为预留组，all为全量）", "",
+             "## 指标（按题库split分组，all为全量）", "",
              "| 范围 | 模式 | 正例数 | Hit@1 | Hit@3 | MRR@3 | 证据覆盖@3 | 全证据@3 | 文件命中@3 | 错误数 |",
              "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for scope, profiles in summary.items():
@@ -238,13 +240,13 @@ def markdown_report(manifest, summary, rows, audit):
               "- 题目为依据政策原文编写的模拟咨询，不是真实用户日志；尚未经独立领域专家复核。分数是对暂定引文标注的实测，不能包装为已认证的系统语义准确率。",
               "- Hit@3：前三个片段至少包含一个已标注证据组；全证据@3：所有必需证据组均被覆盖。跨文档问题只命中一半时，Hit可能为1，全证据仍为0。",
               "- 文件命中仅为定位诊断，不等于召回了答案。引文判定严格，未列出的等价表述或来源可能导致保守漏判；失败样本需人工审查。",
-              "- 同一事实有规范/口语两种问法；按意图分组划分dev/test，不能把120问当120个独立事实。未根据结果筛题、改标注或调检索参数。",
-              "- dense为无阈值排名基线（余弦最低-1）；hybrid为现有默认流程；dense_default额外按生产默认0.5阈值诊断。RRF分数和余弦分数不能直接比较。",
-              "- top_k固定3，hybrid预取每路9条。没有先查top10再切前三，以免改变生产融合候选池。",
-              "- 负例只测是否返回结果，单独报告；非空召回不等于最终回答幻觉率。没有调用回答LLM，没有评测答案生成、引用推理或Agent多轮检索。",
+              "- 按intent_id分组统计；dev用于开发选择，test与跨文diagnostic分别列出。旧题已用于迭代，不再宣称为严格未见测试集；具体编写和划分口径见本次冻结dataset.json。",
+              f"- dense为无阈值排名基线（余弦最低-1）；hybrid为dense+sparse的{manifest['hybrid_fusion'].upper()}融合；dense_default仅作dense阈值{manifest['profiles']['dense_default']['threshold']}诊断，不代表应用默认模式。融合分数和余弦分数不能直接比较。",
+              f"- 应用默认模式为{manifest['default_retrieval_mode']}；top_k固定{manifest['top_k']}，hybrid预取每路{manifest['hybrid_prefetch_per_route']}条。配置与生产检索共用常量，候选融合后返回top_k。",
+              "- 边界题这里只测是否返回资料，不是模型拒答成绩。审批进度、未来标准、条件不足类问题即使召回相关政策，也应由回答层解释限制或澄清；需另按expected_behavior检查生成输出。本脚本不调用回答LLM或Agent。",
               "- 同题三种模式共享实际API生成的查询向量，减少API漂移和费用；计时不含已缓存的Embedding，不能当端到端问答时延。",
               "- 当前配置的Embedding名称不能证明历史入库时使用的模型版本；未发现入库向量模型清单，版本溯源存在限制。原始快照不含向量。", "",
-              "## 负例", "", "| 范围 | 模式 | 已完成负例 | 非空召回率 |", "|---|---|---:|---:|"]
+              "## 边界题检索诊断（非模型拒答成绩）", "", "| 范围 | 模式 | 已完成边界题 | 非空召回率 |", "|---|---|---:|---:|"]
     for scope, profiles in summary.items():
         for profile, scores in profiles.items():
             rate=scores['negative_nonempty_rate']
@@ -253,13 +255,14 @@ def markdown_report(manifest, summary, rows, audit):
     lines += ["", "## 证据及失败定位", "", f"全索引中无法找到完整已标注引文的题号：{', '.join(missing) if missing else '无'}。这些题不从分母剔除。", "",
               "| 模式 | 题号 | 原因 | 问题 | 实际前三文件 |", "|---|---|---|---|---|"]
     for r in rows:
-        if not r['answerable'] or (not r.get('error') and r['grade']['all_evidence_at_3']):
+        if not r['answerable'] or (not r.get('error') and r['grade']['all_evidence_at_3'] and r['grade']['hit_at_1']):
             continue
         if r.get('error'): reason='调用错误'
         elif not audit[r['id']]['all_evidence_representable']:reason='标注引文未被完整片段表示，需查分块/标注'
         elif not r['grade']['document_hit_at_3']:reason='未召回目标文件'
         elif not r['grade']['hit_at_3']:reason='文件命中但所需条款未召回'
-        else:reason='多证据只召回部分'
+        elif not r['grade']['all_evidence_at_3']:reason='多证据只召回部分'
+        else:reason='前三覆盖证据，但首位未命中'
         sources=', '.join(h['payload'].get('source','?') for h in r['hits'])
         lines.append(f"| {r['profile']} | {r['id']} | {reason} | {r['query'].replace('|','／')} | {sources} |")
     lines += ["", "完整原文、得分、命中证据组和错误见逐题JSONL；指标及置信区间见summary.json。不得只挑成功案例写入论文。", ""]
@@ -310,9 +313,12 @@ def run_eval(argv=None):
                   'payload_snapshot_sha256':sha(snapshot),'rag_code_sha256':sha(Path(rag.__file__).read_bytes()),
                   'ingest_code_sha256':sha((back/'src/gba_policy/scripts/ingest.py').read_bytes()),
                   'runner_sha256':sha(Path(__file__).read_bytes()),'embedding_model':rag.EMBEDDING_MODEL,
-                  'embedding_dimension':EMBEDDING_DIM,'top_k':3,'hybrid_prefetch_per_route':9,
-                  'profiles':{'dense':{'mode':'dense','threshold':-1.0},'hybrid':{'mode':'hybrid','threshold':None},'dense_default':{'mode':'dense','threshold':0.5}},
-                  'package_versions':{n:importlib.metadata.version(n) for n in ['qdrant-client','fastembed','openai','jieba']},
+                  'text_normalize_code_sha256':sha((back/'src/gba_policy/text_normalize.py').read_bytes()),
+                  'opencc_config':OPENCC_CONFIG,
+                  'embedding_dimension':EMBEDDING_DIM,'top_k':3,'hybrid_prefetch_per_route':rag.CANDIDATE_POOL,
+                  'hybrid_fusion':rag.HYBRID_FUSION.value,'default_retrieval_mode':rag.DEFAULT_RETRIEVAL_MODE,
+                  'profiles':{'dense':{'mode':'dense','threshold':-1.0},'hybrid':{'mode':'hybrid','threshold':None},'dense_default':{'mode':'dense','threshold':rag.DEFAULT_SCORE_THRESHOLD}},
+                  'package_versions':{n:importlib.metadata.version(n) for n in ['qdrant-client','fastembed','openai','jieba','opencc']},
                   'annotation_status':dataset['annotation_status'],'python':sys.version,'validated_only':args.validate_only}
         dump(output/'manifest.json',manifest)
         dump(output/'dataset.json',dataset)
@@ -344,11 +350,12 @@ def run_eval(argv=None):
                 profiles=list(manifest['profiles']);shift=len(rows)//3%3;profiles=profiles[shift:]+profiles[:shift]
                 for profile in profiles:
                     row={k:case[k] for k in ['id','intent_id','split','topic','style','query','answerable']}
+                    row['retrieval_query']=normalize_for_query(case['query'])
                     row.update(profile=profile,hits=[])
                     started=time.perf_counter()
                     try:
-                        if case['query'] in embedding_errors:
-                            row['error']=dict(embedding_errors[case['query']],stage='embedding')
+                        if row['retrieval_query'] in embedding_errors:
+                            row['error']=dict(embedding_errors[row['retrieval_query']],stage='embedding')
                         else:
                             cfg=manifest['profiles'][profile];recorder.points=[]
                             result=rag.retrieve_policy(case['query'],top_k=3,mode=cfg['mode'],score_threshold=cfg['threshold'])
@@ -368,7 +375,7 @@ def run_eval(argv=None):
             manifest['index_changed_during_run']=True
         else:manifest['index_changed_during_run']=False
         manifest['finished_at']=datetime.now(timezone.utc).isoformat();dump(output/'manifest.json',manifest)
-        summary={scope:{profile:aggregate([r for r in rows if r['profile']==profile and (scope=='all' or r['split']==scope)]) for profile in manifest['profiles']} for scope in ['test','dev','all']}
+        summary={scope:{profile:aggregate([r for r in rows if r['profile']==profile and (scope=='all' or r['split']==scope)]) for profile in manifest['profiles']} for scope in ['test','dev','diagnostic','all']}
         dump(output/'summary.json',summary)
         (output/'report.md').write_text(markdown_report(manifest,summary,rows,audit),encoding='utf-8')
         # CSV方便人工复核/论文统计，完整证据仍以JSONL为准。

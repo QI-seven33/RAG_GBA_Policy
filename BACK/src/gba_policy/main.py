@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from api_exception import register_exception_handlers
 from gba_policy.api.chat import router
 from gba_policy.api.attachments import router as attachments_router
+from gba_policy.api.accounts import admin as admin_router, router as accounts_router
 from gba_policy.config import CORS_ORIGINS
 from gba_policy.chat.service import init_agent_service, shutdown_agent_service
 
@@ -90,6 +91,8 @@ app.add_middleware(
 )
 app.include_router(router)
 app.include_router(attachments_router)
+app.include_router(accounts_router)
+app.include_router(admin_router)
 
 
 @app.get("/health", tags=["health"])

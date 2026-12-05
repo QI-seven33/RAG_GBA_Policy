@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
+import { useUi } from '../lib/uiLanguage'
 import '../styles/home.css'
 
 /** 顶栏：滚动方向上隐下现，进入影像段落时切换为浅色语气。 */
 export function Header({ onOpenChat }: { onOpenChat: () => void }) {
+  const { tr } = useUi()
   const head = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -60,13 +62,13 @@ export function Header({ onOpenChat }: { onOpenChat: () => void }) {
         <span className="brand-meta">Greater Bay Area</span>
       </a>
       <nav className="nav" aria-label="首页导航">
-        <a href="#cities">城市</a>
-        <a href="#index">十一城</a>
-        <a href="#shape">就业事项</a>
-        <a href="#/chat">就业问答</a>
+        <a href="#cities">{tr('城市', '城市', 'Cities')}</a>
+        <a href="#index">{tr('十一城', '十一城', 'Eleven cities')}</a>
+        <a href="#shape">{tr('就业事项', '就業事項', 'Employment')}</a>
+        <a href="#/chat">{tr('就业问答', '就業問答', 'Policy chat')}</a>
         <button className="pill pill-solid head-cta" onClick={onOpenChat} type="button">
           <span className="pill-icon" aria-hidden="true">↗</span>
-          开始对话
+          {tr('开始对话', '開始對話', 'Start a chat')}
         </button>
       </nav>
     </header>

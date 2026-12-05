@@ -47,3 +47,5 @@ Thumbs.db
 # 与逐题明细 per_query.jsonl 仍然纳入版本管理。
 BACK/eval/results/**/query_vectors.json
 BACK/eval/results/**/index_payload_snapshot.json
+# 早期版本的同名缓存直接放在 results 根目录（带点前缀），同样属于派生缓存
+BACK/eval/results/.query_vectors.json

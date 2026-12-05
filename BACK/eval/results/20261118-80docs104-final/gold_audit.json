@@ -1,0 +1,739 @@
+{
+  "P001": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_youth_employment_2026_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P002": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_employment_subsidy_2026_7"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P003": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_hkmo_youth_rules_2025_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P004": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_hkmo_youth_regulation_2024_27"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P005": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_flexible_unemployment_2025_12"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P006": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_flexible_pension_2026_8"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P007": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_vocational_training_2023_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P008": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_vocational_training_extension_2025_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P009": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_startup_guaranteed_loan_2026_7"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P010": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_three_supports_allowance_2024_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P011": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_three_supports_student_loan_2024_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P012": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_youth_service_2025_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P013": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_expansion_allowance_2026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P014": {
+    "matching_chunk_ids_by_group": [
+      [
+        "sz_job_search_allowance_faq_2026_0"
+      ],
+      [
+        "sz_job_search_allowance_faq_2026_0"
+      ],
+      [
+        "sz_job_search_allowance_faq_2026_0"
+      ],
+      [
+        "sz_job_search_allowance_faq_2026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P015": {
+    "matching_chunk_ids_by_group": [
+      [
+        "nansha_hkmo_youth_2026_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P016": {
+    "matching_chunk_ids_by_group": [
+      [
+        "dg_employment_subsidy_2026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P017": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zs_three_supports_allowance_2026_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P018": {
+    "matching_chunk_ids_by_group": [
+      [
+        "hengqin_macao_youth_2024_12"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P019": {
+    "matching_chunk_ids_by_group": [
+      [
+        "hk_gbayes_faq_2026_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P020": {
+    "matching_chunk_ids_by_group": [
+      [
+        "mo_first_job_youth_allowance_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P021": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_graduate_registration_certificate_2023_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P022": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_graduate_destination_registration_2023_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P023": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_youth_employment_service_campaign_2026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P024": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_employment_subsidy_fund_rules_2026_8"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P025": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_hkmo_youth_employment_opinion_2021_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P026": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_entrepreneurship_support_measures_2025_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P027": {
+    "matching_chunk_ids_by_group": [
+      [
+        "guangzhou_graduate_employment_actions_2026_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P028": {
+    "matching_chunk_ids_by_group": [
+      [
+        "guangzhou_job_seeking_subsidy_graduates_2027_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P029": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zhuhai_startup_guaranteed_loan_implementation_2026_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P030": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zhuhai_youth_talent_housing_trial_2025_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P031": {
+    "matching_chunk_ids_by_group": [
+      [
+        "huizhou_graduate_startup_incubator_rules_2022_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P032": {
+    "matching_chunk_ids_by_group": [
+      [
+        "jiangmen_employment_startup_subsidy_application_2025_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P033": {
+    "matching_chunk_ids_by_group": [
+      [
+        "jiangmen_personal_social_insurance_subsidy_transition_2025_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P034": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zhongshan_graduate_startup_incubator_rules_2026_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P035": {
+    "matching_chunk_ids_by_group": [
+      [
+        "shenzhen_returnee_startup_subsidy_rules_2022_16"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P036": {
+    "matching_chunk_ids_by_group": [
+      [
+        "shenzhen_startup_training_rules_2022_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P037": {
+    "matching_chunk_ids_by_group": [
+      [
+        "shenzhen_municipal_startup_incubator_rules_2022_6"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P038": {
+    "matching_chunk_ids_by_group": [
+      [
+        "shenzhen_employment_difficulty_reemployment_subsidy_2023_7"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P039": {
+    "matching_chunk_ids_by_group": [
+      [
+        "shenzhen_hkmo_startup_base_extension_2024_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P040": {
+    "matching_chunk_ids_by_group": [
+      [
+        "shenzhen_vocational_training_subsidy_extension_2025_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P041": {
+    "matching_chunk_ids_by_group": [
+      [
+        "foshan_flexible_employment_insurance_subsidy_guide_2026_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P042": {
+    "matching_chunk_ids_by_group": [
+      [
+        "foshan_employment_internship_subsidy_guide_2026_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P043": {
+    "matching_chunk_ids_by_group": [
+      [
+        "foshan_startup_rental_subsidy_guide_2026_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P044": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_employment_priority_plan_2026_2030_5"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P045": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_graduate_employment_ten_actions_2026_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P046": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_youth_employment_service_campaign_2026_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P047": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_personal_social_insurance_subsidy_2025_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P048": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_student_internship_and_graduate_traineeship_regulation_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P049": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_skilled_talent_development_regulation_2024_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P050": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_entrepreneurship_support_system_2025_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P051": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_graduate_quality_employment_service_system_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P052": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_employment_difficulty_identification_rules_2023_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P053": {
+    "matching_chunk_ids_by_group": [
+      [
+        "shenzhen_skills_training_action_2025_2027_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P054": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_key_group_entrepreneurship_employment_tax_2023_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P055": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_key_group_entrepreneurship_employment_tax_2023_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P056": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_employment_tax_implementation_2024_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P057": {
+    "matching_chunk_ids_by_group": [
+      [
+        "huangpu_employment_subsidy_fund_rules_2024_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P058": {
+    "matching_chunk_ids_by_group": [
+      [
+        "longhua_hkmo_youth_innovation_center_measures_2024_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P059": {
+    "matching_chunk_ids_by_group": [
+      [
+        "nanhai_entrepreneurship_employment_support_2024_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P060": {
+    "matching_chunk_ids_by_group": [
+      [
+        "guangzhou_new_worker_public_rental_housing_extension_2024_14"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P061": {
+    "matching_chunk_ids_by_group": [
+      [
+        "longhua_yingcaigang_incubator_admission_rules_2024_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P062": {
+    "matching_chunk_ids_by_group": [
+      [
+        "nanhai_skilled_talent_development_measures_2025_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P063": {
+    "matching_chunk_ids_by_group": [
+      [
+        "foshan_startup_loan_guarantee_fund_rules_2025_21"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P064": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_skills_training_action_2025_2027_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P065": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zhuhai_macao_vocational_certificate_recognition_2025_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P066": {
+    "matching_chunk_ids_by_group": [
+      [
+        "longhua_digital_economy_youth_talent_rules_2025_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P067": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zhuhai_industry_apprenticeship_subsidy_guide_2025_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P068": {
+    "matching_chunk_ids_by_group": [
+      [
+        "foshan_vocational_skill_upgrade_awards_rules_2025_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P069": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_online_recruitment_service_regulation_2020_2"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P070": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_vocational_school_internship_rules_2021_12"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P071": {
+    "matching_chunk_ids_by_group": [
+      [
+        "guangzhou_employment_difficulty_identification_guide_2026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P072": {
+    "matching_chunk_ids_by_group": [
+      [
+        "guangzhou_vocational_training_subsidy_faq_2026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P073": {
+    "matching_chunk_ids_by_group": [
+      [
+        "haizhu_vocational_skill_subsidy_application_guide_2026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P074": {
+    "matching_chunk_ids_by_group": [
+      [
+        "guangzhou_employment_traineeship_application_guide_2025_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P075": {
+    "matching_chunk_ids_by_group": [
+      [
+        "gd_startup_guaranteed_loan_official_faq_2026_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P076": {
+    "matching_chunk_ids_by_group": [
+      [
+        "huizhou_unemployed_integrated_public_service_guide_2026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P077": {
+    "matching_chunk_ids_by_group": [
+      [
+        "zhongshan_graduate_employment_public_service_catalog_2026_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P078": {
+    "matching_chunk_ids_by_group": [
+      [
+        "macao_unemployed_vocational_training_subsidy_guide_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P079": {
+    "matching_chunk_ids_by_group": [
+      [
+        "macao_employer_subsidy_hiring_unemployed_guide_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "P080": {
+    "matching_chunk_ids_by_group": [
+      [
+        "hongkong_youth_employment_training_enrolment_2026_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "X001": {
+    "matching_chunk_ids_by_group": [
+      [
+        "guangzhou_job_seeking_subsidy_graduates_2027_1"
+      ],
+      [
+        "guangzhou_job_seeking_subsidy_graduates_2027_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "X002": {
+    "matching_chunk_ids_by_group": [
+      [
+        "jiangmen_employment_startup_subsidy_application_2025_0"
+      ],
+      [
+        "foshan_flexible_employment_insurance_subsidy_guide_2026_4"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "X003": {
+    "matching_chunk_ids_by_group": [
+      [
+        "huizhou_graduate_startup_incubator_rules_2022_8"
+      ],
+      [
+        "zhongshan_graduate_startup_incubator_rules_2026_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "X004": {
+    "matching_chunk_ids_by_group": [
+      [
+        "macao_employer_subsidy_hiring_unemployed_guide_0"
+      ],
+      [
+        "hongkong_youth_employment_training_enrolment_2026_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "X005": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_key_group_entrepreneurship_employment_tax_2023_2"
+      ],
+      [
+        "gd_key_group_entrepreneurship_employment_tax_2023_1"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "X006": {
+    "matching_chunk_ids_by_group": [
+      [
+        "shenzhen_vocational_training_subsidy_extension_2025_0"
+      ],
+      [
+        "shenzhen_hkmo_startup_base_extension_2024_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "X007": {
+    "matching_chunk_ids_by_group": [
+      [
+        "national_vocational_school_internship_rules_2021_12"
+      ],
+      [
+        "foshan_employment_internship_subsidy_guide_2026_0"
+      ]
+    ],
+    "all_evidence_representable": true
+  },
+  "X008": {
+    "matching_chunk_ids_by_group": [
+      [
+        "huizhou_unemployed_integrated_public_service_guide_2026_0"
+      ],
+      [
+        "zhongshan_graduate_employment_public_service_catalog_2026_3"
+      ]
+    ],
+    "all_evidence_representable": true
+  }
+}

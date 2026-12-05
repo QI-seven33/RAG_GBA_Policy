@@ -149,6 +149,10 @@ async def init_pg_store():
 
         # 3. 创建你的业务表（独立函数，职责清晰）
         await init_db(_pool)
+        from gba_policy.accounts.store import init_accounts
+        from gba_policy.accounts.bootstrap import ensure_original_account
+        await init_accounts(_pool)
+        await ensure_original_account(_pool)
 
         yield  # 把控制权交还给 FastAPI
 

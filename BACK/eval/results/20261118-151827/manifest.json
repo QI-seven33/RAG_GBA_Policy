@@ -1,0 +1,43 @@
+{
+  "started_at": "2026-11-18T07:18:31.860576+00:00",
+  "collection": "gba_policies",
+  "corpus_id": null,
+  "dataset_version": "pilot-20docs-20261117-smoke",
+  "point_count": 248,
+  "document_count": 20,
+  "dataset_sha256": "cf897ac1b138dfbe957e1767c8900536c38f70b3bb11765820b49c81f5a5ef28",
+  "payload_snapshot_sha256": "8251fd0aa7ebae21f5d72b472ddcbfe5ee5ee7b2fdada1b8adcb64ec957a7919",
+  "rag_code_sha256": "6e8ce00614d915239c4f0af875e8a6a4c31a960717a0312649ae97c2f160ab90",
+  "ingest_code_sha256": "80dd2fcc11ace81e2cad5905992128a00f8b16694ea487c9aa9b4c88f6f98604",
+  "runner_sha256": "580c6b0f55a71729258d060d8d7958fc8303ca30d9d517ff280dfcd339183c68",
+  "embedding_model": "qwen3.7-text-embedding-flash",
+  "embedding_dimension": 1024,
+  "top_k": 3,
+  "hybrid_prefetch_per_route": 9,
+  "profiles": {
+    "dense": {
+      "mode": "dense",
+      "threshold": -1.0
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "threshold": null
+    },
+    "dense_default": {
+      "mode": "dense",
+      "threshold": 0.5
+    }
+  },
+  "package_versions": {
+    "qdrant-client": "1.19.1",
+    "fastembed": "0.9.0",
+    "openai": "3.36.1",
+    "jieba": "0.42.1"
+  },
+  "annotation_status": "人工编写的24问开发冒烟样例；引文逐字检查；不是独立用户数据或正式效果评测。",
+  "python": "3.13.13 (tags/v3.13.13:01104ce, Apr  7 2026, 19:25:48) [MSC v.1944 64 bit (AMD64)]",
+  "validated_only": false,
+  "embedding_cache_sha256": "cb0d32618ea2c108fa4f329aefe4757b5dd1384ffc8f866e6b5e0d287b2ca382",
+  "index_changed_during_run": false,
+  "finished_at": "2026-11-18T07:18:33.185911+00:00"
+}

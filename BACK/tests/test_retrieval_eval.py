@@ -123,3 +123,122 @@ def test_explicit_cache_rejects_mismatch_or_missing_vectors(tmp_path,cache,signa
     path=tmp_path/"cache.json";path.write_text(json.dumps(cache),encoding="utf-8")
     with pytest.raises(ValueError,match="未请求新的Embedding"):
         evaluation.load_cached_vectors(path,[{"id":"T","query":"问"}],signature,2)
+
+
+def test_default_hybrid_uses_shared_report_settings(monkeypatch):
+    from gba_policy.services import rag
+    captured = {}
+    monkeypatch.setattr(rag, "EMBEDDING_API_KEY", "unit-test")
+    monkeypatch.setattr(rag, "embed_client", SimpleNamespace(embeddings=SimpleNamespace(
+        create=lambda **kwargs: SimpleNamespace(data=[SimpleNamespace(embedding=[0.1, 0.2])]))))
+    sparse = SimpleNamespace(indices=SimpleNamespace(tolist=lambda: [1]), values=SimpleNamespace(tolist=lambda: [1.0]))
+    monkeypatch.setattr(rag.sparse_model, "embed", lambda texts: [sparse])
+    def query_points(**kwargs):
+        captured.update(kwargs)
+        return SimpleNamespace(points=[])
+    monkeypatch.setattr(rag, "qdrant", SimpleNamespace(query_points=query_points))
+    assert rag.retrieve_policy("求职政策")["sources"] == []
+    assert rag.DEFAULT_RETRIEVAL_MODE == "hybrid"
+    assert captured["query"].fusion == rag.HYBRID_FUSION == models.Fusion.DBSF
+    assert [p.limit for p in captured["prefetch"]] == [rag.CANDIDATE_POOL] * 2
+    assert captured["limit"] == 3 and "score_threshold" not in captured
+
+
+def test_report_describes_recorded_fusion_and_candidate_pool():
+    manifest = {"started_at": "test", "collection": "policies", "point_count": 1, "document_count": 1,
+        "hybrid_fusion": "dbsf", "hybrid_prefetch_per_route": 20, "default_retrieval_mode": "hybrid",
+        "top_k": 3, "profiles": {"dense_default": {"threshold": 0.5}}}
+    report = evaluation.markdown_report(manifest, {}, [], {})
+    assert "DBSF融合" in report and "hybrid预取每路20条" in report
+    assert "应用默认模式为hybrid" in report and "不代表应用默认模式" in report
+    assert "RRF流程" not in report and "每路9条" not in report
+
+
+def test_dense_skips_sparse_embedding(monkeypatch):
+    from gba_policy.services import rag
+    def unexpected_sparse(*args, **kwargs):
+        raise AssertionError("dense检索不应生成BM25查询向量")
+    monkeypatch.setattr(rag, "EMBEDDING_API_KEY", "unit-test")
+    monkeypatch.setattr(rag, "embed_client", SimpleNamespace(embeddings=SimpleNamespace(
+        create=lambda **kwargs: SimpleNamespace(data=[SimpleNamespace(embedding=[0.1, 0.2])]))))
+    monkeypatch.setattr(rag, "qdrant", SimpleNamespace(query_points=lambda **kwargs: SimpleNamespace(points=[])))
+    monkeypatch.setattr(rag.sparse_model, "embed", unexpected_sparse)
+    assert rag.retrieve_policy("求职政策", mode="dense")["sources"] == []
+
+
+@pytest.mark.parametrize("mode", ["dense", "hybrid"])
+def test_traditional_query_is_normalized_before_both_retrieval_routes(monkeypatch, mode):
+    from gba_policy.services import rag
+
+    original = "香港衞生行業僱員就業計劃，每人HK$3,000"
+    expected = "香港卫生行业雇员就业计划，每人HK$3,000"
+    captured = {}
+
+    def embedding(**kwargs):
+        captured["dense_text"] = kwargs["input"]
+        return SimpleNamespace(data=[SimpleNamespace(embedding=[0.1, 0.2])])
+
+    def sparse_embedding(texts):
+        captured["sparse_texts"] = texts
+        return [SimpleNamespace(indices=SimpleNamespace(tolist=lambda: [1]),
+                                values=SimpleNamespace(tolist=lambda: [1.0]))]
+
+    monkeypatch.setattr(rag, "EMBEDDING_API_KEY", "unit-test")
+    monkeypatch.setattr(rag, "embed_client", SimpleNamespace(embeddings=SimpleNamespace(create=embedding)))
+    monkeypatch.setattr(rag.sparse_model, "embed", sparse_embedding)
+    monkeypatch.setattr(rag, "qdrant", SimpleNamespace(query_points=lambda **kwargs: SimpleNamespace(points=[])))
+
+    rag.retrieve_policy(original, mode=mode)
+    assert captured["dense_text"] == expected
+    if mode == "hybrid":
+        assert captured["sparse_texts"] == [rag._tokenize_for_bm25(expected)]
+    else:
+        assert "sparse_texts" not in captured
+    assert original == "香港衞生行業僱員就業計劃，每人HK$3,000"
+
+
+def test_baseline_answer_keeps_the_original_traditional_question(monkeypatch):
+    from gba_policy.services import rag
+
+    query = "香港衞生行業有甚麼就業計劃？"
+    captured = {}
+
+    def answer(**kwargs):
+        captured.update(kwargs)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="答复"))])
+
+    monkeypatch.setattr(rag, "retrieve_policy", lambda *args: {"context": "政策正文", "sources": ["source"]})
+    monkeypatch.setattr(rag, "llm_client", SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=answer))))
+    rag.ask_policy_question(query)
+    assert query in captured["messages"][1]["content"]
+
+
+def test_cached_vectors_are_selected_by_the_actual_normalized_input(tmp_path):
+    path = tmp_path / "vectors.json"
+    path.write_text(json.dumps({"signature": "model", "vectors": {"香港卫生行业": [0.1, 0.2]}}, ensure_ascii=False), encoding="utf-8")
+    before = path.read_bytes()
+    assert evaluation.load_cached_vectors(path, [{"id": "T", "query": "香港衞生行業"}], "model", 2) == {"香港卫生行业": [0.1, 0.2]}
+    assert path.read_bytes() == before
+
+
+def test_old_raw_query_vector_is_not_used_for_a_different_normalized_input(tmp_path):
+    path = tmp_path / "vectors.json"
+    path.write_text(json.dumps({"signature": "model", "vectors": {"香港衞生行業": [0.1, 0.2]}}, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(ValueError, match="未请求新的Embedding"):
+        evaluation.load_cached_vectors(path, [{"id": "T", "query": "香港衞生行業"}], "model", 2)
+
+
+def test_vector_preparation_normalizes_and_deduplicates_without_real_api(tmp_path):
+    captured = []
+
+    def embedding(**kwargs):
+        captured.append(kwargs["input"])
+        return SimpleNamespace(data=[SimpleNamespace(index=i, embedding=[0.1, 0.2])
+                                     for i, _ in enumerate(kwargs["input"])])
+
+    client = SimpleNamespace(with_options=lambda **kwargs: SimpleNamespace(embeddings=SimpleNamespace(create=embedding)))
+    rag = SimpleNamespace(embed_client=client, EMBEDDING_MODEL="fake")
+    cases = [{"query": "香港衞生行業"}, {"query": "香港卫生行业"}]
+    vectors, errors = evaluation.prepare_vectors(rag, cases, tmp_path / "vectors.json", "model")
+    assert captured == [["香港卫生行业"]]
+    assert vectors == {"香港卫生行业": [0.1, 0.2]} and errors == {}
